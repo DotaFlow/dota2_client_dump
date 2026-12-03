@@ -395,6 +395,7 @@ $ORIGIN
 ...<truncated>...
 ../common/protobuf_helpers.cpp
 ../public/networksystem/serializedentity.h
+../public/tier0/eventdispatcher.h
 ../public/tier0/quantizedfloatencoder.h
 ../public/tier0/utldict.h
 ../public/tier0/utlsortvector.h
@@ -716,6 +717,7 @@ BackUp() can only be called after a successful Next().
 BakedLODBuilderMgr001
 BetaUniverse
 BinaryProperties_GetValue
+Bogus unreliable sequence number %d, last was %d
 Boolean default must be true or false.
 Buffer overflow
 BuildDelta
@@ -1092,7 +1094,7 @@ CNetChan::Setup for %s\n
 CNetChan::UpdateMessageStats, bit counter about to roll over with addition of %d bits, resetting to zero\n
 CNetworkFieldChangedEventQueue::QueueChange:  ran out of scratch data space!!!\n
 CNetworkMessages::FindOrCreateGroupId: Too many network groups!\n
-CNetworkMessages::FindOrCreateNetMessage: It is illegal to register new net messages after serialization!\n
+CNetworkMessages::FindOrCreateNetMessage: Registering net message %s after registration closed; it will not be networkable\n
 CNetworkMessages::Serialize attempted to serialize a non-serializeable message [%s]!\n
 CNetworkSerializer: Unable to find network encoder named %s!\n
 CNetworkSystem::CleanupDebugOutputFunction()\n
@@ -1302,6 +1304,7 @@ DevMsg(char const*, ...)
 Direct UDP connect
 Disassociating NetChan %s (%s) from Steam Net Connection handle #%u (userdata %d)\n
 Disconnecting netchan because of excessive CPU usage /+/ %dms, %d, current message type: '%s'
+DispatchEvent
 Division or mod by zero: dividend.hi=
 Don't lookup extension types if they aren't present (1). 
 Don't lookup extension types if they aren't present (2). 
@@ -1456,9 +1459,7 @@ FindOrCreateGroupId
 FindPolymorphicFieldInfoByCodegenBinding
 First argument to Swap() (of type "
 First argument to SwapFields() (of type "
-FormatArgumentsToBuffer(IFormatOutputStream*, char const*, CTypeErasedFormattingWrapper const*, int)
 FormatTo(IFormatOutputStream*, CFormatStringElement, float)
-FormatTo(IFormatOutputStream*, CFormatStringElement, int)
 Found existing value when inserting into dict - replacing existing value with new value. If this is intended behavior, use InsertOrReplace. If leaving existing values alone is intended, use InsertIfNotFound.
 Found invalid proto option data for: 
 Frame too large (%d bytes uncompressed), limit is %s=%d
@@ -1583,6 +1584,7 @@ Invalid range in '{}' in regular expression
 Invalid strings::Substitute() format string: "
 Invalid symbol name: 
 Invalid value for boolean field "
+Invalid value passed to switch statement
 Invalid weak dependency index.
 Invalid wire type for CPPTYPE_INT32: 
 Invalid wire type for CPPTYPE_INT64: 
@@ -2115,6 +2117,7 @@ Recursion limit at end of parse should be
 Recv
 RegisterConCommand: Unknown error registering con command "%s"!\n
 RegisterConVar: Unknown error registering convar "%s"!\n
+RegisterNetMessageHandlerAbstract
 RegisterNetMessageHandlerAbstract: Attempted to register a message handler for a message which is not valid for this category of channel [message %s]!\n
 RegisterNetMessageHandlerAbstract: Must call StartRegisteringMessageHandlers before, and FinishRegisteringMessageHandlers after [message %s]!\n
 Release
@@ -2393,7 +2396,6 @@ This program requires version
 This program was compiled against version 
 This shouldn't be called if all the sizes are equal.
 ThreadAtomicNotifyOne(unsigned int const*)
-ThreadGetCurrentId
 ThreadSleep
 Thursday
 TimeTable
@@ -2612,6 +2614,7 @@ WriteToBuffer Message %s is not initialized! Probably missing required fields!\n
 [ent %d] Decode path %s names field %d of %s, which has %d fields.  Rejecting the rest of the entity.\n
 [ent %d] Decode path %s repeats array of structs %s::%s [%d].  Rejecting the rest of the entity.\n
 [ent %d] Field %s::%s [%d] is a pointer to a primitive, which is not a supported combination of features.  Rejecting the rest of the entity.\n
+[ent %d] Networked CUtlVector %s::%s has count %d, valid range is 0..%d.  Rejecting.\n
 [friend]
 [g:%u:%u]
 [i:%u:%u]
@@ -3215,14 +3218,6 @@ ftello64
 fwrite
 g_BitBuf_BitWriteMasks
 g_BitBuf_ExtraMasks
-g_flTValues0To1Inclusive<float vector[4]>
-g_flTValues0To1Inclusive<float>
-g_nSequentialBytes<int vector[4]>
-g_nSequentialBytes<int>
-g_nSequentialIndices<float vector[4]>
-g_nSequentialIndices<float>
-g_nSequentialIndices<int vector[4]>
-g_nSequentialIndices<int>
 g_pMemAlloc
 g_pSteamGameServerNetworkingSockets
 g_pSteamNetworkingSockets
@@ -7286,6 +7281,7 @@ transaction clone for std::runtime_error::~runtime_error()
 transaction clone for std::underflow_error::underflow_error(char const*)
 transaction clone for std::underflow_error::underflow_error(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&)
 transaction clone for std::underflow_error::~underflow_error()
+truncf
 type or int32_t).
 type() == TYPE_FIXED32
 type() == TYPE_FIXED64

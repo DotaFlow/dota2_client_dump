@@ -2091,6 +2091,8 @@ SwapUVRow_Any_AVX2
 SwapUVRow_Any_SSSE3
 SwapUVRow_C
 SwapUVRow_SSSE3
+Switching IBPool to %s (%s)\n
+Switching VBPool to %s (%s)\n
 TEXMAN:   %s\n
 TEXMAN: %s %s\n
 TEXMAN: %s LoadStreamingData (%s)\n
@@ -2098,7 +2100,7 @@ TEXMAN: %s MarkTextureBitsLoaded (%s)\n
 TEXMAN: %s TextureBecameEvicted (%s)\n
 TEXMAN: %s has %d tiles, too few for mip %d, can't sample it as an ordinary texture\n
 TEXMAN: %s has no tile layout block, it needs recompiling\n
-TEXMAN: %s is sampled as an ordinary texture, but the virtual texture manager has no tiles for it\n
+TEXMAN: %s is sampled as an ordinary texture, but the virtual texture manager never set it up ( see its VT: warnings ), so it samples its 1x1 fallback\n
 TEXMAN: %s is sampled as an ordinary texture, streaming its mips detiled from its %s\n
 TEXMAN: %s loaded %s %i/%i mips (%ix%i / %ix%i) of %s (%i bytes)\n
 TEXMAN: %s stores its tiled mips out of order, every load of it as an ordinary texture reads all of them\n
@@ -2121,7 +2123,6 @@ This convar is being accessed prior to ConVar_Register being called
 ThreadAtomicNotifyAll(unsigned int const*)
 ThreadAtomicNotifyOne(unsigned int const*)
 ThreadAtomicWait(unsigned int volatile*, unsigned int)
-ThreadGetCurrentId
 ThreadInMainThread
 ThreadYield
 Thursday
@@ -2349,6 +2350,19 @@ V_strtoi64
 V_strtoui64
 V_tanf
 V_vsnprintf
+V_z3_cctx_ref_cdict
+V_z3_cctx_set_parameter
+V_z3_compress2
+V_z3_compress_bound
+V_z3_create_cctx
+V_z3_create_cdict
+V_z3_create_ddict
+V_z3_decompress_using_ddict
+V_z3_free_cctx
+V_z3_get_dict_id
+V_z3_get_dict_id_from_frame
+V_z3_get_frame_content_size
+V_z3_get_thread_dctx
 VendorID
 Version
 Video Card %s (%04x : %04x)\n
@@ -3090,6 +3104,7 @@ nine
 no composite (not saved with Maximize Compatibility)
 no memory during frame initialization.
 noexcept
+non-sparse
 non-transaction clone for 
 non-virtual thunk to 
 non-virtual thunk to std::basic_iostream<char, std::char_traits<char>>::~basic_iostream()
@@ -3167,6 +3182,7 @@ renderdevicebase.cpp
 renderdevicemgrbase.cpp
 renderdoc
 renderdoc_captures
+renderdocapi.cpp
 rendersystem (%s) tracked resources:\n
 rendersystemempty
 resource_manifests
@@ -3219,6 +3235,7 @@ solid color
 source_file
 source_line
 space
+sparse
 sprintf
 src_height != 0
 src_height == ((dst_height + 1) / 2)
@@ -6410,23 +6427,23 @@ terminate called after throwing an instance of '
 terminate called recursively\n
 terminate called without an active exception\n
 texturebase.cpp
-texturebase.cpp(3285):Error loading texture: %s\n
-texturebase.cpp(4151):ResourceHandleToData( %s ) failed! Falling back to error texture!\n
-texturebase.cpp(4154):ResourceHandleToData( %s ) failed! Falling back to error texture!\n
-texturebase.cpp(4187):ResourceHandleToData( %s ) failed! Falling back to error texture!\n
-texturebase.cpp(4190):ResourceHandleToData( %s ) failed! Falling back to error texture!\n
-texturebase.cpp(4212):ResourceHandleToData( %s ) failed! Falling back to error texture!\n
-texturebase.cpp(4215):ResourceHandleToData( %s ) failed! Falling back to error texture!\n
-texturebase.cpp(4235):ResourceHandleToData( %s ) failed! Falling back to error texture!\n
-texturebase.cpp(4238):ResourceHandleToData( %s ) failed! Falling back to error texture!\n
-texturebase.cpp(4258):ResourceHandleToData( %s ) failed! Falling back to error texture!\n
-texturebase.cpp(4261):ResourceHandleToData( %s ) failed! Falling back to error texture!\n
-texturebase.cpp(4283):ResourceHandleToData( %s ) failed! Falling back to error texture!\n
-texturebase.cpp(4286):ResourceHandleToData( %s ) failed! Falling back to error texture!\n
-texturebase.cpp(4298):ResourceHandleToData( %s ) failed! Falling back to error texture!\n
-texturebase.cpp(4301):ResourceHandleToData( %s ) failed! Falling back to error texture!\n
-texturebase.cpp(4313):ResourceHandleToData( %s ) failed! Falling back to error texture!\n
-texturebase.cpp(4316):ResourceHandleToData( %s ) failed! Falling back to error texture!\n
+texturebase.cpp(3284):Error loading texture: %s\n
+texturebase.cpp(4150):ResourceHandleToData( %s ) failed! Falling back to error texture!\n
+texturebase.cpp(4153):ResourceHandleToData( %s ) failed! Falling back to error texture!\n
+texturebase.cpp(4186):ResourceHandleToData( %s ) failed! Falling back to error texture!\n
+texturebase.cpp(4189):ResourceHandleToData( %s ) failed! Falling back to error texture!\n
+texturebase.cpp(4211):ResourceHandleToData( %s ) failed! Falling back to error texture!\n
+texturebase.cpp(4214):ResourceHandleToData( %s ) failed! Falling back to error texture!\n
+texturebase.cpp(4234):ResourceHandleToData( %s ) failed! Falling back to error texture!\n
+texturebase.cpp(4237):ResourceHandleToData( %s ) failed! Falling back to error texture!\n
+texturebase.cpp(4257):ResourceHandleToData( %s ) failed! Falling back to error texture!\n
+texturebase.cpp(4260):ResourceHandleToData( %s ) failed! Falling back to error texture!\n
+texturebase.cpp(4282):ResourceHandleToData( %s ) failed! Falling back to error texture!\n
+texturebase.cpp(4285):ResourceHandleToData( %s ) failed! Falling back to error texture!\n
+texturebase.cpp(4297):ResourceHandleToData( %s ) failed! Falling back to error texture!\n
+texturebase.cpp(4300):ResourceHandleToData( %s ) failed! Falling back to error texture!\n
+texturebase.cpp(4312):ResourceHandleToData( %s ) failed! Falling back to error texture!\n
+texturebase.cpp(4315):ResourceHandleToData( %s ) failed! Falling back to error texture!\n
 this
 this 
 thread initialization failed.

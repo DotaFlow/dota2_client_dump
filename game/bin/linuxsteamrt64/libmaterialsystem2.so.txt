@@ -84,6 +84,7 @@
 #if defined(__cplusplus)
 #include
 #line
+$Element
 $ORIGIN
 %*s 
 %10s
@@ -146,13 +147,13 @@ $ORIGIN
 *** Error! Multiple dynamic combos are putting the same texure (%s) in different descriptor set slots. This won't work correctly.\n
 *** Problem remapping texture reference!\n
 *** UNKNOWN ***
-*** vfx_common.cpp(1221): Error opening file "%s"!\n\n
-*** vfx_common.cpp(1229): Error opening file "%s"!\n\n
-*** vfx_common.cpp(1381): Source cache incomplete, file "%s" missing!\n\n
-*** vfx_common.cpp(1393): Error masking unused parts for "%s"!\n\n
-*** vfx_common.cpp(188): Don't call VfxInit() more than once!
-*** vfx_common.cpp(196): g_pFullFileSystem must be set up before calling VfxInit!\n
-*** vfx_common.cpp(7556): Programmer Error! The order of VfxVariableSourceType_t does not match s_shaderVariableSource!\n
+*** vfx_common.cpp(1222): Error opening file "%s"!\n\n
+*** vfx_common.cpp(1230): Error opening file "%s"!\n\n
+*** vfx_common.cpp(1382): Source cache incomplete, file "%s" missing!\n\n
+*** vfx_common.cpp(1394): Error masking unused parts for "%s"!\n\n
+*** vfx_common.cpp(189): Don't call VfxInit() more than once!
+*** vfx_common.cpp(197): g_pFullFileSystem must be set up before calling VfxInit!\n
+*** vfx_common.cpp(7668): Programmer Error! The order of VfxVariableSourceType_t does not match s_shaderVariableSource!\n
 *N12_GLOBAL__N_121system_error_categoryE
 *N12_GLOBAL__N_122generic_error_categoryE
 *N24CParallelProcessLauncher18CParallelLambdaJobIZ23VfxDynamicShaderCompileR10CUtlVectorI29VfxDynamicShaderCompileTask_ti25CUtlVectorMemory_GrowableIS2_iLm0EEEP4IVfxP29IRuntimeShaderCreateCallbacksPFvibiEEUliE_EE
@@ -240,6 +241,7 @@ $ORIGIN
 18CTextureDictionary
 18IMultipleWorkerJob
 19CSchemaRegistration
+1\fC=1\fC=1\fC=
 20CLineBatchLayoutInfo
 20CMaterialTypeManager
 20CPostConnectCallback
@@ -268,6 +270,7 @@ $ORIGIN
 29CDynamicShaderCompileByteCode
 29IRuntimeShaderCreateCallbacks
 31CCompileTargetExprOpCodeHandler
+333?
 333?+
 33CBaseIntrospectedToKV3TypeManager
 33s?+
@@ -304,6 +307,7 @@ $ORIGIN
 <unknown>
 =\t ();,\n\r<>
 ?18ITextureDictionary
+A%mB
 A%mB,
 ABGR8888
 ANTLR3_EXCEPTION number %d (%08X).\n
@@ -330,6 +334,7 @@ Arial
 Assert_ConditionFailed(_AssertCompileTimeConstantStruct_t const&)
 Assert_ConditionFailed(_AssertCompileTimeConstantStruct_t const&, char const*, ...)
 Assert_ConditionFailed_Fatal(_AssertCompileTimeConstantStruct_t const&)
+Assert_ConditionFailed_Fatal(_AssertCompileTimeConstantStruct_t const&, char const*, ...)
 AssetBrowserSystem_001
 AssetPreviewSystem_001
 AssetRenameSystem_001
@@ -637,7 +642,6 @@ FixupResourceName: Illegal full path passed in ("%s")!\n
 FixupResourceName: Illegal path, missing extension passed in ("%s")!\n
 FormatArgumentsToBuffer(IFormatOutputStream*, char const*, CTypeErasedFormattingWrapper const*, int)
 FormatTo(IFormatOutputStream*, CFormatStringElement, float)
-FormatTo(IFormatOutputStream*, CFormatStringElement, int)
 Found existing value when inserting into dict - replacing existing value with new value. If this is intended behavior, use InsertOrReplace. If leaving existing values alone is intended, use InsertIfNotFound.
 FrameUpdate
 GAME
@@ -657,6 +661,7 @@ Geometry Shader
 GetCPUInformation
 GetDefaultMiniDumpTypeFlags
 GetGameInfoBool(char const*, bool)
+GetGameInfoInt(char const*, int)
 GetResourceManifestCount
 GetResourceManifests
 GetThreadLocalStackAllocator
@@ -679,6 +684,8 @@ IKV3TransferInterface_ResourceLoad
 IKV3TransferInterface_ResourceSave
 IMAGE_FORMAT_IMC2
 IMAGE_FORMAT_NV12
+ISGN4
+ISGN<
 IS_DIRECTX
 IS_PC
 IS_SM_
@@ -690,6 +697,7 @@ InsertMultipleBefore
 InstallSchemaBindings
 InvTextureDim
 InvViewportSize
+Invalid value passed to switch statement
 InvokeMiniDumpHandler
 IsCharCached
 JArray
@@ -816,6 +824,7 @@ NoZPrepass
 Not safe to 'new' this class due to alignment requirements
 OCTAL_ESC
 OSGN
+OSGN,
 PC SM 5.0 (D3D11)
 PC SM 5.0 (VULKAN)
 PC SM 6.0 (VULKAN)
@@ -829,6 +838,7 @@ PS_CS
 PS_RENDER_STATE
 PS_RS
 PS_RTX
+PackedInstanceData_t
 PanoramaTextServices001
 ParseResourceFileHeader
 Parser encountered %i errors parsing compile targets expression "%s"\n
@@ -924,12 +934,16 @@ ResourceManifestRegistry001
 Root
 SHADER_SOURCE
 SHADER_SOURCE_ROOT
+SHEX Q
+SHEXTe
 SHEXt[
+SPV_KHR_physical_storage_buffer
 SPV_KHR_storage_buffer_storage_class
 SSE and SSE2 are required.
 SUPPORTS_CS
 SUPPORTS_GS
 SV_ClipDistance
+SV_IsFrontFace
 SV_Position
 SV_Target
 S_DEBUG_ASSERTS_ENABLED
@@ -938,6 +952,7 @@ S_GPU_DEVICE_ID
 S_GPU_VENDOR_ID
 S_MOLTEN_VK
 S_NEEDS_MESHLET_OVERFLOW_HANDLING
+S_OPACITY_MICROMAPS
 S_REVERSE_DEPTH_BUFFER
 S_SHADER_QUALITY
 S_SUBGROUP_WAVE_OPS
@@ -1013,7 +1028,6 @@ This convar is being accessed prior to ConVar_Register being called
 ThreadAtomicNotifyAll(unsigned int const*)
 ThreadAtomicNotifyOne(unsigned int const*)
 ThreadAtomicWait(unsigned int volatile*, unsigned int)
-ThreadGetCurrentId
 ThreadInMainThread
 ThreadSleep
 Times New Roman
@@ -1173,12 +1187,26 @@ V_strtoui64
 V_tanf
 V_towupper32
 V_vsnprintf
+V_z3_cctx_ref_cdict
+V_z3_cctx_set_parameter
+V_z3_compress2
+V_z3_compress_bound
+V_z3_create_cctx
+V_z3_create_cdict
+V_z3_create_ddict
+V_z3_decompress_using_ddict
+V_z3_free_cctx
+V_z3_get_dict_id
+V_z3_get_dict_id_from_frame
+V_z3_get_frame_content_size
+V_z3_get_thread_dctx
 Verdana
 Version
 Vertex Shader
 VertexColorUVPos_t
 VertexUVPosColorNormalAndTangent_t
 VfxComboType_t
+VfxCompileTargetIsInPlatformGroup
 VfxInit
 VfxRuleType_t
 VfxRule_t
@@ -1272,15 +1300,15 @@ ZN37CTypesafeIntrospectedToKV3TypeManagerILy500152889462E24PostProcessingResourc
 \n*** Unknown rule "%s" in %s!\n\n
 \n*** Unknown text found in FEATURES section in %s: "%s"\n\n
 \n*** material2.cpp(1601): Error! Trying to load material "%s" without any params!\n
-\n*** vfx_common.cpp(1496): Error opening file "%s"!\n\n
-\n*** vfx_common.cpp(1573): Error opening file "%s"!\n\n
-\n*** vfx_common.cpp(6360): Error opening file "%s"!\n\n
-\n*** vfx_common.cpp(6510): Error opening include file in features list"%s"!\n\n
-\n*** vfx_common.cpp(6552): Error opening file "%s"!\n\n
-\n*** vfx_common.cpp(6866): Error opening file "%s"!\n\n
-\n*** vfx_common.cpp(6912): Error opening file "%s"!\n\n
-\n*** vfx_common.cpp(6951): Error opening file "%s"!\n\n
+\n*** vfx_common.cpp(1497): Error opening file "%s"!\n\n
+\n*** vfx_common.cpp(1574): Error opening file "%s"!\n\n
+\n*** vfx_common.cpp(6472): Error opening file "%s"!\n\n
+\n*** vfx_common.cpp(6622): Error opening include file in features list"%s"!\n\n
+\n*** vfx_common.cpp(6664): Error opening file "%s"!\n\n
+\n*** vfx_common.cpp(6978): Error opening file "%s"!\n\n
+\n*** vfx_common.cpp(7024): Error opening file "%s"!\n\n
 \n*** vfx_common.cpp(7063): Error opening file "%s"!\n\n
+\n*** vfx_common.cpp(7175): Error opening file "%s"!\n\n
 \n//-----------------------------------\n
 \nMS,\nVS_MS_RTX
 \nPS_RENDER_STATE
@@ -1289,8 +1317,10 @@ ZN37CTypesafeIntrospectedToKV3TypeManagerILy500152889462E24PostProcessingResourc
 \nUsage: mat_assert_on_shader_use [shader_substring]\n       (no arguments disables the assert)\n\nExample: mat_assert_on_shader_use error.vfx - Assert when the error shader is used\n         mat_assert_on_shader_use sky       - Assert when sky.vfx or sky_cheap.vfx is used\n\n
 \nVCS file format is invalid for %s\n
 \nVCS file version is %d instead of %d for %s\n
+\n\n\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v
 \n\t%02i%% (%i/%i)
 \n\t\tDynamic:
+\n\v\t\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v
 \nmaterial2.cpp(120): ERROR! Can't load vfx_dx dll, dynamic shader compile unavailable!\n
 \nmaterial2.cpp(1596): Error! Material "%s" is already loaded!\n
 \nmaterial2.cpp(1627): Cannot find shader entry in material "%s"! Using error.vfx!\n
@@ -1303,11 +1333,23 @@ ZN37CTypesafeIntrospectedToKV3TypeManagerILy500152889462E24PostProcessingResourc
 \nmaterial2.cpp(1764): Error creating static combos for shader %s and error.vfx instead!\n
 \nmaterial2.cpp(3487): All bad! The error material failed in dynamic shader compile!\n
 \nmaterial2.cpp(4431): Find a graphics programmer! Trying to bind a "%s" shader that doesn't exist! for %s\n
-\nvfx_common.cpp(9002): Dynamic shader compile failed for %s in "%s"!\n
+\nvfx_common.cpp(9114): Dynamic shader compile failed for %s in "%s"!\n
 \src\shaders\
 \t The lexer was matching from line %d, offset %d, which\n\t 
 \t%.*s\n
+\t\n\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v
 \t\tStatic:
+\t\t\n\v\v\n\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v
+\t\t\n\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v
+\t\t\t\t\n\n\v\v\v\t\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v
+\t\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v
+\v\t\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v
+\v\v\t\t\t\t\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v
+\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v
+\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v
+\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v
+\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v
+\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v
 ^^^ Attribute-based texture warning is now disabled after outputting 50 warnings.\n
 ^^^ Constant buffer warning is now disabled after outputting 50 warnings.\n
 _Float
@@ -1569,7 +1611,9 @@ externaldescriptorset
 false
 family
 features
+fff?
 fff?+
+fff?8 
 file
 filesystem_stdio
 firstrenderstatelement < 0 : i = %d, frse = %d\n
@@ -1590,17 +1634,29 @@ frac
 free
 fwrite
 g_bFogTypeEnabled
+g_bIsToolsView
+g_bOtherEnabled3
 g_bOtherFxEnabled
 g_bRoughnessParams
+g_bShaderPerfTest
 g_bStereoEnabled
 g_bTexCoordScaleByModel
 g_bUseSecondaryUvForDetailTexture
 g_bWrinkleOverride
+g_flAoProxyDownres
+g_flBeginMixingRoughness
+g_flCablePixelRadiusScale
 g_flDetailNormalStrength
 g_flDetailTexCoordRotation
 g_flDirectionalLightmapMinZ
 g_flDirectionalLightmapStrength
+g_flEnvMapPositionBias
 g_flEnvMapScalar
+g_flEnvPuddleRippleDirection
+g_flEnvPuddleRippleStrength
+g_flEnvRainStrength
+g_flEnvWetnessCoverage
+g_flEnvWetnessDryingAmount
 g_flFadeExponent
 g_flFarPlane
 g_flFogBlendToBackground
@@ -1611,17 +1667,30 @@ g_flHenyeyGreensteinCoeff
 g_flInvFogRange
 g_flLightBinnerFarPlane
 g_flLightMapScalar
+g_flMBOIT_Bias
+g_flMBOIT_LogFar
+g_flMBOIT_LogNear
+g_flMBOIT_Overestimation
+g_flMBOIT_Scale
+g_flMixedResolutionViewportScale
 g_flMod2xIdentity
 g_flModelTintAmount
 g_flNearPlane
 g_flNegFogStartOverFogRange
 g_flPad2
+g_flProbeClampPlaneDistance
+g_flRealTime
+g_flScopeMagnification
+g_flShaderFeatureTestValue
 g_flStereoCameraIndex
-g_flTValues0To1Inclusive<float vector[4]>
-g_flTValues0To1Inclusive<float>
 g_flTime
 g_flToneMapScalarGamma
 g_flToneMapScalarLinear
+g_flToolsVisCubemapReflectionRoughness
+g_flUnusedAfterAo
+g_flUnusedEnvironmentEffect1
+g_flUnusedEnvironmentEffect2
+g_flUnusedEnvironmentEffect3
 g_flViewportMaxZ
 g_flViewportMinZ
 g_flWindAnimationAmplitudeX
@@ -1631,6 +1700,7 @@ g_flWindAnimationRate
 g_flWindAnimationVarianceInSpace
 g_flWrinkleOverride
 g_mVolFogFromWorld
+g_matPrimaryViewWorldToProjection
 g_matProjectionToWorld
 g_matViewToProjection
 g_matWorldToProjection
@@ -1639,17 +1709,35 @@ g_matWorldToView
 g_matvCubeFogSkyWsToOs
 g_nScaleTexCoordUByModelScaleAxis
 g_nScaleTexCoordVByModelScaleAxis
-g_nSequentialBytes<int vector[4]>
-g_nSequentialBytes<int>
-g_nSequentialIndices<float vector[4]>
-g_nSequentialIndices<float>
-g_nSequentialIndices<int vector[4]>
-g_nSequentialIndices<int>
 g_pMemAlloc
 g_pThreadPool
 g_sTransformTexture
+g_tBRDFLookupTextureIndex
+g_tBlueNoiseTextureIndex
+g_tCubemapFogTextureIndex
+g_tDynamicAmbientOcclusionDepthIndex
+g_tDynamicAmbientOcclusionTextureIndex
+g_tExtra_MomentIndex
+g_tLowShaderQualityFallbackCubemap
+g_tMomentsIndex
+g_tParticleShadowBufferIndex
+g_tRainRipplesTextureIndex
+g_tSSAOIndex
+g_tSnowSparkleTextureIndex
 g_tTransformTexture
+g_tUnused0
+g_tUnused1
+g_tUnused2
+g_tUnusedTextureIndex1
+g_tUnusedTextureIndex2
+g_tUnusedTextureIndex3
+g_tWetnessDropletsTextureIndex
+g_tWetnessFlowingTextureIndex
+g_tWetnessWavesTextureIndex
+g_tZeroth_MomentIndex
+g_vAoProxyDepthInvTextureSize
 g_vAoProxyDownres
+g_vBlueNoiseMask
 g_vCameraAngles
 g_vCameraDirWs
 g_vCameraPositionWs
@@ -1658,6 +1746,8 @@ g_vCameraUpDirWs
 g_vClipPlane0
 g_vColorTint
 g_vCubeFogCullingParams
+g_vCubeFogCullingParams_MaxOpacity
+g_vCubeFog_ExposureBias
 g_vCubeFog_Height_Offset_Scale_Exponent_Log2Mip
 g_vCubeFog_Offset_Scale_Bias_Exponent
 g_vDepthPsToVsConversion
@@ -1685,6 +1775,7 @@ g_vPerViewConstantExtraData0
 g_vPerViewConstantExtraData1
 g_vPerViewConstantExtraData2
 g_vPerViewConstantExtraData3
+g_vPlayerVisibilityParams
 g_vPositionKeyFramesInvDim
 g_vRenderTargetSize
 g_vSphericalVignetteBiasAndScale
@@ -1724,6 +1815,7 @@ guard variable for
 half
 hardware
 hidden alias for 
+iEJA
 iEJA+
 initializer for module 
 int const& std::min<int>(int const&, int const&)
@@ -1870,35 +1962,35 @@ material2.cpp(644): Material "%s" is requesting a bad mode "%s"!\n
 material2.cpp(781): Error! Material "%s" doesn't have any valid layers to get the CVsInputSignatureVector from!\n
 material2.cpp(813): Error! Material "%s" doesn't have a CVsInputSignatureVector!\n
 material2.cpp(831): Error! Material "%s" has invalid signature index %d!\n
-material_shader_params.cpp(1003): Unknown variable type for %s in material "%s"!\n
-material_shader_params.cpp(1095): Invalid data type for render state variable %s in material "%s"!\n
-material_shader_params.cpp(1148): Invalid data type for render state variable %s in material "%s"!\n
-material_shader_params.cpp(1155): Error evaluating expression for render state variable %s in material "%s"!\n
-material_shader_params.cpp(1161): Invalid variable source type for render state variable %s in material "%s"!\n
-material_shader_params.cpp(1220): Unsupported render state type in material "%s"!\n
-material_shader_params.cpp(1238): Sampler index %d out of bounds for "%s" in material "%s"!\n
-material_shader_params.cpp(1311): Unsupported sampler state type for "%s" in material "%s"!\n
-material_shader_params.cpp(1351): Specialization constant "%s" in material "%s" is driven by a DynamicParams expression, which cannot be baked into the shader.\n
-material_shader_params.cpp(1360): Could not evaluate specialization constant "%s" in material "%s"! Talk to a programmer!\n
-material_shader_params.cpp(1379): Specialization constant "%s" (id %u) in material "%s" resolved to both %u and %u.\n
-material_shader_params.cpp(1471): Could not bind constant buffer "%s" because the constant buffer handle was invalid in material "%s"!\n
-material_shader_params.cpp(1489): Error setting constant for REGISTER_FLOAT4 for "%s" in material "%s"! Talk to a programmer!\n
-material_shader_params.cpp(1595): Trying to set VFX_VARIABLE_TYPE_MATRIX_* but this isn't supported yet! In material "%s"\n
-material_shader_params.cpp(1600): Bad VFX_VARIABlE type for VFX_VARIABLE_SOURCE_SET_BY_ARTIST %s in material "%s"!\n
-material_shader_params.cpp(1895): Invalid data type for render state variable %s in material "%s"!\n
-material_shader_params.cpp(1936): Invalid data type for render state variable %s in material "%s"!\n
-material_shader_params.cpp(2022): Invalid data type for render state variable %s in material "%s"!\n
-material_shader_params.cpp(2030): Invalid variable source type for render state variable %s in material "%s"!\n
-material_shader_params.cpp(2095): Unsupported render state type in material "%s"!\n
-material_shader_params.cpp(2243): Unsupported render state in material "%s"!\n
-material_shader_params.cpp(2316): Unsupported sampler state type for "%s" in material "%s"!\n
-material_shader_params.cpp(2338): Unsupported sampler state type for "%s" in material "%s"!\n
-material_shader_params.cpp(411): Trying to set VFX_VARIABLE_TYPE_MATRIX_* but this isn't supported yet! In material "%s"\n
-material_shader_params.cpp(416): Bad VFX_VARIABlE type for VFX_VARIABLE_SOURCE_SET_BY_ARTIST %s in material "%s"!\n
-material_shader_params.cpp(471): Trying to set VFX_VARIABLE_TYPE_MATRIX_* but this isn't supported yet! In material "%s"\n
-material_shader_params.cpp(476): Bad VFX_VARIABlE type for VFX_VARIABLE_SOURCE_SET_BY_ARTIST %s in material "%s"!\n
-material_shader_params.cpp(553): Trying to set VFX_VARIABLE_TYPE_MATRIX_* but this isn't supported yet! In material "%s"\n
-material_shader_params.cpp(558): Bad VFX_VARIABlE type for VFX_VARIABLE_SOURCE_SET_BY_ARTIST %s in material "%s"!\n
+material_shader_params.cpp(1006): Unknown variable type for %s in material "%s"!\n
+material_shader_params.cpp(1098): Invalid data type for render state variable %s in material "%s"!\n
+material_shader_params.cpp(1151): Invalid data type for render state variable %s in material "%s"!\n
+material_shader_params.cpp(1158): Error evaluating expression for render state variable %s in material "%s"!\n
+material_shader_params.cpp(1164): Invalid variable source type for render state variable %s in material "%s"!\n
+material_shader_params.cpp(1223): Unsupported render state type in material "%s"!\n
+material_shader_params.cpp(1241): Sampler index %d out of bounds for "%s" in material "%s"!\n
+material_shader_params.cpp(1314): Unsupported sampler state type for "%s" in material "%s"!\n
+material_shader_params.cpp(1354): Specialization constant "%s" in material "%s" is driven by a DynamicParams expression, which cannot be baked into the shader.\n
+material_shader_params.cpp(1363): Could not evaluate specialization constant "%s" in material "%s"! Talk to a programmer!\n
+material_shader_params.cpp(1382): Specialization constant "%s" (id %u) in material "%s" resolved to both %u and %u.\n
+material_shader_params.cpp(1474): Could not bind constant buffer "%s" because the constant buffer handle was invalid in material "%s"!\n
+material_shader_params.cpp(1492): Error setting constant for REGISTER_FLOAT4 for "%s" in material "%s"! Talk to a programmer!\n
+material_shader_params.cpp(1598): Trying to set VFX_VARIABLE_TYPE_MATRIX_* but this isn't supported yet! In material "%s"\n
+material_shader_params.cpp(1603): Bad VFX_VARIABlE type for VFX_VARIABLE_SOURCE_SET_BY_ARTIST %s in material "%s"!\n
+material_shader_params.cpp(1898): Invalid data type for render state variable %s in material "%s"!\n
+material_shader_params.cpp(1939): Invalid data type for render state variable %s in material "%s"!\n
+material_shader_params.cpp(2025): Invalid data type for render state variable %s in material "%s"!\n
+material_shader_params.cpp(2033): Invalid variable source type for render state variable %s in material "%s"!\n
+material_shader_params.cpp(2098): Unsupported render state type in material "%s"!\n
+material_shader_params.cpp(2246): Unsupported render state in material "%s"!\n
+material_shader_params.cpp(2319): Unsupported sampler state type for "%s" in material "%s"!\n
+material_shader_params.cpp(2341): Unsupported sampler state type for "%s" in material "%s"!\n
+material_shader_params.cpp(414): Trying to set VFX_VARIABLE_TYPE_MATRIX_* but this isn't supported yet! In material "%s"\n
+material_shader_params.cpp(419): Bad VFX_VARIABlE type for VFX_VARIABLE_SOURCE_SET_BY_ARTIST %s in material "%s"!\n
+material_shader_params.cpp(474): Trying to set VFX_VARIABLE_TYPE_MATRIX_* but this isn't supported yet! In material "%s"\n
+material_shader_params.cpp(479): Bad VFX_VARIABlE type for VFX_VARIABLE_SOURCE_SET_BY_ARTIST %s in material "%s"!\n
+material_shader_params.cpp(556): Trying to set VFX_VARIABLE_TYPE_MATRIX_* but this isn't supported yet! In material "%s"\n
+material_shader_params.cpp(561): Bad VFX_VARIABlE type for VFX_VARIABLE_SOURCE_SET_BY_ARTIST %s in material "%s"!\n
 material_type_manager.cpp
 material_type_manager.cpp(52): GetErrorMaterial() called before error material exists!\n
 materials/dev/combine_colorcorrection_lut_cs.vmat
@@ -1942,6 +2034,10 @@ ms_6_5
 mt19937
 nBatchIndices <= 16384
 nBatchIndices <= nMaxIndexCountPerPass
+nPrevFrameTransformIndex
+nSrgbColor
+nTransformIndex
+nVertexCacheOffset
 near '%c' :\n
 near char(%#02X) :\n
 new 
@@ -2774,16 +2870,17 @@ unsigned long long
 unsigned short
 utils/materialsystem2utils.cpp
 utlstreambuffer.cpp
+v8>2
 vector2
 vector3
 vector4
 vectorws
 vfx_common.cpp
-vfx_common.cpp(8264): Error opening file %s\n
-vfx_common.cpp(8297): VCS3 %s Load Failure: %s\n
-vfx_common.cpp(8310): VCS3 %s Load Failure: %s\n
-vfx_common.cpp(8339): VCS %s Unserialize hit EOF\n
-vfx_common.cpp:8921
+vfx_common.cpp(8376): Error opening file %s\n
+vfx_common.cpp(8409): VCS3 %s Load Failure: %s\n
+vfx_common.cpp(8422): VCS3 %s Load Failure: %s\n
+vfx_common.cpp(8451): VCS %s Unserialize hit EOF\n
+vfx_common.cpp:9033
 vfx_compile_helpers.cpp(16): Cannot use absolute paths for shader includes. Found %s\n
 vfx_compile_helpers.cpp(77): Cannot read file "%s"\n
 vfx_compile_helpers.cpp(85): Cannot find include file %s\n

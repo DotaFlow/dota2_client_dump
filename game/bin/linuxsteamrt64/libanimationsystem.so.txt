@@ -206,6 +206,7 @@ $ORIGIN
 %.1f
 %.2f
 %0*d
+%127s %f %f
 %I:%M:%S %p
 %a %b %e %T %Y
 %d %d %d
@@ -254,7 +255,6 @@ $ORIGIN
 %llu
 %s %.2f
 %s %.3f
-%s %f %f
 %s %s
 %s %s %s
 %s %s %s %s
@@ -295,6 +295,7 @@ $ORIGIN
 %s\n%2.f - Pos: %.2f, Orient: %.2f
 %s_color
 %s_matgrp
+%s{ %s = %s }
 %u %u %u
 '%s' (%s) -> Chunk%d I%d 
 'Play reversed' has no effect when used with time synchronization!
@@ -469,7 +470,6 @@ $ORIGIN
 ...<truncated>...
 ../public/mathlib/range.h
 ../public/tier0/utldict.h
-../public/tier0/utlmap.h
 ./animationsystem.cpp
 ./google/protobuf/arena.h
 ./google/protobuf/arena_impl.h
@@ -893,6 +893,7 @@ $ORIGIN
 20CNmClipReferenceNode
 20CNmDurationScaleNode
 20CNmFloatSelectorNode
+20CNmPlayResponseEvent
 20CNmReferencePoseNode
 20CNmReferencePoseTask
 20CNmTimeConditionNode
@@ -1601,6 +1602,7 @@ $ORIGIN
 31CModelConfigElement_RandomColor
 31CMotionGraphPreviewNodeInstance
 31CMotionMatchingAnimNodeInstance
+31CNmDestructiblePartDestroyEvent
 31CNmIDEventPercentageThroughNode
 31CNmTransitionEventConditionNode
 31CNmVirtualParameterBoneMaskNode
@@ -1803,6 +1805,7 @@ AE_WPN_PLAYWPNSOUND
 AE_ZOMBIE_POPHEADCRAB
 AE_ZOMBIE_POPHEADCRAB event format missing velocity parameter! Usage: event AE_ZOMBIE_POPHEADCRAB "<BoneName> <Speed>" \n
 AE_ZOMBIE_TOGGLE_HEAD
+AG2_CreateGraphInstance
 AKST
 ALREADY_EXISTS
 ANTLR3_EXCEPTION number %d (%08X).\n
@@ -2408,7 +2411,6 @@ CRC32_ProcessBuffer
 CRC64_ProcessBuffer
 CRelativeArray
 CResourceName
-CResourceNameTyped
 CRotation
 CSmartPtr
 CSplitString::Split(char const*, int, char const**, int, bool)
@@ -2419,10 +2421,6 @@ CTSListBase::CTSListBase()
 CTSListBase::Detach()
 CTSListBase::InternalPop()
 CTSListBase::InternalPush(TSLNodeBase_t*)
-CThreadMultiWaitEvent::CThreadMultiWaitEvent(bool)
-CThreadMultiWaitEvent::Reset()
-CThreadMultiWaitEvent::Set()
-CThreadMultiWaitEvent::~CThreadMultiWaitEvent()
 CThreadRWLock_FastRead::CThreadRWLock_FastRead()
 CThreadRWLock_FastRead::EncounteredComplexReadLockOperation(unsigned int, bool, char const*, int)
 CThreadRWLock_FastRead::HaveWriteLock_BlockReadsNow(bool)
@@ -2523,7 +2521,6 @@ CVertexKDTree::BuildMidpoint(float const*, int, int)
 CVertexKDTree::BuildMidpointFromVertexSubSet(float const*, int, int const*, int)
 CVertexKDTree::FindVertsInBox(CUtlVectorFixedGrowable<float const*, 64ul, int>&, Vec3D<float> const&, Vec3D<float> const&, int) const
 CVertexKDTree::Nearest(Vec3D<float> const&, CUtlVectorFixedGrowable<float const*, 64ul, int>&) const
-CWeakHandle
 Call C%d:I%d (%s)
 Call set methods to initialize MapKey.
 Caller should provide us with *buffer_ when buffer is non-empty
@@ -2582,6 +2579,7 @@ Command
 Commit Step
 Compare strings with case sensitivity, in contrast to normal string equality which is case-insensitive.
 Complexity of regex match exceeded implementation limits
+Condition to evaluate when any of its dependent values change.
 Conflicting regex grammar options
 Considered Option
 Control Point1
@@ -2641,6 +2639,7 @@ DefaultTime
 Demo Settings Component
 DemoUpconverterVersion001
 DestroyThreadPool
+DestructiblePartDestroy: HitGroup = %s, Part = %d, Force = %.2f, Radius = %.2f
 Detach R%d
 DevMsg
 DevMsg(char const*, ...)
@@ -2717,6 +2716,7 @@ Element.IKDemoCaptureSettings_t
 Element.IKSolverSettings_t
 Element.IKTargetSettings_t
 Element.NmContactAudioInfo_t
+Enable multithreading to use std::thread
 End Effector Post Solve
 End-of-file inside block comment.
 EnsureElementCapacity
@@ -2850,7 +2850,6 @@ Final pivot orientation
 Find all the yielded cursors on this graph and cancel them.
 Find all the yielded cursors on this graph with the matching tag and cancel them.
 Find all the yielded cursors on this graph with the matching tag and wake them.
-FindElement
 First argument to Swap() (of type "
 First argument to SwapFields() (of type "
 Fixed Section
@@ -2905,6 +2904,7 @@ Future Velocity
 GCC: (SteamRT 14.2.0-19~steamrt3.1+bsrt3.1) 14.2.0
 GCC: (SteamRT 5.4.0-7.really.6+steamrt1.2+srt2) 5.4.1 20160803
 GLIBCXX_TUNABLES
+GLIBC_2.12
 GLIBC_2.14
 GLIBC_2.17
 GLIBC_2.2.5
@@ -3091,7 +3091,6 @@ InvokeMiniDumpHandler
 IsSet()
 IsTagActive
 IsTagActiveThisFrame
-IsValidIndex( i )
 JArray
 JIGGLE_BONE
 January
@@ -3183,6 +3182,7 @@ LoggingSystem_IsChannelEnabled
 LoggingSystem_Log
 LoggingSystem_Log(int, LoggingSeverity_t, Color, char const*, ...)
 LoggingSystem_Log(int, LoggingSeverity_t, LoggingMetaData_t const*, Color, char const*, ...)
+LoggingSystem_Log(int, LoggingSeverity_t, LoggingRareOptions_t const&, char const*, ...)
 LoggingSystem_LogDirect(int, LoggingSeverity_t, Color, LoggingMetaData_t const*, char const*)
 LoggingSystem_RegisterLoggingChannel
 Logic problem? szsrc = 
@@ -3207,7 +3207,6 @@ ML_COMMENT
 MModelGameData
 MODEL_PROCESSING_SERVICES_INTERFACE_001
 MORPH
-MPropertyArrayElementNameKey
 MPropertyAttrStateCallback
 MPropertyAttributeChoiceName
 MPropertyAttributeEditor
@@ -3221,7 +3220,6 @@ MPropertyElementNameFn
 MPropertyFlattenIntoParentRow
 MPropertyFriendlyName
 MPropertyGroupName
-MPropertyProvidesEditContextString
 MPropertyReadOnly
 MPropertySortPriority
 MPropertySuppressEnumerator
@@ -4070,6 +4068,8 @@ NOT_FOUND
 NSt3_V214error_categoryE
 NSt6locale5facet6__shimE
 NSt6locale5facetE
+NSt6thread11_State_implINS_8_InvokerISt5tupleIJZN7tinybvh9JobSystem10InitializeEvEUlvE_EEEEEE
+NSt6thread6_StateE
 NSt7__cxx1110moneypunctIcLb0EEE
 NSt7__cxx1110moneypunctIcLb1EEE
 NSt7__cxx1110moneypunctIwLb0EEE
@@ -4158,7 +4158,10 @@ OPEN_PAREN
 OP_EQUAL
 ORIENT
 OUT_OF_RANGE
+Observable
 October
+OnGraphInitialize
+OnGraphShutdown
 OnInterval
 Oneof must have at least one field.
 OneofOptions
@@ -4257,6 +4260,7 @@ Plat_IsRunningOnCustomerMachine
 Plat_NonFatalErrorFunc
 Plat_RelativeTicks
 Plat_UUIDFromString
+PlayResponse: Concept = %s, Criteria = %s
 Playback:m_SequenceCycleZeroTime
 Playback:m_currentSequence
 Playback:m_flForcedCycle
@@ -4265,7 +4269,6 @@ Pointers cannot be used as numeric values
 Pole vector (raw dir: {%.2f, %.2f, %.2f})
 Position
 Position progress\t\t\t[%f]
-PostInstantiateNode
 PrevActive
 Previous normal
 Prl Eval
@@ -4723,10 +4726,7 @@ This program requires version
 This program was compiled against version 
 This shouldn't be called if all the sizes are equal.
 ThreadAtomicNotifyOne(unsigned int const*)
-ThreadGetCurrentId
 ThreadInMainThread
-ThreadMultiWait
-ThreadMultiWaitObjectSetDestroy
 Thursday
 Tilt
 Tilt bone after tilt.
@@ -4734,6 +4734,8 @@ Tilt delta from up offset
 Time Remaining
 Time controlled nodes ignore synchronization!
 Time since the start of the timer
+TinyBVH: %s
+TinyBVHFatalError
 To google::protobuf::internal::down_cast(From*) [with To = const google::protobuf::Message*; From = const google::protobuf::MessageLite]
 To google::protobuf::internal::down_cast(From*) [with To = const google::protobuf::UninterpretedOption*; From = const google::protobuf::Message]
 To google::protobuf::internal::down_cast(From*) [with To = google::protobuf::Message*; From = google::protobuf::MessageLite]
@@ -4749,6 +4751,7 @@ Tried to register a non-generated type with the generated type registry.
 Trying to XY warp a section with no displacement, falling back to LERP!
 Trying to XY warp backwards, falling back to LERP!
 Trying to XY warp to under the distance threshold, falling back to LERP!
+Trying to create an external graph instance from a definition('%s') that is not allowed to be used for an external graph.\n
 Trying to set an offset on an unset node!
 Tuesday
 Turn a time in seconds into a display string. NOT localized.
@@ -4946,6 +4949,7 @@ Value of type "
 Value out of range for int32 option "
 Value out of range for int64 option "
 Value out of range for uint32 option "
+Value to evaluate when any of its dependent values change. The result is compared against each case.
 Var( %s )
 Variable "%s" has %i components, a specific component must be specified, for example use: "%s.x"
 Variable '%s' is referenced but not declared in this system (%s). Adding a fallback now.\n
@@ -5546,6 +5550,7 @@ char8_t
 circumflex
 clamp
 class 
+clock_gettime
 close
 close() failed: 
 cntrl
@@ -5912,6 +5917,7 @@ equals-sign
 euclidean_norm
 eventindex
 exclamation-mark
+exit
 exp2
 expf
 expr
@@ -5985,6 +5991,7 @@ game:tools/images/animgraph_editor/animgraph_parameter_virtual_base.png
 game:tools/images/animgraph_editor/animgraph_tag_base.png
 generic
 geodesic_norm
+get_nprocs
 getc
 getentropy
 getwc
@@ -6164,6 +6171,7 @@ ikdata
 import "$0";\n
 import public "$0";\n
 import weak "$0";\n
+inc_tiny_bvh.h
 infinity
 initializer for module 
 inputs
@@ -6232,6 +6240,7 @@ locale::facet::_S_lc_ctype_c_locale newlocale error
 localize
 log10
 log2
+log2f
 long
 long const& std::min<long>(long const&, long const&)
 long double
@@ -6294,7 +6303,10 @@ m_flMinRadians
 m_flSlopeIncoming
 m_flSlopeOutgoing
 m_hCursorOnOtherGraph
+m_hGraphDefinition->IsAllowedToBeUsedAsAnExternalGraph()
+m_hGraphDefinition->IsValid()
 m_hGraphDefinition->m_instanceRequiredMemory > 0
+m_hGraphDefinition.IsLoadedAndHasNonErrorData()
 m_hInstance
 m_hitboxsets
 m_influenceFlags
@@ -6352,6 +6364,7 @@ nRemainderDigits
 nRemainderNoiseDigits
 nSourceMaskBufferIdx != nTargetMaskBufferIdx
 nWakePriority
+nanosleep
 near '%c' :\n
 near char(%#02X) :\n
 new 
@@ -6439,6 +6452,7 @@ plus-sign
 pointer
 poll
 port_name
+posix_memalign
 posxyz
 preview
 previous_status
@@ -6448,10 +6462,20 @@ proto
 proto2
 proto3
 pthread_cond_broadcast
+pthread_cond_destroy
+pthread_cond_signal
 pthread_cond_wait
+pthread_create
+pthread_detach
+pthread_getspecific
+pthread_join
+pthread_key_create
+pthread_key_delete
 pthread_mutex_lock
 pthread_mutex_unlock
 pthread_once
+pthread_setname_np
+pthread_setspecific
 pulse_open_graph_id %u %u
 pulse_runtime_lib
 punct
@@ -6499,8 +6523,10 @@ rootMotionToWarp\t\t\t\t[%f] [%s]
 rotation_ignore_threshold
 rotation_vector
 round
+roundf
 rsqrt
 saturate
+sched_yield
 scriptsToRun
 secondary
 secure_getenv
@@ -6528,6 +6554,7 @@ sizeof
 sizeof...
 slash
 smoothstep
+snprintf
 solidCollisionAtZeroWeight
 sound_base
 source_file
@@ -6592,6 +6619,11 @@ std::_Function_handler<bool (char), std::__detail::_CharMatcher<std::regex_trait
 std::_Function_handler<bool (char), std::__detail::_CharMatcher<std::regex_traits<char>, true, true>>::_M_invoke(std::_Any_data const&, char&&)
 std::_Function_handler<bool (char), std::__detail::_CharMatcher<std::regex_traits<char>, true, true>>::_M_manager(std::_Any_data&, std::_Any_data const&, std::_Manager_operation)
 std::_Hash_bytes(void const*, unsigned long, unsigned long)
+std::_Head_base<0ul, std::thread::_State*, false>::_Head_base()
+std::_Head_base<0ul, std::thread::_State*, false>::_M_head(std::_Head_base<0ul, std::thread::_State*, false> const&)
+std::_Head_base<0ul, std::thread::_State*, false>::_M_head(std::_Head_base<0ul, std::thread::_State*, false>&)
+std::_Head_base<1ul, std::default_delete<std::thread::_State>, true>::_Head_base()
+std::_Head_base<1ul, std::default_delete<std::thread::_State>, true>::_M_head(std::_Head_base<1ul, std::default_delete<std::thread::_State>, true>&)
 std::_Ios_Openmode std::__exchange<std::_Ios_Openmode, std::_Ios_Openmode>(std::_Ios_Openmode&, std::_Ios_Openmode&&)
 std::_Ios_Openmode&& std::forward<std::_Ios_Openmode>(std::remove_reference<std::_Ios_Openmode>::type&)
 std::_Rb_tree_black_count(std::_Rb_tree_node_base const*, std::_Rb_tree_node_base const*)
@@ -6609,6 +6641,7 @@ std::_Setfill<char> std::setfill<char>(char)
 std::_Setfill<wchar_t> std::setfill<wchar_t>(wchar_t)
 std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>::_M_destroy()
 std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>::_M_release()
+std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>::_M_release_last_use()
 std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>::_M_release_last_use_cold()
 std::_Sp_counted_ptr<std::nullptr_t, (__gnu_cxx::_Lock_policy)2>::_M_dispose()
 std::_Sp_counted_ptr_inplace<std::__detail::_NFA<std::regex_traits<char>>, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>::_M_destroy()
@@ -6616,6 +6649,11 @@ std::_Sp_counted_ptr_inplace<std::__detail::_NFA<std::regex_traits<char>>, std::
 std::_Sp_counted_ptr_inplace<std::__detail::_NFA<std::regex_traits<char>>, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>::_M_get_deleter(std::type_info const&)
 std::_Sp_counted_ptr_inplace<std::__detail::_NFA<std::regex_traits<char>>, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>::~_Sp_counted_ptr_inplace()
 std::_Sp_make_shared_tag::_S_ti()::__tag
+std::_Tuple_impl<0ul, std::thread::_State*, std::default_delete<std::thread::_State>>::_M_head(std::_Tuple_impl<0ul, std::thread::_State*, std::default_delete<std::thread::_State>> const&)
+std::_Tuple_impl<0ul, std::thread::_State*, std::default_delete<std::thread::_State>>::_M_head(std::_Tuple_impl<0ul, std::thread::_State*, std::default_delete<std::thread::_State>>&)
+std::_Tuple_impl<0ul, std::thread::_State*, std::default_delete<std::thread::_State>>::_Tuple_impl()
+std::_Tuple_impl<1ul, std::default_delete<std::thread::_State>>::_M_head(std::_Tuple_impl<1ul, std::default_delete<std::thread::_State>>&)
+std::_Tuple_impl<1ul, std::default_delete<std::thread::_State>>::_Tuple_impl()
 std::_V2::error_category::_M_message(int) const
 std::_V2::error_category::_M_message[abi:cxx11](int) const
 std::_V2::error_category::default_error_condition(int) const
@@ -6634,6 +6672,7 @@ std::_Vector_base<std::Catalog_info*, std::allocator<std::Catalog_info*>>::_Vect
 std::_Vector_base<std::Catalog_info*, std::allocator<std::Catalog_info*>>::_Vector_impl::~_Vector_impl()
 std::_Vector_base<std::Catalog_info*, std::allocator<std::Catalog_info*>>::_Vector_impl_data::_Vector_impl_data()
 std::_Vector_base<std::Catalog_info*, std::allocator<std::Catalog_info*>>::~_Vector_base()
+std::__at_thread_exit(std::__at_thread_exit_elt*)
 std::__basic_file<char>::__basic_file(pthread_mutex_t*)
 std::__basic_file<char>::__basic_file(std::__basic_file<char>&&, pthread_mutex_t*)
 std::__basic_file<char>::close()
@@ -6750,6 +6789,11 @@ std::__codecvt_utf8_utf16_base<wchar_t>::do_max_length() const
 std::__codecvt_utf8_utf16_base<wchar_t>::do_out(__mbstate_t&, wchar_t const*, wchar_t const*, wchar_t const*&, char*, char*, char*&) const
 std::__codecvt_utf8_utf16_base<wchar_t>::do_unshift(__mbstate_t&, char*, char*, char*&) const
 std::__codecvt_utf8_utf16_base<wchar_t>::~__codecvt_utf8_utf16_base()
+std::__condvar::__condvar()
+std::__condvar::notify_all()
+std::__condvar::notify_one()
+std::__condvar::wait(std::mutex&)
+std::__condvar::~__condvar()
 std::__construct_ios_failure(void*, char const*)
 std::__convert_from_v(__locale_struct* const&, char*, int, char const*, ...)
 std::__cow_string::__cow_string()
@@ -7616,6 +7660,16 @@ std::__ptr_traits_ptr_to<char const*, char const, false>::pointer_to(char const&
 std::__ptr_traits_ptr_to<char*, char, false>::pointer_to(char&)
 std::__ptr_traits_ptr_to<wchar_t const*, wchar_t const, false>::pointer_to(wchar_t const&)
 std::__ptr_traits_ptr_to<wchar_t*, wchar_t, false>::pointer_to(wchar_t&)
+std::__shared_count<(__gnu_cxx::_Lock_policy)2>::_M_swap(std::__shared_count<(__gnu_cxx::_Lock_policy)2>&)
+std::__shared_count<(__gnu_cxx::_Lock_policy)2>::__shared_count()
+std::__shared_count<(__gnu_cxx::_Lock_policy)2>::~__shared_count()
+std::__shared_ptr<std::thread::_Impl_base, (__gnu_cxx::_Lock_policy)2>::__shared_ptr()
+std::__shared_ptr<std::thread::_Impl_base, (__gnu_cxx::_Lock_policy)2>::__shared_ptr(std::__shared_ptr<std::thread::_Impl_base, (__gnu_cxx::_Lock_policy)2>&&)
+std::__shared_ptr<std::thread::_Impl_base, (__gnu_cxx::_Lock_policy)2>::get() const
+std::__shared_ptr<std::thread::_Impl_base, (__gnu_cxx::_Lock_policy)2>::operator=(std::__shared_ptr<std::thread::_Impl_base, (__gnu_cxx::_Lock_policy)2>&&)
+std::__shared_ptr<std::thread::_Impl_base, (__gnu_cxx::_Lock_policy)2>::reset()
+std::__shared_ptr<std::thread::_Impl_base, (__gnu_cxx::_Lock_policy)2>::swap(std::__shared_ptr<std::thread::_Impl_base, (__gnu_cxx::_Lock_policy)2>&)
+std::__shared_ptr<std::thread::_Impl_base, (__gnu_cxx::_Lock_policy)2>::~__shared_ptr()
 std::__sso_string::__sso_string()
 std::__sso_string::__sso_string(char const*, unsigned long)
 std::__sso_string::__sso_string(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&)
@@ -7691,6 +7745,12 @@ std::__timepunct_cache<char>::~__timepunct_cache()
 std::__timepunct_cache<wchar_t>::_S_timezones
 std::__timepunct_cache<wchar_t>::__timepunct_cache(unsigned long)
 std::__timepunct_cache<wchar_t>::~__timepunct_cache()
+std::__uniq_ptr_data<std::thread::_State, std::default_delete<std::thread::_State>, true, true>::__uniq_ptr_data(std::thread::_State*)
+std::__uniq_ptr_impl<std::thread::_State, std::default_delete<std::thread::_State>>::_M_deleter()
+std::__uniq_ptr_impl<std::thread::_State, std::default_delete<std::thread::_State>>::_M_ptr()
+std::__uniq_ptr_impl<std::thread::_State, std::default_delete<std::thread::_State>>::_M_ptr() const
+std::__uniq_ptr_impl<std::thread::_State, std::default_delete<std::thread::_State>>::__uniq_ptr_impl(std::thread::_State*)
+std::__uniq_ptr_impl<std::thread::_State, std::default_delete<std::thread::_State>>::release()
 std::__use_cache<std::__moneypunct_cache<char, false>>::operator()(std::locale const&) const
 std::__use_cache<std::__moneypunct_cache<char, true>>::operator()(std::locale const&) const
 std::__use_cache<std::__moneypunct_cache<wchar_t, false>>::operator()(std::locale const&) const
@@ -8554,6 +8614,18 @@ std::char_traits<wchar_t>::move(wchar_t*, wchar_t const*, unsigned long)
 std::char_traits<wchar_t>::not_eof(unsigned int const&)
 std::char_traits<wchar_t>::to_char_type(unsigned int const&)
 std::char_traits<wchar_t>::to_int_type(wchar_t const&)
+std::chrono::_V2::steady_clock::is_steady
+std::chrono::_V2::steady_clock::now()
+std::chrono::_V2::system_clock::is_steady
+std::chrono::_V2::system_clock::now()
+std::chrono::duration<long, std::ratio<1l, 1000000000l>> std::chrono::__duration_cast_impl<std::chrono::duration<long, std::ratio<1l, 1000000000l>>, std::ratio<1000000000l, 1l>, long, false, true>::__cast<long, std::ratio<1l, 1l>>(std::chrono::duration<long, std::ratio<1l, 1l>> const&)
+std::chrono::duration<long, std::ratio<1l, 1000000000l>>::count() const
+std::chrono::duration<long, std::ratio<1l, 1000000000l>>::duration<long, std::ratio<1l, 1l>, void>(std::chrono::duration<long, std::ratio<1l, 1l>> const&)
+std::chrono::duration<long, std::ratio<1l, 1000000000l>>::duration<long, void>(long const&)
+std::chrono::duration<long, std::ratio<1l, 1l>>::count() const
+std::chrono::duration<long, std::ratio<1l, 1l>>::duration<long, void>(long const&)
+std::chrono::time_point<std::chrono::_V2::steady_clock, std::chrono::duration<long, std::ratio<1l, 1000000000l>>>::time_point(std::chrono::duration<long, std::ratio<1l, 1000000000l>> const&)
+std::chrono::time_point<std::chrono::_V2::system_clock, std::chrono::duration<long, std::ratio<1l, 1000000000l>>>::time_point(std::chrono::duration<long, std::ratio<1l, 1000000000l>> const&)
 std::cin
 std::clog
 std::codecvt<char, char, __mbstate_t> const& std::__check_facet<std::codecvt<char, char, __mbstate_t>>(std::codecvt<char, char, __mbstate_t> const*)
@@ -8666,6 +8738,12 @@ std::collate_byname<char>::~collate_byname()
 std::collate_byname<wchar_t>::collate_byname(char const*, unsigned long)
 std::collate_byname<wchar_t>::collate_byname(std::string const&, unsigned long)
 std::collate_byname<wchar_t>::~collate_byname()
+std::common_type<std::chrono::duration<long, std::ratio<1l, 1l>>, std::chrono::duration<long, std::ratio<1l, 1000000000l>>>::type std::chrono::operator+<long, std::ratio<1l, 1l>, long, std::ratio<1l, 1000000000l>>(std::chrono::duration<long, std::ratio<1l, 1l>> const&, std::chrono::duration<long, std::ratio<1l, 1000000000l>> const&)
+std::condition_variable::condition_variable()
+std::condition_variable::notify_all()
+std::condition_variable::notify_one()
+std::condition_variable::wait(std::unique_lock<std::mutex>&)
+std::condition_variable::~condition_variable()
 std::cout
 std::ctype<char> const& std::__check_facet<std::ctype<char>>(std::ctype<char> const*)
 std::ctype<char> const& std::use_facet<std::ctype<char>>(std::locale const&)
@@ -8736,6 +8814,8 @@ std::ctype_byname<wchar_t>::ctype_byname(char const*, unsigned long)
 std::ctype_byname<wchar_t>::ctype_byname(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&, unsigned long)
 std::ctype_byname<wchar_t>::ctype_byname(std::string const&, unsigned long)
 std::ctype_byname<wchar_t>::~ctype_byname()
+std::default_delete<std::thread::_State>& std::__get_helper<1ul, std::default_delete<std::thread::_State>>(std::_Tuple_impl<1ul, std::default_delete<std::thread::_State>, >&)
+std::default_delete<std::thread::_State>::operator()(std::thread::_State*) const
 std::deque<std::__detail::_StateSeq<std::regex_traits<char>>, std::allocator<std::__detail::_StateSeq<std::regex_traits<char>>>>::_M_reallocate_map(unsigned long, bool)
 std::deque<std::__detail::_StateSeq<std::regex_traits<char>>, std::allocator<std::__detail::_StateSeq<std::regex_traits<char>>>>::push_back(std::__detail::_StateSeq<std::regex_traits<char>> const&)
 std::domain_error::domain_error(char const*)
@@ -8759,11 +8839,13 @@ std::enable_if<std::__and_<std::__not_<std::__is_tuple_like<std::ios_base::_Word
 std::enable_if<std::__and_<std::__not_<std::__is_tuple_like<std::ios_base::_Words>>, std::is_move_constructible<std::ios_base::_Words>, std::is_move_assignable<std::ios_base::_Words>>::value, void>::type std::swap<std::ios_base::_Words>(std::ios_base::_Words&, std::ios_base::_Words&)
 std::enable_if<std::__and_<std::__not_<std::__is_tuple_like<std::locale>>, std::is_move_constructible<std::locale>, std::is_move_assignable<std::locale>>::value, void>::type std::swap<std::locale>(std::locale&, std::locale&)
 std::enable_if<std::__and_<std::__not_<std::__is_tuple_like<std::ostream*>>, std::is_move_constructible<std::ostream*>, std::is_move_assignable<std::ostream*>>::value, void>::type std::swap<std::ostream*>(std::ostream*&, std::ostream*&)
+std::enable_if<std::__and_<std::__not_<std::__is_tuple_like<std::thread::_Impl_base*>>, std::is_move_constructible<std::thread::_Impl_base*>, std::is_move_assignable<std::thread::_Impl_base*>>::value, void>::type std::swap<std::thread::_Impl_base*>(std::thread::_Impl_base*&, std::thread::_Impl_base*&)
 std::enable_if<std::__and_<std::__not_<std::__is_tuple_like<unsigned int>>, std::is_move_constructible<unsigned int>, std::is_move_assignable<unsigned int>>::value, void>::type std::swap<unsigned int>(unsigned int&, unsigned int&)
 std::enable_if<std::__and_<std::__not_<std::__is_tuple_like<unsigned long>>, std::is_move_constructible<unsigned long>, std::is_move_assignable<unsigned long>>::value, void>::type std::swap<unsigned long>(unsigned long&, unsigned long&)
 std::enable_if<std::__and_<std::__not_<std::__is_tuple_like<wchar_t*>>, std::is_move_constructible<wchar_t*>, std::is_move_assignable<wchar_t*>>::value, void>::type std::swap<wchar_t*>(wchar_t*&, wchar_t*&)
 std::enable_if<std::__and_<std::__not_<std::__is_tuple_like<wchar_t>>, std::is_move_constructible<wchar_t>, std::is_move_assignable<wchar_t>>::value, void>::type std::swap<wchar_t>(wchar_t&, wchar_t&)
 std::enable_if<std::__is_swappable<std::ios_base::_Words>::value, void>::type std::swap<std::ios_base::_Words, 8ul>(std::ios_base::_Words (&) [8ul], std::ios_base::_Words (&) [8ul])
+std::enable_if<std::chrono::__is_duration<std::chrono::duration<long, std::ratio<1l, 1000000000l>>>::value, std::chrono::duration<long, std::ratio<1l, 1000000000l>>>::type std::chrono::duration_cast<std::chrono::duration<long, std::ratio<1l, 1000000000l>>, long, std::ratio<1l, 1l>>(std::chrono::duration<long, std::ratio<1l, 1l>> const&)
 std::error_code::category() const
 std::error_code::default_error_condition() const
 std::error_code::error_code(int, std::_V2::error_category const&)
@@ -9070,6 +9152,7 @@ std::logic_error::operator=(std::logic_error const&)
 std::logic_error::operator=(std::logic_error&&)
 std::logic_error::what() const
 std::logic_error::~logic_error()
+std::make_error_code(std::errc)
 std::make_error_code(std::io_errc)
 std::messages<char> const& std::use_facet<std::messages<char>>(std::locale const&)
 std::messages<char> const* std::__try_use_facet<std::messages<char>>(std::locale const&)
@@ -9270,7 +9353,10 @@ std::moneypunct_byname<wchar_t, true>::intl
 std::moneypunct_byname<wchar_t, true>::moneypunct_byname(char const*, unsigned long)
 std::moneypunct_byname<wchar_t, true>::moneypunct_byname(std::string const&, unsigned long)
 std::moneypunct_byname<wchar_t, true>::~moneypunct_byname()
+std::mutex::native_handle()
+std::mutex::unlock()
 std::nothrow
+std::notify_all_at_thread_exit(std::condition_variable&, std::unique_lock<std::mutex>)
 std::nullptr_t&& std::forward<std::nullptr_t>(std::remove_reference<std::nullptr_t&&>::type&)
 std::nullptr_t&& std::forward<std::nullptr_t>(std::remove_reference<std::nullptr_t>::type&)
 std::num_get<char, std::istreambuf_iterator<char, std::char_traits<char>>> const& std::__check_facet<std::num_get<char, std::istreambuf_iterator<char, std::char_traits<char>>>>(std::num_get<char, std::istreambuf_iterator<char, std::char_traits<char>>> const*)
@@ -9432,11 +9518,13 @@ std::numpunct_byname<wchar_t>::numpunct_byname(char const*, unsigned long)
 std::numpunct_byname<wchar_t>::numpunct_byname(std::string const&, unsigned long)
 std::numpunct_byname<wchar_t>::~numpunct_byname()
 std::once_flag::_Prepare_execution::_Prepare_execution<void std::call_once<void (*)(google::protobuf::FieldDescriptor const*), google::protobuf::FieldDescriptor const*>(std::once_flag&, void (*&&)(google::protobuf::FieldDescriptor const*), google::protobuf::FieldDescriptor const*&&)::'lambda'()>(void std::call_once<void (*)(google::protobuf::FieldDescriptor const*), google::protobuf::FieldDescriptor const*>(std::once_flag&, void (*&&)(google::protobuf::FieldDescriptor const*), google::protobuf::FieldDescriptor const*&&)::'lambda'()&)::'lambda'()::_FUN()
+std::operator!=(std::thread::id, std::thread::id)
 std::operator&(std::_Ios_Fmtflags, std::_Ios_Fmtflags)
 std::operator&(std::_Ios_Iostate, std::_Ios_Iostate)
 std::operator&(std::_Ios_Openmode, std::_Ios_Openmode)
 std::operator&=(std::_Ios_Fmtflags&, std::_Ios_Fmtflags)
 std::operator==(std::error_condition const&, std::error_condition const&)
+std::operator==(std::thread::id, std::thread::id)
 std::operator|(std::_Ios_Fmtflags, std::_Ios_Fmtflags)
 std::operator|(std::_Ios_Iostate, std::_Ios_Iostate)
 std::operator|(std::_Ios_Openmode, std::_Ios_Openmode)
@@ -9566,6 +9654,7 @@ std::remove_reference<std::_Ios_Openmode&>::type&& std::move<std::_Ios_Openmode&
 std::remove_reference<std::__basic_file<char>&>::type&& std::move<std::__basic_file<char>&>(std::__basic_file<char>&)
 std::remove_reference<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>&>::type&& std::move<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>&>(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>&)
 std::remove_reference<std::__cxx11::basic_string<wchar_t, std::char_traits<wchar_t>, std::allocator<wchar_t>>&>::type&& std::move<std::__cxx11::basic_string<wchar_t, std::char_traits<wchar_t>, std::allocator<wchar_t>>&>(std::__cxx11::basic_string<wchar_t, std::char_traits<wchar_t>, std::allocator<wchar_t>>&)
+std::remove_reference<std::__shared_ptr<std::thread::_Impl_base, (__gnu_cxx::_Lock_policy)2>&>::type&& std::move<std::__shared_ptr<std::thread::_Impl_base, (__gnu_cxx::_Lock_policy)2>&>(std::__shared_ptr<std::thread::_Impl_base, (__gnu_cxx::_Lock_policy)2>&)
 std::remove_reference<std::allocator<char>&>::type&& std::move<std::allocator<char>&>(std::allocator<char>&)
 std::remove_reference<std::allocator<wchar_t>&>::type&& std::move<std::allocator<wchar_t>&>(std::allocator<wchar_t>&)
 std::remove_reference<std::basic_filebuf<char, std::char_traits<char>>&>::type&& std::move<std::basic_filebuf<char, std::char_traits<char>>&>(std::basic_filebuf<char, std::char_traits<char>>&)
@@ -9594,8 +9683,11 @@ std::remove_reference<std::ios_base::_Words*&>::type&& std::move<std::ios_base::
 std::remove_reference<std::iostream&>::type&& std::move<std::iostream&>(std::iostream&)
 std::remove_reference<std::locale&>::type&& std::move<std::locale&>(std::locale&)
 std::remove_reference<std::ostream*&>::type&& std::move<std::ostream*&>(std::ostream*&)
+std::remove_reference<std::shared_ptr<std::thread::_Impl_base>&>::type&& std::move<std::shared_ptr<std::thread::_Impl_base>&>(std::shared_ptr<std::thread::_Impl_base>&)
 std::remove_reference<std::string&>::type&& std::move<std::string&>(std::string&)
 std::remove_reference<std::string::_Alloc_hider&>::type&& std::move<std::string::_Alloc_hider&>(std::string::_Alloc_hider&)
+std::remove_reference<std::thread::_Impl_base*&>::type&& std::move<std::thread::_Impl_base*&>(std::thread::_Impl_base*&)
+std::remove_reference<std::thread::_State*&>::type&& std::move<std::thread::_State*&>(std::thread::_State*&)
 std::remove_reference<unsigned int&>::type&& std::move<unsigned int&>(unsigned int&)
 std::remove_reference<unsigned long&>::type&& std::move<unsigned long&>(unsigned long&)
 std::remove_reference<wchar_t&>::type&& std::move<wchar_t&>(wchar_t&)
@@ -9620,6 +9712,9 @@ std::runtime_error::~runtime_error()
 std::set_new_handler(void (*)())
 std::set_terminate(void (*)())
 std::set_unexpected(void (*)())
+std::shared_ptr<std::thread::_Impl_base>::operator=(std::shared_ptr<std::thread::_Impl_base>&&)
+std::shared_ptr<std::thread::_Impl_base>::shared_ptr(std::shared_ptr<std::thread::_Impl_base>&&)
+std::shared_ptr<std::thread::_Impl_base>::~shared_ptr()
 std::string
 std::string std::__str_concat<std::string>(std::string::value_type const*, std::string::size_type, std::string::value_type const*, std::string::size_type, std::string::allocator_type const&)
 std::string std::regex_traits<char>::lookup_collatename<char const*>(char const*, char const*) const
@@ -9793,6 +9888,20 @@ std::system_error::system_error(std::error_code, char const*)
 std::system_error::system_error(std::error_code, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&)
 std::system_error::~system_error()
 std::terminate()
+std::this_thread::__sleep_for(std::chrono::duration<long, std::ratio<1l, 1l>>, std::chrono::duration<long, std::ratio<1l, 1000000000l>>)
+std::thread::_M_start_thread(std::shared_ptr<std::thread::_Impl_base>)
+std::thread::_M_start_thread(std::shared_ptr<std::thread::_Impl_base>, void (*)())
+std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State>>, void (*)())
+std::thread::_M_thread_deps_never_run()
+std::thread::_State* const& std::__get_helper<0ul, std::thread::_State*, std::default_delete<std::thread::_State>>(std::_Tuple_impl<0ul, std::thread::_State*, std::default_delete<std::thread::_State>> const&)
+std::thread::_State*& std::__get_helper<0ul, std::thread::_State*, std::default_delete<std::thread::_State>>(std::_Tuple_impl<0ul, std::thread::_State*, std::default_delete<std::thread::_State>>&)
+std::thread::_State::~_State()
+std::thread::_State_impl<std::thread::_Invoker<std::tuple<tinybvh::JobSystem::Initialize()::'lambda'()>>>::_M_run()
+std::thread::_State_impl<std::thread::_Invoker<std::tuple<tinybvh::JobSystem::Initialize()::'lambda'()>>>::~_State_impl()
+std::thread::detach()
+std::thread::hardware_concurrency()
+std::thread::id::id()
+std::thread::join()
 std::time_base::dateorder std::__facet_shims::__time_get_dateorder<char>(std::integral_constant<bool, false>, std::locale::facet const*)
 std::time_base::dateorder std::__facet_shims::__time_get_dateorder<char>(std::integral_constant<bool, true>, std::locale::facet const*)
 std::time_base::dateorder std::__facet_shims::__time_get_dateorder<wchar_t>(std::integral_constant<bool, false>, std::locale::facet const*)
@@ -9878,6 +9987,10 @@ std::time_put_byname<wchar_t, std::ostreambuf_iterator<wchar_t, std::char_traits
 std::time_put_byname<wchar_t, std::ostreambuf_iterator<wchar_t, std::char_traits<wchar_t>>>::time_put_byname(std::string const&, unsigned long)
 std::time_put_byname<wchar_t, std::ostreambuf_iterator<wchar_t, std::char_traits<wchar_t>>>::~time_put_byname()
 std::to_string(int)
+std::tuple<std::thread::_State*, std::default_delete<std::thread::_State>>::tuple<true, true>()
+std::tuple_element<0ul, std::tuple<std::thread::_State*, std::default_delete<std::thread::_State>>>::type const& std::get<0ul, std::thread::_State*, std::default_delete<std::thread::_State>>(std::tuple<std::thread::_State*, std::default_delete<std::thread::_State>> const&)
+std::tuple_element<0ul, std::tuple<std::thread::_State*, std::default_delete<std::thread::_State>>>::type& std::get<0ul, std::thread::_State*, std::default_delete<std::thread::_State>>(std::tuple<std::thread::_State*, std::default_delete<std::thread::_State>>&)
+std::tuple_element<1ul, std::tuple<std::thread::_State*, std::default_delete<std::thread::_State>>>::type& std::get<1ul, std::thread::_State*, std::default_delete<std::thread::_State>>(std::tuple<std::thread::_State*, std::default_delete<std::thread::_State>>&)
 std::type_info::__do_catch(std::type_info const*, void**, unsigned int) const
 std::type_info::__do_upcast(__cxxabiv1::__class_type_info const*, void**) const
 std::type_info::__is_function_p() const
@@ -9893,6 +10006,14 @@ std::underflow_error::underflow_error(std::__cxx11::basic_string<char, std::char
 std::underflow_error::underflow_error(std::string const&)
 std::underflow_error::~underflow_error()
 std::unexpected()
+std::unique_lock<std::mutex>::mutex() const
+std::unique_lock<std::mutex>::release()
+std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State>>::get() const
+std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State>>::get_deleter()
+std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State>>::operator->() const
+std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State>>::release()
+std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State>>::unique_ptr<std::default_delete<std::thread::_State>, void>(std::thread::_State*)
+std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State>>::~unique_ptr()
 std::vector<char, std::allocator<char>>::vector(std::vector<char, std::allocator<char>> const&)
 std::vector<float, std::allocator<float>>::vector(unsigned long, std::allocator<float> const&)
 std::vector<std::Catalog_info*, std::allocator<std::Catalog_info*>>::_M_check_len(unsigned long, char const*) const
@@ -9996,6 +10117,7 @@ three
 throw
 throw 
 tilde
+tinybvh_%u
 to constrain
 tools/images/pulse_editor/cursor_kill.png
 tools/images/pulse_editor/kill_cursor_with_tag.png
@@ -10317,6 +10439,8 @@ typeinfo for std::range_error
 typeinfo for std::regex_error
 typeinfo for std::runtime_error
 typeinfo for std::system_error
+typeinfo for std::thread::_State
+typeinfo for std::thread::_State_impl<std::thread::_Invoker<std::tuple<tinybvh::JobSystem::Initialize()::'lambda'()>>>
 typeinfo for std::time_base
 typeinfo for std::time_get<char, std::istreambuf_iterator<char, std::char_traits<char>>>
 typeinfo for std::time_get<wchar_t, std::istreambuf_iterator<wchar_t, std::char_traits<wchar_t>>>
@@ -10617,6 +10741,8 @@ typeinfo name for std::range_error
 typeinfo name for std::regex_error
 typeinfo name for std::runtime_error
 typeinfo name for std::system_error
+typeinfo name for std::thread::_State
+typeinfo name for std::thread::_State_impl<std::thread::_Invoker<std::tuple<tinybvh::JobSystem::Initialize()::'lambda'()>>>
 typeinfo name for std::time_base
 typeinfo name for std::time_get<char, std::istreambuf_iterator<char, std::char_traits<char>>>
 typeinfo name for std::time_get<wchar_t, std::istreambuf_iterator<wchar_t, std::char_traits<wchar_t>>>
@@ -11030,6 +11156,8 @@ vtable for std::range_error
 vtable for std::regex_error
 vtable for std::runtime_error
 vtable for std::system_error
+vtable for std::thread::_State
+vtable for std::thread::_State_impl<std::thread::_Invoker<std::tuple<tinybvh::JobSystem::Initialize()::'lambda'()>>>
 vtable for std::time_get<char, std::istreambuf_iterator<char, std::char_traits<char>>>
 vtable for std::time_get<wchar_t, std::istreambuf_iterator<wchar_t, std::char_traits<wchar_t>>>
 vtable for std::time_get_byname<char, std::istreambuf_iterator<char, std::char_traits<char>>>

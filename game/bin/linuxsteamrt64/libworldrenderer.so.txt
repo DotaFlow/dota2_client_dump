@@ -132,7 +132,6 @@ $ORIGIN
 ../../public/tier0/tslist.h
 ../public/tier0/threadtoolstypes.h
 ../public/tier0/utldict.h
-../public/tier0/utlmap.h
 .vpk
 .vwnod
 /dev/random
@@ -611,6 +610,8 @@ CBufferString::ToLowerFast(int)
 CBufferString::TrimTail(char const*)
 CBufferString::TruncateAt(int, bool)
 CCallQueue::ParallelCallQueued(char const*, IThreadPool*)
+CCharBufferFormatOutputStream::PutC(char)
+CCharBufferFormatOutputStream::Terminate()
 CEntityClass::Unserialize( %d:%s:%s )\n{\n
 CEntityComponent_API
 CEntityHandle
@@ -680,10 +681,6 @@ CTSListBase::Detach()
 CTSListBase::InternalPop()
 CTSListBase::InternalPush(TSLNodeBase_t*)
 CTSQueue corruption
-CThreadMultiWaitEvent::CThreadMultiWaitEvent(bool)
-CThreadMultiWaitEvent::Reset()
-CThreadMultiWaitEvent::Set()
-CThreadMultiWaitEvent::~CThreadMultiWaitEvent()
 CThreadRWLock_FastRead::CThreadRWLock_FastRead()
 CThreadRWLock_FastRead::EncounteredComplexReadLockOperation(unsigned int, bool, char const*, int)
 CThreadRWLock_FastRead::HaveWriteLock_BlockReadsNow(bool)
@@ -694,6 +691,7 @@ CThreadSemaphore::~CThreadSemaphore()
 CThreadSyncObject::Wait(unsigned int)
 CThreadSyncObject::WaitImpl(unsigned int)
 CThreadSyncObject::~CThreadSyncObject()
+CThreadedJobSource::SignalEventMonitor(CThreadedJobSource*)
 CUniformRandomStreamImpl<CThreadNullMutex>::CUniformRandomStreamImpl(int)
 CUniformRandomStreamImpl<CThreadNullMutex>::RandomFloat(float, float)
 CUniformRandomStreamImpl<CThreadNullMutex>::RandomInt(int, int)
@@ -901,6 +899,7 @@ ERROR:NoEnumerator:%s:%d
 EXPORTSYSTEM_INTERFACE_VERSION_001
 EarlyInit_Tier0
 EconItemToolModel_001
+Enable multithreading to use std::thread
 Encountered bad enum value "%s" for type %s, entity "%s" field "%s"!\n
 EnsureCapacity
 EnsureElementCapacity
@@ -934,7 +933,6 @@ Failed to update on remove script entity %s of type %s: script entity instance i
 Features
 February
 FillAttr
-FindElement
 Fire an entity output
 FireOutput
 FixedDiv1_C
@@ -954,6 +952,7 @@ FormatTo(IFormatOutputStream*, CFormatStringElement, bool)
 FormatTo(IFormatOutputStream*, CFormatStringElement, double)
 FormatTo(IFormatOutputStream*, CFormatStringElement, float)
 FormatTo(IFormatOutputStream*, CFormatStringElement, int)
+FormatTo(IFormatOutputStream*, CFormatStringElement, std::basic_string_view<char, std::char_traits<char>>)
 FormatTo(IFormatOutputStream*, CFormatStringElement, unsigned int)
 FormatTo(IFormatOutputStream*, CFormatStringElement, void const*)
 Found existing value when inserting into dict - replacing existing value with new value. If this is intended behavior, use InsertOrReplace. If leaving existing values alone is intended, use InsertIfNotFound.
@@ -964,6 +963,7 @@ GAME
 GCC: (SteamRT 14.2.0-19~steamrt3.1+bsrt3.1) 14.2.0
 GCC: (SteamRT 4.8.4-1ubuntu15~12.04+steamrt1.2+srt2) 4.8.4
 GLIBCXX_TUNABLES
+GLIBC_2.12
 GLIBC_2.14
 GLIBC_2.17
 GLIBC_2.2.5
@@ -1279,7 +1279,6 @@ Implicit conversion qangle -> quaternion
 Implicit conversion qangle string -> quaternion 
 Implicit conversion quaternion string -> qangle
 IncludeScript stack overflow\n
-Inconsistent treatment of '%s' (existing key is %s)!\n
 Incorrect keyframe parameters.
 Inert VModuleMetadata
 Init
@@ -1309,7 +1308,6 @@ Invalid collating element in regular expression
 Invalid escape in regular expression
 Invalid range in '{}' in regular expression
 InvokeMiniDumpHandler
-IsValidIndex( i )
 J400ToARGB
 J400ToARGBRow_Any_SSE2
 J400ToARGBRow_C
@@ -1378,6 +1376,7 @@ LoadKV3FromKV1Text_Translated(KeyValues3*, CUtlString*, char const*, KV1TextEsca
 LoadKV3Text_NoHeader(KeyValues3*, CUtlString*, char const*, KV3ID_t const&, char const*, unsigned int)
 LocalServerClientAccess001
 LockForRead
+LoggingSystem_GetChannelColor
 LoggingSystem_GetChannelVerbosity
 LoggingSystem_IsChannelEnabled
 LoggingSystem_Log
@@ -1385,6 +1384,7 @@ LoggingSystem_Log(int, LoggingSeverity_t, Color, char const*, ...)
 LoggingSystem_Log(int, LoggingSeverity_t, LoggingMetaData_t const*, Color, char const*, ...)
 LoggingSystem_Log(int, LoggingSeverity_t, LoggingMetaData_t const*, char const*, ...)
 LoggingSystem_Log(int, LoggingSeverity_t, LoggingRareOptions_t const&, char const*, ...)
+LoggingSystem_LogDirect(int, LoggingSeverity_t, Color, LoggingMetaData_t const*, char const*)
 LoggingSystem_RegisterLoggingChannel
 LooksLikeKV3TextData(void const*, int, KV3ID_t*, char*, int)
 Loongson-2K
@@ -1511,6 +1511,8 @@ N9__gnu_cxx26__concurrence_unlock_errorE
 NSt3_V214error_categoryE
 NSt6locale5facet6__shimE
 NSt6locale5facetE
+NSt6thread11_State_implINS_8_InvokerISt5tupleIJZN7tinybvh9JobSystem10InitializeEvEUlvE_EEEEEE
+NSt6thread6_StateE
 NSt7__cxx1110moneypunctIcLb0EEE
 NSt7__cxx1110moneypunctIcLb1EEE
 NSt7__cxx1110moneypunctIwLb0EEE
@@ -2155,11 +2157,19 @@ St12out_of_range
 St12system_error
 St13__ios_failure
 St13bad_exception
+St13basic_filebufIcSt11char_traitsIcEE
+St13basic_filebufIwSt11char_traitsIwEE
+St13basic_fstreamIcSt11char_traitsIcEE
+St13basic_fstreamIwSt11char_traitsIwEE
 St13basic_istreamIwSt11char_traitsIwEE
 St13basic_ostreamIwSt11char_traitsIwEE
 St13messages_base
 St13runtime_error
+St14basic_ifstreamIcSt11char_traitsIcEE
+St14basic_ifstreamIwSt11char_traitsIwEE
 St14basic_iostreamIwSt11char_traitsIwEE
+St14basic_ofstreamIcSt11char_traitsIcEE
+St14basic_ofstreamIwSt11char_traitsIwEE
 St14codecvt_bynameIcc11__mbstate_tE
 St14codecvt_bynameIwc11__mbstate_tE
 St14collate_bynameIcE
@@ -2268,11 +2278,10 @@ TLS wrapper function for
 TanFrameQuat
 This convar is being accessed prior to ConVar_Register being called
 ThreadAtomicNotifyOne(unsigned int const*)
-ThreadGetCurrentId
 ThreadInMainThread
-ThreadMultiWait
-ThreadMultiWaitObjectSetDestroy
 Thursday
+TinyBVH: %s
+TinyBVHFatalError
 ToolFramework2_002
 ToolSceneNodeFactory_001
 TransposePlane
@@ -2370,10 +2379,16 @@ VP8LGetInfo
 VProfScopeHelper<0, false>::EnterScopeInternalBudgetFlags(char const*, VProfBudgetGroupCallSite&, CUtlSourceLocation const&)
 VRenderDeviceSetupV001
 VTT for 
+VTT for std::basic_fstream<char, std::char_traits<char>>
+VTT for std::basic_fstream<wchar_t, std::char_traits<wchar_t>>
+VTT for std::basic_ifstream<char, std::char_traits<char>>
+VTT for std::basic_ifstream<wchar_t, std::char_traits<wchar_t>>
 VTT for std::basic_iostream<wchar_t, std::char_traits<wchar_t>>
 VTT for std::basic_istream<wchar_t, std::char_traits<wchar_t>>
 VTT for std::basic_istringstream<char, std::char_traits<char>, std::allocator<char>>
 VTT for std::basic_istringstream<wchar_t, std::char_traits<wchar_t>, std::allocator<wchar_t>>
+VTT for std::basic_ofstream<char, std::char_traits<char>>
+VTT for std::basic_ofstream<wchar_t, std::char_traits<wchar_t>>
 VTT for std::basic_ostream<wchar_t, std::char_traits<wchar_t>>
 VTT for std::basic_ostringstream<char, std::char_traits<char>, std::allocator<char>>
 VTT for std::basic_ostringstream<wchar_t, std::char_traits<wchar_t>, std::allocator<wchar_t>>
@@ -2589,7 +2604,10 @@ _V_strncpy
 _V_strnicmp_fast
 _ZNKSt13__facet_shims12__any_stringcvNSt7__cxx1112basic_stringIT_St11char_traitsIS3_ESaIS3_EEEB5cxx11IcEEv
 _ZNKSt13__facet_shims12__any_stringcvNSt7__cxx1112basic_stringIT_St11char_traitsIS3_ESaIS3_EEEB5cxx11IwEEv
+_ZSt10__exchangeIPKcDnET_RS3_OT0_
 _ZSt10__exchangeIPNSt8ios_base14_Callback_listEDnET_RS4_OT0_
+_ZSt10__exchangeIPcDnET_RS2_OT0_
+_ZSt10__exchangeIPwDnET_RS2_OT0_
 __PROCEDURAL
 __UNKNOWN__
 __assert_fail
@@ -2661,6 +2679,7 @@ __dynamic_cast
 __errno_location
 __float128
 __freelocale
+__fxstat
 __gcclibcxx_demangle_callback
 __gmon_start__
 __gnu_cxx::__concat_size_t(char*, unsigned long, unsigned long)
@@ -2779,7 +2798,6 @@ allocator
 alnum
 alpha
 ampersand
-an attr
 apostrophe
 array
 asterisk
@@ -2794,6 +2812,12 @@ bad partition length
 bad_function_call
 bank_unique_id
 base
+basic_filebuf::_M_convert_to_external conversion error
+basic_filebuf::underflow codecvt::max_length() is not valid
+basic_filebuf::underflow error reading the file
+basic_filebuf::underflow incomplete character in file
+basic_filebuf::underflow invalid byte sequence in file
+basic_filebuf::xsgetn error reading the file
 basic_ios::clear
 basic_iostream
 basic_istream
@@ -2857,6 +2881,7 @@ bool std::__detail::_Compiler<std::regex_traits<char>>::_M_expression_term<true,
 bool std::__detail::_Compiler<std::regex_traits<char>>::_M_expression_term<true, false>(std::__detail::_Compiler<std::regex_traits<char>>::_BracketState&, std::__detail::_BracketMatcher<std::regex_traits<char>, true, false>&)::'lambda'(char)::operator()(char) const
 bool std::__detail::_Compiler<std::regex_traits<char>>::_M_expression_term<true, true>(std::__detail::_Compiler<std::regex_traits<char>>::_BracketState&, std::__detail::_BracketMatcher<std::regex_traits<char>, true, true>&)
 bool std::__detail::_Compiler<std::regex_traits<char>>::_M_expression_term<true, true>(std::__detail::_Compiler<std::regex_traits<char>>::_BracketState&, std::__detail::_BracketMatcher<std::regex_traits<char>, true, true>&)::'lambda'(char)::operator()(char) const
+bool std::__exchange<bool, bool>(bool&, bool&&)
 bool std::has_facet<std::__cxx11::collate<char>>(std::locale const&)
 bool std::has_facet<std::__cxx11::collate<wchar_t>>(std::locale const&)
 bool std::has_facet<std::__cxx11::messages<char>>(std::locale const&)
@@ -2897,6 +2922,7 @@ bool std::has_facet<std::time_get<char, std::istreambuf_iterator<char, std::char
 bool std::has_facet<std::time_get<wchar_t, std::istreambuf_iterator<wchar_t, std::char_traits<wchar_t>>>>(std::locale const&)
 bool std::has_facet<std::time_put<char, std::ostreambuf_iterator<char, std::char_traits<char>>>>(std::locale const&)
 bool std::has_facet<std::time_put<wchar_t, std::ostreambuf_iterator<wchar_t, std::char_traits<wchar_t>>>>(std::locale const&)
+bool std::operator!=<__mbstate_t>(std::fpos<__mbstate_t> const&, std::fpos<__mbstate_t> const&)
 bool std::operator!=<char, std::char_traits<char>, std::allocator<char>>(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&, char const*)
 bool std::operator!=<char, std::char_traits<char>>(std::istreambuf_iterator<char, std::char_traits<char>> const&, std::istreambuf_iterator<char, std::char_traits<char>> const&)
 bool std::operator!=<wchar_t, std::char_traits<wchar_t>>(std::istreambuf_iterator<wchar_t, std::char_traits<wchar_t>> const&, std::istreambuf_iterator<wchar_t, std::char_traits<wchar_t>> const&)
@@ -2905,6 +2931,7 @@ bool std::operator==<char, std::char_traits<char>, std::allocator<char>>(std::__
 bool std::operator==<char, std::char_traits<char>, std::allocator<char>>(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&)
 bool std::operator==<char, std::char_traits<char>>(std::istreambuf_iterator<char, std::char_traits<char>> const&, std::istreambuf_iterator<char, std::char_traits<char>> const&)
 bool std::operator==<wchar_t, std::char_traits<wchar_t>>(std::istreambuf_iterator<wchar_t, std::char_traits<wchar_t>> const&, std::istreambuf_iterator<wchar_t, std::char_traits<wchar_t>> const&)
+bool&& std::forward<bool>(std::remove_reference<bool>::type&)
 boolean
 bpp >= 1 && bpp <= 4
 btowc
@@ -2926,9 +2953,11 @@ char
 char const (&std::forward<char const (&) [10]>(std::remove_reference<char const (&) [10]>::type&)) [10]
 char const (&std::forward<char const (&) [9]>(std::remove_reference<char const (&) [9]>::type&)) [9]
 char const* std::__addressof<char const>(char const&)
+char const* std::__exchange<char const*, std::nullptr_t>(char const*&, std::nullptr_t&&)
 char const* std::addressof<char const>(char const&)
 char* std::__add_grouping<char>(char*, char, char const*, unsigned long, char const*, char const*)
 char* std::__addressof<char>(char&)
+char* std::__exchange<char*, std::nullptr_t>(char*&, std::nullptr_t&&)
 char* std::addressof<char>(char&)
 char* std::string::_S_construct<__gnu_cxx::__normal_iterator<char*, std::string>>(__gnu_cxx::__normal_iterator<char*, std::string>, __gnu_cxx::__normal_iterator<char*, std::string>, std::allocator<char> const&)
 char* std::string::_S_construct<__gnu_cxx::__normal_iterator<char*, std::string>>(__gnu_cxx::__normal_iterator<char*, std::string>, __gnu_cxx::__normal_iterator<char*, std::string>, std::allocator<char> const&, std::forward_iterator_tag)
@@ -2945,6 +2974,7 @@ char32_t const& std::min<char32_t>(char32_t const&, char32_t const&)
 char8_t
 character
 circumflex
+clock_gettime
 close
 cntrl
 co_await 
@@ -3014,11 +3044,14 @@ f5J5J5J5J5J5J5J5J5J5J5J5J5J5J5J5Jx
 false
 fast
 fclose
+fdopen
 feof
+fflush
 fgets
 field_flags
 field_type
 fields
+fileno
 filesystem_stdio
 final %s\n
 five
@@ -3061,6 +3094,7 @@ g_nSequentialIndices<int>
 g_pMemAlloc
 g_pThreadPool
 generic
+get_nprocs
 getentropy
 glibcxx.eh_pool
 global constructors keyed to 
@@ -3127,6 +3161,7 @@ iboxwidth > 0
 iconv
 iconv_close
 iconv_open
+inc_tiny_bvh.h
 initializer for module 
 int const& std::min<int>(int const&, int const&)
 int std::__exchange<int, std::ios_base::'unnamed'>(std::ios_base::'unnamed'&, std::ios_base::'unnamed'&&)
@@ -3204,6 +3239,7 @@ locale::facet::_S_lc_ctype_c_locale duplocale error
 locale::facet::_S_lc_ctype_c_locale newlocale error
 log1p
 log1pf
+log2f
 long
 long const& std::min<long>(long const&, long const&)
 long double
@@ -3212,6 +3248,7 @@ long std::__copy_streambufs<char, std::char_traits<char>>(std::basic_streambuf<c
 long std::__copy_streambufs<wchar_t, std::char_traits<wchar_t>>(std::basic_streambuf<wchar_t, std::char_traits<wchar_t>>*, std::basic_streambuf<wchar_t, std::char_traits<wchar_t>>*)
 long std::__copy_streambufs_eof<char, std::char_traits<char>>(std::basic_streambuf<char, std::char_traits<char>>*, std::basic_streambuf<char, std::char_traits<char>>*, bool&)
 long std::__copy_streambufs_eof<wchar_t, std::char_traits<wchar_t>>(std::basic_streambuf<wchar_t, std::char_traits<wchar_t>>*, std::basic_streambuf<wchar_t, std::char_traits<wchar_t>>*, bool&)
+long std::__exchange<long, int>(long&, int&&)
 longjmp
 loongson-ext
 loongson-mmi
@@ -3219,6 +3256,7 @@ lower
 lowprecisionuv
 lowprecisionuv1
 lroundf
+lseek
 m_Format
 m_InstanceOrientations32
 m_LambdaSubscriptions
@@ -3256,6 +3294,7 @@ modifierhandle,
 mold 2.36.0 (compatible with GNU ld)
 mt19937
 nTries < 10000000
+nanosleep
 net_array
 new 
 new[]
@@ -3267,6 +3306,8 @@ no memory during frame initialization.
 noexcept
 non-transaction clone for 
 non-virtual thunk to 
+non-virtual thunk to std::basic_fstream<char, std::char_traits<char>>::~basic_fstream()
+non-virtual thunk to std::basic_fstream<wchar_t, std::char_traits<wchar_t>>::~basic_fstream()
 non-virtual thunk to std::basic_iostream<char, std::char_traits<char>>::~basic_iostream()
 non-virtual thunk to std::basic_iostream<wchar_t, std::char_traits<wchar_t>>::~basic_iostream()
 non-virtual thunk to std::basic_stringstream<char, std::char_traits<char>, std::allocator<char>>::~basic_stringstream()
@@ -3314,15 +3355,27 @@ period
 phys_res
 plus-sign
 pointer, 
+poll
 port_name
+posix_memalign
 posxyz
 print
 printf
 pthread_cond_broadcast
+pthread_cond_destroy
+pthread_cond_signal
 pthread_cond_wait
+pthread_create
+pthread_detach
+pthread_getspecific
+pthread_join
+pthread_key_create
+pthread_key_delete
 pthread_mutex_lock
 pthread_mutex_unlock
 pthread_once
+pthread_setname_np
+pthread_setspecific
 pulse_open_graph_id %u %u
 punct
 quaternion
@@ -3365,16 +3418,19 @@ retval
 right-curly-bracket
 right-parenthesis
 right-square-bracket
+roundf
 s5J5J5J5J5J5J5J5J5J5J5J5J5J5J5J5Jx
 sRGB
 scale <= 32768
 scale >= 256
 scenesystem
+sched_yield
 scripts/vscripts/
 scripts/vscripts/%s
 secure_getenv
 semicolon
 setlocale
+setvbuf
 seven
 short
 signed char
@@ -3382,6 +3438,7 @@ sincosf
 sizeof 
 sizeof...
 slash
+snprintf
 source_file
 source_line
 space
@@ -3446,6 +3503,13 @@ std::_Function_handler<bool (char), std::__detail::_CharMatcher<std::regex_trait
 std::_Function_handler<bool (char), std::__detail::_CharMatcher<std::regex_traits<char>, true, false>>::_M_manager(std::_Any_data&, std::_Any_data const&, std::_Manager_operation)
 std::_Function_handler<bool (char), std::__detail::_CharMatcher<std::regex_traits<char>, true, true>>::_M_invoke(std::_Any_data const&, char&&)
 std::_Function_handler<bool (char), std::__detail::_CharMatcher<std::regex_traits<char>, true, true>>::_M_manager(std::_Any_data&, std::_Any_data const&, std::_Manager_operation)
+std::_Head_base<0ul, std::thread::_State*, false>::_Head_base()
+std::_Head_base<0ul, std::thread::_State*, false>::_M_head(std::_Head_base<0ul, std::thread::_State*, false> const&)
+std::_Head_base<0ul, std::thread::_State*, false>::_M_head(std::_Head_base<0ul, std::thread::_State*, false>&)
+std::_Head_base<1ul, std::default_delete<std::thread::_State>, true>::_Head_base()
+std::_Head_base<1ul, std::default_delete<std::thread::_State>, true>::_M_head(std::_Head_base<1ul, std::default_delete<std::thread::_State>, true>&)
+std::_Ios_Openmode std::__exchange<std::_Ios_Openmode, std::_Ios_Openmode>(std::_Ios_Openmode&, std::_Ios_Openmode&&)
+std::_Ios_Openmode&& std::forward<std::_Ios_Openmode>(std::remove_reference<std::_Ios_Openmode>::type&)
 std::_Rb_tree_black_count(std::_Rb_tree_node_base const*, std::_Rb_tree_node_base const*)
 std::_Rb_tree_decrement(std::_Rb_tree_node_base const*)
 std::_Rb_tree_decrement(std::_Rb_tree_node_base*)
@@ -3460,6 +3524,8 @@ std::_Rb_tree_rotate_right(std::_Rb_tree_node_base*, std::_Rb_tree_node_base*&)
 std::_Setfill<char> std::setfill<char>(char)
 std::_Setfill<wchar_t> std::setfill<wchar_t>(wchar_t)
 std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>::_M_destroy()
+std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>::_M_release()
+std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>::_M_release_last_use()
 std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>::_M_release_last_use_cold()
 std::_Sp_counted_ptr<std::nullptr_t, (__gnu_cxx::_Lock_policy)2>::_M_dispose()
 std::_Sp_counted_ptr_inplace<std::__detail::_NFA<std::regex_traits<char>>, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>::_M_destroy()
@@ -3467,6 +3533,11 @@ std::_Sp_counted_ptr_inplace<std::__detail::_NFA<std::regex_traits<char>>, std::
 std::_Sp_counted_ptr_inplace<std::__detail::_NFA<std::regex_traits<char>>, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>::_M_get_deleter(std::type_info const&)
 std::_Sp_counted_ptr_inplace<std::__detail::_NFA<std::regex_traits<char>>, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>::~_Sp_counted_ptr_inplace()
 std::_Sp_make_shared_tag::_S_ti()::__tag
+std::_Tuple_impl<0ul, std::thread::_State*, std::default_delete<std::thread::_State>>::_M_head(std::_Tuple_impl<0ul, std::thread::_State*, std::default_delete<std::thread::_State>> const&)
+std::_Tuple_impl<0ul, std::thread::_State*, std::default_delete<std::thread::_State>>::_M_head(std::_Tuple_impl<0ul, std::thread::_State*, std::default_delete<std::thread::_State>>&)
+std::_Tuple_impl<0ul, std::thread::_State*, std::default_delete<std::thread::_State>>::_Tuple_impl()
+std::_Tuple_impl<1ul, std::default_delete<std::thread::_State>>::_M_head(std::_Tuple_impl<1ul, std::default_delete<std::thread::_State>>&)
+std::_Tuple_impl<1ul, std::default_delete<std::thread::_State>>::_Tuple_impl()
 std::_V2::error_category::_M_message(int) const
 std::_V2::error_category::_M_message[abi:cxx11](int) const
 std::_V2::error_category::default_error_condition(int) const
@@ -3485,7 +3556,33 @@ std::_Vector_base<std::Catalog_info*, std::allocator<std::Catalog_info*>>::_Vect
 std::_Vector_base<std::Catalog_info*, std::allocator<std::Catalog_info*>>::_Vector_impl::~_Vector_impl()
 std::_Vector_base<std::Catalog_info*, std::allocator<std::Catalog_info*>>::_Vector_impl_data::_Vector_impl_data()
 std::_Vector_base<std::Catalog_info*, std::allocator<std::Catalog_info*>>::~_Vector_base()
+std::__at_thread_exit(std::__at_thread_exit_elt*)
+std::__basic_file<char>::__basic_file(pthread_mutex_t*)
+std::__basic_file<char>::__basic_file(std::__basic_file<char>&&, pthread_mutex_t*)
+std::__basic_file<char>::close()
+std::__basic_file<char>::fd()
+std::__basic_file<char>::file()
+std::__basic_file<char>::is_open() const
+std::__basic_file<char>::native_handle() const
+std::__basic_file<char>::open(char const*, std::_Ios_Openmode, int)
+std::__basic_file<char>::seekoff(long, std::_Ios_Seekdir)
+std::__basic_file<char>::showmanyc()
+std::__basic_file<char>::swap(std::__basic_file<char>&)
+std::__basic_file<char>::sync()
+std::__basic_file<char>::sys_open(_IO_FILE*, std::_Ios_Openmode)
+std::__basic_file<char>::sys_open(int, std::_Ios_Openmode)
+std::__basic_file<char>::xsgetn(char*, long)
+std::__basic_file<char>::xsputn(char const*, long)
+std::__basic_file<char>::xsputn_2(char const*, long, char const*, long)
+std::__basic_file<char>::~__basic_file()
 std::__codecvt_abstract_base<char, char, __mbstate_t>::__codecvt_abstract_base(unsigned long)
+std::__codecvt_abstract_base<char, char, __mbstate_t>::always_noconv() const
+std::__codecvt_abstract_base<char, char, __mbstate_t>::encoding() const
+std::__codecvt_abstract_base<char, char, __mbstate_t>::in(__mbstate_t&, char const*, char const*, char const*&, char*, char*, char*&) const
+std::__codecvt_abstract_base<char, char, __mbstate_t>::length(__mbstate_t&, char const*, char const*, unsigned long) const
+std::__codecvt_abstract_base<char, char, __mbstate_t>::max_length() const
+std::__codecvt_abstract_base<char, char, __mbstate_t>::out(__mbstate_t&, char const*, char const*, char const*&, char*, char*, char*&) const
+std::__codecvt_abstract_base<char, char, __mbstate_t>::unshift(__mbstate_t&, char*, char*, char*&) const
 std::__codecvt_abstract_base<char, char, __mbstate_t>::~__codecvt_abstract_base()
 std::__codecvt_abstract_base<char16_t, char, __mbstate_t>::__codecvt_abstract_base(unsigned long)
 std::__codecvt_abstract_base<char16_t, char, __mbstate_t>::~__codecvt_abstract_base()
@@ -3496,9 +3593,13 @@ std::__codecvt_abstract_base<char32_t, char, __mbstate_t>::~__codecvt_abstract_b
 std::__codecvt_abstract_base<char32_t, char8_t, __mbstate_t>::__codecvt_abstract_base(unsigned long)
 std::__codecvt_abstract_base<char32_t, char8_t, __mbstate_t>::~__codecvt_abstract_base()
 std::__codecvt_abstract_base<wchar_t, char, __mbstate_t>::__codecvt_abstract_base(unsigned long)
+std::__codecvt_abstract_base<wchar_t, char, __mbstate_t>::always_noconv() const
+std::__codecvt_abstract_base<wchar_t, char, __mbstate_t>::encoding() const
 std::__codecvt_abstract_base<wchar_t, char, __mbstate_t>::in(__mbstate_t&, char const*, char const*, char const*&, wchar_t*, wchar_t*, wchar_t*&) const
+std::__codecvt_abstract_base<wchar_t, char, __mbstate_t>::length(__mbstate_t&, char const*, char const*, unsigned long) const
 std::__codecvt_abstract_base<wchar_t, char, __mbstate_t>::max_length() const
 std::__codecvt_abstract_base<wchar_t, char, __mbstate_t>::out(__mbstate_t&, wchar_t const*, wchar_t const*, wchar_t const*&, char*, char*, char*&) const
+std::__codecvt_abstract_base<wchar_t, char, __mbstate_t>::unshift(__mbstate_t&, char*, char*, char*&) const
 std::__codecvt_abstract_base<wchar_t, char, __mbstate_t>::~__codecvt_abstract_base()
 std::__codecvt_utf16_base<char16_t>::do_always_noconv() const
 std::__codecvt_utf16_base<char16_t>::do_encoding() const
@@ -3572,6 +3673,11 @@ std::__codecvt_utf8_utf16_base<wchar_t>::do_max_length() const
 std::__codecvt_utf8_utf16_base<wchar_t>::do_out(__mbstate_t&, wchar_t const*, wchar_t const*, wchar_t const*&, char*, char*, char*&) const
 std::__codecvt_utf8_utf16_base<wchar_t>::do_unshift(__mbstate_t&, char*, char*, char*&) const
 std::__codecvt_utf8_utf16_base<wchar_t>::~__codecvt_utf8_utf16_base()
+std::__condvar::__condvar()
+std::__condvar::notify_all()
+std::__condvar::notify_one()
+std::__condvar::wait(std::mutex&)
+std::__condvar::~__condvar()
 std::__construct_ios_failure(void*, char const*)
 std::__convert_from_v(__locale_struct* const&, char*, int, char const*, ...)
 std::__cow_string::__cow_string()
@@ -4332,6 +4438,7 @@ std::__detail::_Compiler<std::regex_traits<char>>::_M_cur_int_value(int)
 std::__detail::_Compiler<std::regex_traits<char>>::_M_disjunction()
 std::__detail::_Compiler<std::regex_traits<char>>::_M_pop()
 std::__detail::_Compiler<std::regex_traits<char>>::_M_quantifier()
+std::__detail::_Compiler<std::regex_traits<char>>::_M_quantifier()::'lambda'()::operator()() const
 std::__detail::_Compiler<std::regex_traits<char>>::_M_try_char()
 std::__detail::_Executor<__gnu_cxx::__normal_iterator<char const*, std::string>, std::allocator<std::sub_match<__gnu_cxx::__normal_iterator<char const*, std::string>>>, std::regex_traits<char>, false>::_M_dfs(std::__detail::_Executor<__gnu_cxx::__normal_iterator<char const*, std::string>, std::allocator<std::sub_match<__gnu_cxx::__normal_iterator<char const*, std::string>>>, std::regex_traits<char>, false>::_Match_mode, long)
 std::__detail::_Executor<__gnu_cxx::__normal_iterator<char const*, std::string>, std::allocator<std::sub_match<__gnu_cxx::__normal_iterator<char const*, std::string>>>, std::regex_traits<char>, false>::_M_handle_alternative(std::__detail::_Executor<__gnu_cxx::__normal_iterator<char const*, std::string>, std::allocator<std::sub_match<__gnu_cxx::__normal_iterator<char const*, std::string>>>, std::regex_traits<char>, false>::_Match_mode, long)
@@ -4346,6 +4453,21 @@ std::__detail::_Executor<__gnu_cxx::__normal_iterator<char const*, std::string>,
 std::__detail::_Executor<__gnu_cxx::__normal_iterator<char const*, std::string>, std::allocator<std::sub_match<__gnu_cxx::__normal_iterator<char const*, std::string>>>, std::regex_traits<char>, true>::_M_is_word(char) const::__s
 std::__detail::_Executor<__gnu_cxx::__normal_iterator<char const*, std::string>, std::allocator<std::sub_match<__gnu_cxx::__normal_iterator<char const*, std::string>>>, std::regex_traits<char>, true>::_M_lookahead(long)
 std::__detail::_Executor<__gnu_cxx::__normal_iterator<char const*, std::string>, std::allocator<std::sub_match<__gnu_cxx::__normal_iterator<char const*, std::string>>>, std::regex_traits<char>, true>::_M_rep_once_more(std::__detail::_Executor<__gnu_cxx::__normal_iterator<char const*, std::string>, std::allocator<std::sub_match<__gnu_cxx::__normal_iterator<char const*, std::string>>>, std::regex_traits<char>, true>::_Match_mode, long)
+std::__detail::_Executor<char const*, std::allocator<std::sub_match<char const*>>, std::regex_traits<char>, false>::_M_dfs(std::__detail::_Executor<char const*, std::allocator<std::sub_match<char const*>>, std::regex_traits<char>, false>::_Match_mode, long)
+std::__detail::_Executor<char const*, std::allocator<std::sub_match<char const*>>, std::regex_traits<char>, false>::_M_handle_alternative(std::__detail::_Executor<char const*, std::allocator<std::sub_match<char const*>>, std::regex_traits<char>, false>::_Match_mode, long)
+std::__detail::_Executor<char const*, std::allocator<std::sub_match<char const*>>, std::regex_traits<char>, false>::_M_handle_backref(std::__detail::_Executor<char const*, std::allocator<std::sub_match<char const*>>, std::regex_traits<char>, false>::_Match_mode, long)
+std::__detail::_Executor<char const*, std::allocator<std::sub_match<char const*>>, std::regex_traits<char>, false>::_M_handle_repeat(std::__detail::_Executor<char const*, std::allocator<std::sub_match<char const*>>, std::regex_traits<char>, false>::_Match_mode, long)
+std::__detail::_Executor<char const*, std::allocator<std::sub_match<char const*>>, std::regex_traits<char>, false>::_M_handle_word_boundary(std::__detail::_Executor<char const*, std::allocator<std::sub_match<char const*>>, std::regex_traits<char>, false>::_Match_mode, long)
+std::__detail::_Executor<char const*, std::allocator<std::sub_match<char const*>>, std::regex_traits<char>, false>::_M_is_line_terminator(char) const
+std::__detail::_Executor<char const*, std::allocator<std::sub_match<char const*>>, std::regex_traits<char>, false>::_M_is_word(char) const::__s
+std::__detail::_Executor<char const*, std::allocator<std::sub_match<char const*>>, std::regex_traits<char>, false>::_M_lookahead(long)
+std::__detail::_Executor<char const*, std::allocator<std::sub_match<char const*>>, std::regex_traits<char>, false>::_M_rep_once_more(std::__detail::_Executor<char const*, std::allocator<std::sub_match<char const*>>, std::regex_traits<char>, false>::_Match_mode, long)
+std::__detail::_Executor<char const*, std::allocator<std::sub_match<char const*>>, std::regex_traits<char>, true>::_M_dfs(std::__detail::_Executor<char const*, std::allocator<std::sub_match<char const*>>, std::regex_traits<char>, true>::_Match_mode, long)
+std::__detail::_Executor<char const*, std::allocator<std::sub_match<char const*>>, std::regex_traits<char>, true>::_M_handle_backref(std::__detail::_Executor<char const*, std::allocator<std::sub_match<char const*>>, std::regex_traits<char>, true>::_Match_mode, long)
+std::__detail::_Executor<char const*, std::allocator<std::sub_match<char const*>>, std::regex_traits<char>, true>::_M_is_line_terminator(char) const
+std::__detail::_Executor<char const*, std::allocator<std::sub_match<char const*>>, std::regex_traits<char>, true>::_M_is_word(char) const::__s
+std::__detail::_Executor<char const*, std::allocator<std::sub_match<char const*>>, std::regex_traits<char>, true>::_M_lookahead(long)
+std::__detail::_Executor<char const*, std::allocator<std::sub_match<char const*>>, std::regex_traits<char>, true>::_M_rep_once_more(std::__detail::_Executor<char const*, std::allocator<std::sub_match<char const*>>, std::regex_traits<char>, true>::_Match_mode, long)
 std::__detail::_NFA<std::regex_traits<char>>::_M_insert_dummy()
 std::__detail::_NFA<std::regex_traits<char>>::_M_insert_matcher(std::function<bool (char)>)
 std::__detail::_NFA<std::regex_traits<char>>::_M_insert_repeat(long, long, bool)
@@ -4430,6 +4552,16 @@ std::__ptr_traits_ptr_to<char const*, char const, false>::pointer_to(char const&
 std::__ptr_traits_ptr_to<char*, char, false>::pointer_to(char&)
 std::__ptr_traits_ptr_to<wchar_t const*, wchar_t const, false>::pointer_to(wchar_t const&)
 std::__ptr_traits_ptr_to<wchar_t*, wchar_t, false>::pointer_to(wchar_t&)
+std::__shared_count<(__gnu_cxx::_Lock_policy)2>::_M_swap(std::__shared_count<(__gnu_cxx::_Lock_policy)2>&)
+std::__shared_count<(__gnu_cxx::_Lock_policy)2>::__shared_count()
+std::__shared_count<(__gnu_cxx::_Lock_policy)2>::~__shared_count()
+std::__shared_ptr<std::thread::_Impl_base, (__gnu_cxx::_Lock_policy)2>::__shared_ptr()
+std::__shared_ptr<std::thread::_Impl_base, (__gnu_cxx::_Lock_policy)2>::__shared_ptr(std::__shared_ptr<std::thread::_Impl_base, (__gnu_cxx::_Lock_policy)2>&&)
+std::__shared_ptr<std::thread::_Impl_base, (__gnu_cxx::_Lock_policy)2>::get() const
+std::__shared_ptr<std::thread::_Impl_base, (__gnu_cxx::_Lock_policy)2>::operator=(std::__shared_ptr<std::thread::_Impl_base, (__gnu_cxx::_Lock_policy)2>&&)
+std::__shared_ptr<std::thread::_Impl_base, (__gnu_cxx::_Lock_policy)2>::reset()
+std::__shared_ptr<std::thread::_Impl_base, (__gnu_cxx::_Lock_policy)2>::swap(std::__shared_ptr<std::thread::_Impl_base, (__gnu_cxx::_Lock_policy)2>&)
+std::__shared_ptr<std::thread::_Impl_base, (__gnu_cxx::_Lock_policy)2>::~__shared_ptr()
 std::__sso_string::__sso_string()
 std::__sso_string::__sso_string(char const*, unsigned long)
 std::__sso_string::__sso_string(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&)
@@ -4505,6 +4637,12 @@ std::__timepunct_cache<char>::~__timepunct_cache()
 std::__timepunct_cache<wchar_t>::_S_timezones
 std::__timepunct_cache<wchar_t>::__timepunct_cache(unsigned long)
 std::__timepunct_cache<wchar_t>::~__timepunct_cache()
+std::__uniq_ptr_data<std::thread::_State, std::default_delete<std::thread::_State>, true, true>::__uniq_ptr_data(std::thread::_State*)
+std::__uniq_ptr_impl<std::thread::_State, std::default_delete<std::thread::_State>>::_M_deleter()
+std::__uniq_ptr_impl<std::thread::_State, std::default_delete<std::thread::_State>>::_M_ptr()
+std::__uniq_ptr_impl<std::thread::_State, std::default_delete<std::thread::_State>>::_M_ptr() const
+std::__uniq_ptr_impl<std::thread::_State, std::default_delete<std::thread::_State>>::__uniq_ptr_impl(std::thread::_State*)
+std::__uniq_ptr_impl<std::thread::_State, std::default_delete<std::thread::_State>>::release()
 std::__use_cache<std::__moneypunct_cache<char, false>>::operator()(std::locale const&) const
 std::__use_cache<std::__moneypunct_cache<char, true>>::operator()(std::locale const&) const
 std::__use_cache<std::__moneypunct_cache<wchar_t, false>>::operator()(std::locale const&) const
@@ -4543,6 +4681,120 @@ std::bad_typeid
 std::bad_typeid::bad_typeid()
 std::bad_typeid::what() const
 std::bad_typeid::~bad_typeid()
+std::basic_filebuf<char, std::char_traits<char>>::_M_allocate_internal_buffer()
+std::basic_filebuf<char, std::char_traits<char>>::_M_convert_to_external(char*, long)
+std::basic_filebuf<char, std::char_traits<char>>::_M_create_pback()
+std::basic_filebuf<char, std::char_traits<char>>::_M_destroy_internal_buffer()
+std::basic_filebuf<char, std::char_traits<char>>::_M_destroy_pback()
+std::basic_filebuf<char, std::char_traits<char>>::_M_get_ext_pos(__mbstate_t&)
+std::basic_filebuf<char, std::char_traits<char>>::_M_seek(long, std::_Ios_Seekdir, __mbstate_t)
+std::basic_filebuf<char, std::char_traits<char>>::_M_set_buffer(long)
+std::basic_filebuf<char, std::char_traits<char>>::_M_terminate_output()
+std::basic_filebuf<char, std::char_traits<char>>::basic_filebuf()
+std::basic_filebuf<char, std::char_traits<char>>::basic_filebuf(std::basic_filebuf<char, std::char_traits<char>>&&)
+std::basic_filebuf<char, std::char_traits<char>>::close()
+std::basic_filebuf<char, std::char_traits<char>>::close()::__close_sentry::__close_sentry(std::basic_filebuf<char, std::char_traits<char>>*)
+std::basic_filebuf<char, std::char_traits<char>>::close()::__close_sentry::~__close_sentry()
+std::basic_filebuf<char, std::char_traits<char>>::imbue(std::locale const&)
+std::basic_filebuf<char, std::char_traits<char>>::is_open() const
+std::basic_filebuf<char, std::char_traits<char>>::open(char const*, std::_Ios_Openmode)
+std::basic_filebuf<char, std::char_traits<char>>::open(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&, std::_Ios_Openmode)
+std::basic_filebuf<char, std::char_traits<char>>::operator=(std::basic_filebuf<char, std::char_traits<char>>&&)
+std::basic_filebuf<char, std::char_traits<char>>::overflow(int)
+std::basic_filebuf<char, std::char_traits<char>>::pbackfail(int)
+std::basic_filebuf<char, std::char_traits<char>>::seekoff(long, std::_Ios_Seekdir, std::_Ios_Openmode)
+std::basic_filebuf<char, std::char_traits<char>>::seekpos(std::fpos<__mbstate_t>, std::_Ios_Openmode)
+std::basic_filebuf<char, std::char_traits<char>>::setbuf(char*, long)
+std::basic_filebuf<char, std::char_traits<char>>::showmanyc()
+std::basic_filebuf<char, std::char_traits<char>>::swap(std::basic_filebuf<char, std::char_traits<char>>&)
+std::basic_filebuf<char, std::char_traits<char>>::sync()
+std::basic_filebuf<char, std::char_traits<char>>::underflow()
+std::basic_filebuf<char, std::char_traits<char>>::xsgetn(char*, long)
+std::basic_filebuf<char, std::char_traits<char>>::xsputn(char const*, long)
+std::basic_filebuf<char, std::char_traits<char>>::~basic_filebuf()
+std::basic_filebuf<wchar_t, std::char_traits<wchar_t>>::_M_allocate_internal_buffer()
+std::basic_filebuf<wchar_t, std::char_traits<wchar_t>>::_M_convert_to_external(wchar_t*, long)
+std::basic_filebuf<wchar_t, std::char_traits<wchar_t>>::_M_create_pback()
+std::basic_filebuf<wchar_t, std::char_traits<wchar_t>>::_M_destroy_internal_buffer()
+std::basic_filebuf<wchar_t, std::char_traits<wchar_t>>::_M_destroy_pback()
+std::basic_filebuf<wchar_t, std::char_traits<wchar_t>>::_M_get_ext_pos(__mbstate_t&)
+std::basic_filebuf<wchar_t, std::char_traits<wchar_t>>::_M_seek(long, std::_Ios_Seekdir, __mbstate_t)
+std::basic_filebuf<wchar_t, std::char_traits<wchar_t>>::_M_set_buffer(long)
+std::basic_filebuf<wchar_t, std::char_traits<wchar_t>>::_M_terminate_output()
+std::basic_filebuf<wchar_t, std::char_traits<wchar_t>>::basic_filebuf()
+std::basic_filebuf<wchar_t, std::char_traits<wchar_t>>::basic_filebuf(std::basic_filebuf<wchar_t, std::char_traits<wchar_t>>&&)
+std::basic_filebuf<wchar_t, std::char_traits<wchar_t>>::close()
+std::basic_filebuf<wchar_t, std::char_traits<wchar_t>>::close()::__close_sentry::__close_sentry(std::basic_filebuf<wchar_t, std::char_traits<wchar_t>>*)
+std::basic_filebuf<wchar_t, std::char_traits<wchar_t>>::close()::__close_sentry::~__close_sentry()
+std::basic_filebuf<wchar_t, std::char_traits<wchar_t>>::imbue(std::locale const&)
+std::basic_filebuf<wchar_t, std::char_traits<wchar_t>>::is_open() const
+std::basic_filebuf<wchar_t, std::char_traits<wchar_t>>::open(char const*, std::_Ios_Openmode)
+std::basic_filebuf<wchar_t, std::char_traits<wchar_t>>::open(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&, std::_Ios_Openmode)
+std::basic_filebuf<wchar_t, std::char_traits<wchar_t>>::operator=(std::basic_filebuf<wchar_t, std::char_traits<wchar_t>>&&)
+std::basic_filebuf<wchar_t, std::char_traits<wchar_t>>::overflow(unsigned int)
+std::basic_filebuf<wchar_t, std::char_traits<wchar_t>>::pbackfail(unsigned int)
+std::basic_filebuf<wchar_t, std::char_traits<wchar_t>>::seekoff(long, std::_Ios_Seekdir, std::_Ios_Openmode)
+std::basic_filebuf<wchar_t, std::char_traits<wchar_t>>::seekpos(std::fpos<__mbstate_t>, std::_Ios_Openmode)
+std::basic_filebuf<wchar_t, std::char_traits<wchar_t>>::setbuf(wchar_t*, long)
+std::basic_filebuf<wchar_t, std::char_traits<wchar_t>>::showmanyc()
+std::basic_filebuf<wchar_t, std::char_traits<wchar_t>>::swap(std::basic_filebuf<wchar_t, std::char_traits<wchar_t>>&)
+std::basic_filebuf<wchar_t, std::char_traits<wchar_t>>::sync()
+std::basic_filebuf<wchar_t, std::char_traits<wchar_t>>::underflow()
+std::basic_filebuf<wchar_t, std::char_traits<wchar_t>>::xsgetn(wchar_t*, long)
+std::basic_filebuf<wchar_t, std::char_traits<wchar_t>>::xsputn(wchar_t const*, long)
+std::basic_filebuf<wchar_t, std::char_traits<wchar_t>>::~basic_filebuf()
+std::basic_fstream<char, std::char_traits<char>>::basic_fstream()
+std::basic_fstream<char, std::char_traits<char>>::basic_fstream(char const*, std::_Ios_Openmode)
+std::basic_fstream<char, std::char_traits<char>>::basic_fstream(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&, std::_Ios_Openmode)
+std::basic_fstream<char, std::char_traits<char>>::basic_fstream(std::basic_fstream<char, std::char_traits<char>>&&)
+std::basic_fstream<char, std::char_traits<char>>::close()
+std::basic_fstream<char, std::char_traits<char>>::is_open()
+std::basic_fstream<char, std::char_traits<char>>::is_open() const
+std::basic_fstream<char, std::char_traits<char>>::open(char const*, std::_Ios_Openmode)
+std::basic_fstream<char, std::char_traits<char>>::open(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&, std::_Ios_Openmode)
+std::basic_fstream<char, std::char_traits<char>>::operator=(std::basic_fstream<char, std::char_traits<char>>&&)
+std::basic_fstream<char, std::char_traits<char>>::rdbuf() const
+std::basic_fstream<char, std::char_traits<char>>::swap(std::basic_fstream<char, std::char_traits<char>>&)
+std::basic_fstream<char, std::char_traits<char>>::~basic_fstream()
+std::basic_fstream<wchar_t, std::char_traits<wchar_t>>::basic_fstream()
+std::basic_fstream<wchar_t, std::char_traits<wchar_t>>::basic_fstream(char const*, std::_Ios_Openmode)
+std::basic_fstream<wchar_t, std::char_traits<wchar_t>>::basic_fstream(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&, std::_Ios_Openmode)
+std::basic_fstream<wchar_t, std::char_traits<wchar_t>>::basic_fstream(std::basic_fstream<wchar_t, std::char_traits<wchar_t>>&&)
+std::basic_fstream<wchar_t, std::char_traits<wchar_t>>::close()
+std::basic_fstream<wchar_t, std::char_traits<wchar_t>>::is_open()
+std::basic_fstream<wchar_t, std::char_traits<wchar_t>>::is_open() const
+std::basic_fstream<wchar_t, std::char_traits<wchar_t>>::open(char const*, std::_Ios_Openmode)
+std::basic_fstream<wchar_t, std::char_traits<wchar_t>>::open(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&, std::_Ios_Openmode)
+std::basic_fstream<wchar_t, std::char_traits<wchar_t>>::operator=(std::basic_fstream<wchar_t, std::char_traits<wchar_t>>&&)
+std::basic_fstream<wchar_t, std::char_traits<wchar_t>>::rdbuf() const
+std::basic_fstream<wchar_t, std::char_traits<wchar_t>>::swap(std::basic_fstream<wchar_t, std::char_traits<wchar_t>>&)
+std::basic_fstream<wchar_t, std::char_traits<wchar_t>>::~basic_fstream()
+std::basic_ifstream<char, std::char_traits<char>>::basic_ifstream()
+std::basic_ifstream<char, std::char_traits<char>>::basic_ifstream(char const*, std::_Ios_Openmode)
+std::basic_ifstream<char, std::char_traits<char>>::basic_ifstream(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&, std::_Ios_Openmode)
+std::basic_ifstream<char, std::char_traits<char>>::basic_ifstream(std::basic_ifstream<char, std::char_traits<char>>&&)
+std::basic_ifstream<char, std::char_traits<char>>::close()
+std::basic_ifstream<char, std::char_traits<char>>::is_open()
+std::basic_ifstream<char, std::char_traits<char>>::is_open() const
+std::basic_ifstream<char, std::char_traits<char>>::open(char const*, std::_Ios_Openmode)
+std::basic_ifstream<char, std::char_traits<char>>::open(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&, std::_Ios_Openmode)
+std::basic_ifstream<char, std::char_traits<char>>::operator=(std::basic_ifstream<char, std::char_traits<char>>&&)
+std::basic_ifstream<char, std::char_traits<char>>::rdbuf() const
+std::basic_ifstream<char, std::char_traits<char>>::swap(std::basic_ifstream<char, std::char_traits<char>>&)
+std::basic_ifstream<char, std::char_traits<char>>::~basic_ifstream()
+std::basic_ifstream<wchar_t, std::char_traits<wchar_t>>::basic_ifstream()
+std::basic_ifstream<wchar_t, std::char_traits<wchar_t>>::basic_ifstream(char const*, std::_Ios_Openmode)
+std::basic_ifstream<wchar_t, std::char_traits<wchar_t>>::basic_ifstream(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&, std::_Ios_Openmode)
+std::basic_ifstream<wchar_t, std::char_traits<wchar_t>>::basic_ifstream(std::basic_ifstream<wchar_t, std::char_traits<wchar_t>>&&)
+std::basic_ifstream<wchar_t, std::char_traits<wchar_t>>::close()
+std::basic_ifstream<wchar_t, std::char_traits<wchar_t>>::is_open()
+std::basic_ifstream<wchar_t, std::char_traits<wchar_t>>::is_open() const
+std::basic_ifstream<wchar_t, std::char_traits<wchar_t>>::open(char const*, std::_Ios_Openmode)
+std::basic_ifstream<wchar_t, std::char_traits<wchar_t>>::open(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&, std::_Ios_Openmode)
+std::basic_ifstream<wchar_t, std::char_traits<wchar_t>>::operator=(std::basic_ifstream<wchar_t, std::char_traits<wchar_t>>&&)
+std::basic_ifstream<wchar_t, std::char_traits<wchar_t>>::rdbuf() const
+std::basic_ifstream<wchar_t, std::char_traits<wchar_t>>::swap(std::basic_ifstream<wchar_t, std::char_traits<wchar_t>>&)
+std::basic_ifstream<wchar_t, std::char_traits<wchar_t>>::~basic_ifstream()
 std::basic_ios<char, std::char_traits<char>> const* std::__addressof<std::basic_ios<char, std::char_traits<char>> const>(std::basic_ios<char, std::char_traits<char>> const&)
 std::basic_ios<char, std::char_traits<char>>::_M_cache_locale(std::locale const&)
 std::basic_ios<char, std::char_traits<char>>::_M_setstate(std::_Ios_Iostate)
@@ -4724,6 +4976,32 @@ std::basic_istringstream<wchar_t, std::char_traits<wchar_t>, std::allocator<wcha
 std::basic_istringstream<wchar_t, std::char_traits<wchar_t>, std::allocator<wchar_t>>::str(std::basic_string<wchar_t, std::char_traits<wchar_t>, std::allocator<wchar_t>> const&)
 std::basic_istringstream<wchar_t, std::char_traits<wchar_t>, std::allocator<wchar_t>>::swap(std::basic_istringstream<wchar_t, std::char_traits<wchar_t>, std::allocator<wchar_t>>&)
 std::basic_istringstream<wchar_t, std::char_traits<wchar_t>, std::allocator<wchar_t>>::~basic_istringstream()
+std::basic_ofstream<char, std::char_traits<char>>::basic_ofstream()
+std::basic_ofstream<char, std::char_traits<char>>::basic_ofstream(char const*, std::_Ios_Openmode)
+std::basic_ofstream<char, std::char_traits<char>>::basic_ofstream(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&, std::_Ios_Openmode)
+std::basic_ofstream<char, std::char_traits<char>>::basic_ofstream(std::basic_ofstream<char, std::char_traits<char>>&&)
+std::basic_ofstream<char, std::char_traits<char>>::close()
+std::basic_ofstream<char, std::char_traits<char>>::is_open()
+std::basic_ofstream<char, std::char_traits<char>>::is_open() const
+std::basic_ofstream<char, std::char_traits<char>>::open(char const*, std::_Ios_Openmode)
+std::basic_ofstream<char, std::char_traits<char>>::open(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&, std::_Ios_Openmode)
+std::basic_ofstream<char, std::char_traits<char>>::operator=(std::basic_ofstream<char, std::char_traits<char>>&&)
+std::basic_ofstream<char, std::char_traits<char>>::rdbuf() const
+std::basic_ofstream<char, std::char_traits<char>>::swap(std::basic_ofstream<char, std::char_traits<char>>&)
+std::basic_ofstream<char, std::char_traits<char>>::~basic_ofstream()
+std::basic_ofstream<wchar_t, std::char_traits<wchar_t>>::basic_ofstream()
+std::basic_ofstream<wchar_t, std::char_traits<wchar_t>>::basic_ofstream(char const*, std::_Ios_Openmode)
+std::basic_ofstream<wchar_t, std::char_traits<wchar_t>>::basic_ofstream(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&, std::_Ios_Openmode)
+std::basic_ofstream<wchar_t, std::char_traits<wchar_t>>::basic_ofstream(std::basic_ofstream<wchar_t, std::char_traits<wchar_t>>&&)
+std::basic_ofstream<wchar_t, std::char_traits<wchar_t>>::close()
+std::basic_ofstream<wchar_t, std::char_traits<wchar_t>>::is_open()
+std::basic_ofstream<wchar_t, std::char_traits<wchar_t>>::is_open() const
+std::basic_ofstream<wchar_t, std::char_traits<wchar_t>>::open(char const*, std::_Ios_Openmode)
+std::basic_ofstream<wchar_t, std::char_traits<wchar_t>>::open(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&, std::_Ios_Openmode)
+std::basic_ofstream<wchar_t, std::char_traits<wchar_t>>::operator=(std::basic_ofstream<wchar_t, std::char_traits<wchar_t>>&&)
+std::basic_ofstream<wchar_t, std::char_traits<wchar_t>>::rdbuf() const
+std::basic_ofstream<wchar_t, std::char_traits<wchar_t>>::swap(std::basic_ofstream<wchar_t, std::char_traits<wchar_t>>&)
+std::basic_ofstream<wchar_t, std::char_traits<wchar_t>>::~basic_ofstream()
 std::basic_ostream<char, std::char_traits<char> >
 std::basic_ostream<char, std::char_traits<char>>& std::__ostream_insert<char, std::char_traits<char>>(std::basic_ostream<char, std::char_traits<char>>&, char const*, long)
 std::basic_ostream<char, std::char_traits<char>>& std::endl<char, std::char_traits<char>>(std::basic_ostream<char, std::char_traits<char>>&)
@@ -5225,6 +5503,19 @@ std::char_traits<wchar_t>::move(wchar_t*, wchar_t const*, unsigned long)
 std::char_traits<wchar_t>::not_eof(unsigned int const&)
 std::char_traits<wchar_t>::to_char_type(unsigned int const&)
 std::char_traits<wchar_t>::to_int_type(wchar_t const&)
+std::chrono::_V2::steady_clock::is_steady
+std::chrono::_V2::steady_clock::now()
+std::chrono::_V2::system_clock::is_steady
+std::chrono::_V2::system_clock::now()
+std::chrono::duration<long, std::ratio<1l, 1000000000l>> std::chrono::__duration_cast_impl<std::chrono::duration<long, std::ratio<1l, 1000000000l>>, std::ratio<1000000000l, 1l>, long, false, true>::__cast<long, std::ratio<1l, 1l>>(std::chrono::duration<long, std::ratio<1l, 1l>> const&)
+std::chrono::duration<long, std::ratio<1l, 1000000000l>>::count() const
+std::chrono::duration<long, std::ratio<1l, 1000000000l>>::duration<long, std::ratio<1l, 1l>, void>(std::chrono::duration<long, std::ratio<1l, 1l>> const&)
+std::chrono::duration<long, std::ratio<1l, 1000000000l>>::duration<long, void>(long const&)
+std::chrono::duration<long, std::ratio<1l, 1l>>::count() const
+std::chrono::duration<long, std::ratio<1l, 1l>>::duration<long, void>(long const&)
+std::chrono::time_point<std::chrono::_V2::steady_clock, std::chrono::duration<long, std::ratio<1l, 1000000000l>>>::time_point(std::chrono::duration<long, std::ratio<1l, 1000000000l>> const&)
+std::chrono::time_point<std::chrono::_V2::system_clock, std::chrono::duration<long, std::ratio<1l, 1000000000l>>>::time_point(std::chrono::duration<long, std::ratio<1l, 1000000000l>> const&)
+std::codecvt<char, char, __mbstate_t> const& std::__check_facet<std::codecvt<char, char, __mbstate_t>>(std::codecvt<char, char, __mbstate_t> const*)
 std::codecvt<char, char, __mbstate_t> const& std::use_facet<std::codecvt<char, char, __mbstate_t>>(std::locale const&)
 std::codecvt<char, char, __mbstate_t> const* std::__try_use_facet<std::codecvt<char, char, __mbstate_t>>(std::locale const&)
 std::codecvt<char, char, __mbstate_t>::codecvt(__locale_struct*, unsigned long)
@@ -5278,6 +5569,7 @@ std::codecvt<char32_t, char8_t, __mbstate_t>::do_out(__mbstate_t&, char32_t cons
 std::codecvt<char32_t, char8_t, __mbstate_t>::do_unshift(__mbstate_t&, char8_t*, char8_t*, char8_t*&) const
 std::codecvt<char32_t, char8_t, __mbstate_t>::id
 std::codecvt<char32_t, char8_t, __mbstate_t>::~codecvt()
+std::codecvt<wchar_t, char, __mbstate_t> const& std::__check_facet<std::codecvt<wchar_t, char, __mbstate_t>>(std::codecvt<wchar_t, char, __mbstate_t> const*)
 std::codecvt<wchar_t, char, __mbstate_t> const& std::use_facet<std::codecvt<wchar_t, char, __mbstate_t>>(std::locale const&)
 std::codecvt<wchar_t, char, __mbstate_t> const* std::__try_use_facet<std::codecvt<wchar_t, char, __mbstate_t>>(std::locale const&)
 std::codecvt<wchar_t, char, __mbstate_t>::codecvt(__locale_struct*, unsigned long)
@@ -5333,6 +5625,12 @@ std::collate_byname<char>::~collate_byname()
 std::collate_byname<wchar_t>::collate_byname(char const*, unsigned long)
 std::collate_byname<wchar_t>::collate_byname(std::string const&, unsigned long)
 std::collate_byname<wchar_t>::~collate_byname()
+std::common_type<std::chrono::duration<long, std::ratio<1l, 1l>>, std::chrono::duration<long, std::ratio<1l, 1000000000l>>>::type std::chrono::operator+<long, std::ratio<1l, 1l>, long, std::ratio<1l, 1000000000l>>(std::chrono::duration<long, std::ratio<1l, 1l>> const&, std::chrono::duration<long, std::ratio<1l, 1000000000l>> const&)
+std::condition_variable::condition_variable()
+std::condition_variable::notify_all()
+std::condition_variable::notify_one()
+std::condition_variable::wait(std::unique_lock<std::mutex>&)
+std::condition_variable::~condition_variable()
 std::ctype<char> const& std::__check_facet<std::ctype<char>>(std::ctype<char> const*)
 std::ctype<char> const& std::use_facet<std::ctype<char>>(std::locale const&)
 std::ctype<char> const* std::__try_use_facet<std::ctype<char>>(std::locale const&)
@@ -5402,13 +5700,18 @@ std::ctype_byname<wchar_t>::ctype_byname(char const*, unsigned long)
 std::ctype_byname<wchar_t>::ctype_byname(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&, unsigned long)
 std::ctype_byname<wchar_t>::ctype_byname(std::string const&, unsigned long)
 std::ctype_byname<wchar_t>::~ctype_byname()
+std::default_delete<std::thread::_State>& std::__get_helper<1ul, std::default_delete<std::thread::_State>>(std::_Tuple_impl<1ul, std::default_delete<std::thread::_State>, >&)
+std::default_delete<std::thread::_State>::operator()(std::thread::_State*) const
 std::deque<std::__detail::_StateSeq<std::regex_traits<char>>, std::allocator<std::__detail::_StateSeq<std::regex_traits<char>>>>::_M_reallocate_map(unsigned long, bool)
 std::deque<std::__detail::_StateSeq<std::regex_traits<char>>, std::allocator<std::__detail::_StateSeq<std::regex_traits<char>>>>::push_back(std::__detail::_StateSeq<std::regex_traits<char>> const&)
 std::domain_error::domain_error(char const*)
 std::domain_error::domain_error(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&)
 std::domain_error::domain_error(std::string const&)
 std::domain_error::~domain_error()
+std::enable_if<std::__and_<std::__not_<std::__is_tuple_like<_IO_FILE*>>, std::is_move_constructible<_IO_FILE*>, std::is_move_assignable<_IO_FILE*>>::value, void>::type std::swap<_IO_FILE*>(_IO_FILE*&, _IO_FILE*&)
+std::enable_if<std::__and_<std::__not_<std::__is_tuple_like<__mbstate_t>>, std::is_move_constructible<__mbstate_t>, std::is_move_assignable<__mbstate_t>>::value, void>::type std::swap<__mbstate_t>(__mbstate_t&, __mbstate_t&)
 std::enable_if<std::__and_<std::__not_<std::__is_tuple_like<bool>>, std::is_move_constructible<bool>, std::is_move_assignable<bool>>::value, void>::type std::swap<bool>(bool&, bool&)
+std::enable_if<std::__and_<std::__not_<std::__is_tuple_like<char const*>>, std::is_move_constructible<char const*>, std::is_move_assignable<char const*>>::value, void>::type std::swap<char const*>(char const*&, char const*&)
 std::enable_if<std::__and_<std::__not_<std::__is_tuple_like<char*>>, std::is_move_constructible<char*>, std::is_move_assignable<char*>>::value, void>::type std::swap<char*>(char*&, char*&)
 std::enable_if<std::__and_<std::__not_<std::__is_tuple_like<char>>, std::is_move_constructible<char>, std::is_move_assignable<char>>::value, void>::type std::swap<char>(char&, char&)
 std::enable_if<std::__and_<std::__not_<std::__is_tuple_like<int>>, std::is_move_constructible<int>, std::is_move_assignable<int>>::value, void>::type std::swap<int>(int&, int&)
@@ -5422,9 +5725,12 @@ std::enable_if<std::__and_<std::__not_<std::__is_tuple_like<std::ios_base::_Word
 std::enable_if<std::__and_<std::__not_<std::__is_tuple_like<std::ios_base::_Words>>, std::is_move_constructible<std::ios_base::_Words>, std::is_move_assignable<std::ios_base::_Words>>::value, void>::type std::swap<std::ios_base::_Words>(std::ios_base::_Words&, std::ios_base::_Words&)
 std::enable_if<std::__and_<std::__not_<std::__is_tuple_like<std::locale>>, std::is_move_constructible<std::locale>, std::is_move_assignable<std::locale>>::value, void>::type std::swap<std::locale>(std::locale&, std::locale&)
 std::enable_if<std::__and_<std::__not_<std::__is_tuple_like<std::ostream*>>, std::is_move_constructible<std::ostream*>, std::is_move_assignable<std::ostream*>>::value, void>::type std::swap<std::ostream*>(std::ostream*&, std::ostream*&)
+std::enable_if<std::__and_<std::__not_<std::__is_tuple_like<std::thread::_Impl_base*>>, std::is_move_constructible<std::thread::_Impl_base*>, std::is_move_assignable<std::thread::_Impl_base*>>::value, void>::type std::swap<std::thread::_Impl_base*>(std::thread::_Impl_base*&, std::thread::_Impl_base*&)
+std::enable_if<std::__and_<std::__not_<std::__is_tuple_like<unsigned long>>, std::is_move_constructible<unsigned long>, std::is_move_assignable<unsigned long>>::value, void>::type std::swap<unsigned long>(unsigned long&, unsigned long&)
 std::enable_if<std::__and_<std::__not_<std::__is_tuple_like<wchar_t*>>, std::is_move_constructible<wchar_t*>, std::is_move_assignable<wchar_t*>>::value, void>::type std::swap<wchar_t*>(wchar_t*&, wchar_t*&)
 std::enable_if<std::__and_<std::__not_<std::__is_tuple_like<wchar_t>>, std::is_move_constructible<wchar_t>, std::is_move_assignable<wchar_t>>::value, void>::type std::swap<wchar_t>(wchar_t&, wchar_t&)
 std::enable_if<std::__is_swappable<std::ios_base::_Words>::value, void>::type std::swap<std::ios_base::_Words, 8ul>(std::ios_base::_Words (&) [8ul], std::ios_base::_Words (&) [8ul])
+std::enable_if<std::chrono::__is_duration<std::chrono::duration<long, std::ratio<1l, 1000000000l>>>::value, std::chrono::duration<long, std::ratio<1l, 1000000000l>>>::type std::chrono::duration_cast<std::chrono::duration<long, std::ratio<1l, 1000000000l>>, long, std::ratio<1l, 1l>>(std::chrono::duration<long, std::ratio<1l, 1l>> const&)
 std::error_code::category() const
 std::error_code::default_error_condition() const
 std::error_code::error_code(int, std::_V2::error_category const&)
@@ -5443,6 +5749,8 @@ std::exception::what() const
 std::exception::~exception()
 std::fpos<__mbstate_t>::fpos(long)
 std::fpos<__mbstate_t>::operator long() const
+std::fpos<__mbstate_t>::state() const
+std::fpos<__mbstate_t>::state(__mbstate_t)
 std::get_catalogs()
 std::get_new_handler()
 std::get_terminate()
@@ -5726,6 +6034,7 @@ std::logic_error::operator=(std::logic_error const&)
 std::logic_error::operator=(std::logic_error&&)
 std::logic_error::what() const
 std::logic_error::~logic_error()
+std::make_error_code(std::errc)
 std::make_error_code(std::io_errc)
 std::messages<char> const& std::use_facet<std::messages<char>>(std::locale const&)
 std::messages<char> const* std::__try_use_facet<std::messages<char>>(std::locale const&)
@@ -5926,7 +6235,10 @@ std::moneypunct_byname<wchar_t, true>::intl
 std::moneypunct_byname<wchar_t, true>::moneypunct_byname(char const*, unsigned long)
 std::moneypunct_byname<wchar_t, true>::moneypunct_byname(std::string const&, unsigned long)
 std::moneypunct_byname<wchar_t, true>::~moneypunct_byname()
+std::mutex::native_handle()
+std::mutex::unlock()
 std::nothrow
+std::notify_all_at_thread_exit(std::condition_variable&, std::unique_lock<std::mutex>)
 std::nullptr_t&& std::forward<std::nullptr_t>(std::remove_reference<std::nullptr_t&&>::type&)
 std::nullptr_t&& std::forward<std::nullptr_t>(std::remove_reference<std::nullptr_t>::type&)
 std::num_get<char, std::istreambuf_iterator<char, std::char_traits<char>>> const& std::__check_facet<std::num_get<char, std::istreambuf_iterator<char, std::char_traits<char>>>>(std::num_get<char, std::istreambuf_iterator<char, std::char_traits<char>>> const*)
@@ -6044,6 +6356,7 @@ std::numeric_limits<float>::max()
 std::numeric_limits<int>::max()
 std::numeric_limits<long double>::infinity()
 std::numeric_limits<long double>::max()
+std::numeric_limits<long>::max()
 std::numpunct<char> const& std::use_facet<std::numpunct<char>>(std::locale const&)
 std::numpunct<char> const* std::__try_use_facet<std::numpunct<char>>(std::locale const&)
 std::numpunct<char>::_M_initialize_numpunct(__locale_struct*)
@@ -6086,11 +6399,13 @@ std::numpunct_byname<char>::~numpunct_byname()
 std::numpunct_byname<wchar_t>::numpunct_byname(char const*, unsigned long)
 std::numpunct_byname<wchar_t>::numpunct_byname(std::string const&, unsigned long)
 std::numpunct_byname<wchar_t>::~numpunct_byname()
+std::operator!=(std::thread::id, std::thread::id)
 std::operator&(std::_Ios_Fmtflags, std::_Ios_Fmtflags)
 std::operator&(std::_Ios_Iostate, std::_Ios_Iostate)
 std::operator&(std::_Ios_Openmode, std::_Ios_Openmode)
 std::operator&=(std::_Ios_Fmtflags&, std::_Ios_Fmtflags)
 std::operator==(std::error_condition const&, std::error_condition const&)
+std::operator==(std::thread::id, std::thread::id)
 std::operator|(std::_Ios_Fmtflags, std::_Ios_Fmtflags)
 std::operator|(std::_Ios_Iostate, std::_Ios_Iostate)
 std::operator|(std::_Ios_Openmode, std::_Ios_Openmode)
@@ -6201,7 +6516,10 @@ std::regex_error::regex_error(std::regex_constants::error_type)
 std::regex_error::~regex_error()
 std::regex_traits<char>::_RegexMask std::regex_traits<char>::lookup_classname<char const*>(char const*, char const*, bool) const
 std::regex_traits<char>::_RegexMask std::regex_traits<char>::lookup_classname<char const*>(char const*, char const*, bool) const::__classnames
+std::remove_reference<_IO_FILE*&>::type&& std::move<_IO_FILE*&>(_IO_FILE*&)
+std::remove_reference<__mbstate_t&>::type&& std::move<__mbstate_t&>(__mbstate_t&)
 std::remove_reference<bool&>::type&& std::move<bool&>(bool&)
+std::remove_reference<char const*&>::type&& std::move<char const*&>(char const*&)
 std::remove_reference<char&>::type&& std::move<char&>(char&)
 std::remove_reference<char*&>::type&& std::move<char*&>(char*&)
 std::remove_reference<int&>::type&& std::move<int&>(int&)
@@ -6209,13 +6527,23 @@ std::remove_reference<long&>::type&& std::move<long&>(long&)
 std::remove_reference<std::_Ios_Fmtflags&>::type&& std::move<std::_Ios_Fmtflags&>(std::_Ios_Fmtflags&)
 std::remove_reference<std::_Ios_Iostate&>::type&& std::move<std::_Ios_Iostate&>(std::_Ios_Iostate&)
 std::remove_reference<std::_Ios_Openmode&>::type&& std::move<std::_Ios_Openmode&>(std::_Ios_Openmode&)
+std::remove_reference<std::__basic_file<char>&>::type&& std::move<std::__basic_file<char>&>(std::__basic_file<char>&)
 std::remove_reference<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>&>::type&& std::move<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>&>(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>&)
 std::remove_reference<std::__cxx11::basic_string<wchar_t, std::char_traits<wchar_t>, std::allocator<wchar_t>>&>::type&& std::move<std::__cxx11::basic_string<wchar_t, std::char_traits<wchar_t>, std::allocator<wchar_t>>&>(std::__cxx11::basic_string<wchar_t, std::char_traits<wchar_t>, std::allocator<wchar_t>>&)
+std::remove_reference<std::__shared_ptr<std::thread::_Impl_base, (__gnu_cxx::_Lock_policy)2>&>::type&& std::move<std::__shared_ptr<std::thread::_Impl_base, (__gnu_cxx::_Lock_policy)2>&>(std::__shared_ptr<std::thread::_Impl_base, (__gnu_cxx::_Lock_policy)2>&)
 std::remove_reference<std::allocator<char>&>::type&& std::move<std::allocator<char>&>(std::allocator<char>&)
 std::remove_reference<std::allocator<wchar_t>&>::type&& std::move<std::allocator<wchar_t>&>(std::allocator<wchar_t>&)
+std::remove_reference<std::basic_filebuf<char, std::char_traits<char>>&>::type&& std::move<std::basic_filebuf<char, std::char_traits<char>>&>(std::basic_filebuf<char, std::char_traits<char>>&)
+std::remove_reference<std::basic_filebuf<wchar_t, std::char_traits<wchar_t>>&>::type&& std::move<std::basic_filebuf<wchar_t, std::char_traits<wchar_t>>&>(std::basic_filebuf<wchar_t, std::char_traits<wchar_t>>&)
+std::remove_reference<std::basic_fstream<char, std::char_traits<char>>&>::type&& std::move<std::basic_fstream<char, std::char_traits<char>>&>(std::basic_fstream<char, std::char_traits<char>>&)
+std::remove_reference<std::basic_fstream<wchar_t, std::char_traits<wchar_t>>&>::type&& std::move<std::basic_fstream<wchar_t, std::char_traits<wchar_t>>&>(std::basic_fstream<wchar_t, std::char_traits<wchar_t>>&)
+std::remove_reference<std::basic_ifstream<char, std::char_traits<char>>&>::type&& std::move<std::basic_ifstream<char, std::char_traits<char>>&>(std::basic_ifstream<char, std::char_traits<char>>&)
+std::remove_reference<std::basic_ifstream<wchar_t, std::char_traits<wchar_t>>&>::type&& std::move<std::basic_ifstream<wchar_t, std::char_traits<wchar_t>>&>(std::basic_ifstream<wchar_t, std::char_traits<wchar_t>>&)
 std::remove_reference<std::basic_iostream<wchar_t, std::char_traits<wchar_t>>&>::type&& std::move<std::basic_iostream<wchar_t, std::char_traits<wchar_t>>&>(std::basic_iostream<wchar_t, std::char_traits<wchar_t>>&)
 std::remove_reference<std::basic_istringstream<char, std::char_traits<char>, std::allocator<char>>&>::type&& std::move<std::basic_istringstream<char, std::char_traits<char>, std::allocator<char>>&>(std::basic_istringstream<char, std::char_traits<char>, std::allocator<char>>&)
 std::remove_reference<std::basic_istringstream<wchar_t, std::char_traits<wchar_t>, std::allocator<wchar_t>>&>::type&& std::move<std::basic_istringstream<wchar_t, std::char_traits<wchar_t>, std::allocator<wchar_t>>&>(std::basic_istringstream<wchar_t, std::char_traits<wchar_t>, std::allocator<wchar_t>>&)
+std::remove_reference<std::basic_ofstream<char, std::char_traits<char>>&>::type&& std::move<std::basic_ofstream<char, std::char_traits<char>>&>(std::basic_ofstream<char, std::char_traits<char>>&)
+std::remove_reference<std::basic_ofstream<wchar_t, std::char_traits<wchar_t>>&>::type&& std::move<std::basic_ofstream<wchar_t, std::char_traits<wchar_t>>&>(std::basic_ofstream<wchar_t, std::char_traits<wchar_t>>&)
 std::remove_reference<std::basic_ostream<wchar_t, std::char_traits<wchar_t>>*&>::type&& std::move<std::basic_ostream<wchar_t, std::char_traits<wchar_t>>*&>(std::basic_ostream<wchar_t, std::char_traits<wchar_t>>*&)
 std::remove_reference<std::basic_ostringstream<char, std::char_traits<char>, std::allocator<char>>&>::type&& std::move<std::basic_ostringstream<char, std::char_traits<char>, std::allocator<char>>&>(std::basic_ostringstream<char, std::char_traits<char>, std::allocator<char>>&)
 std::remove_reference<std::basic_ostringstream<wchar_t, std::char_traits<wchar_t>, std::allocator<wchar_t>>&>::type&& std::move<std::basic_ostringstream<wchar_t, std::char_traits<wchar_t>, std::allocator<wchar_t>>&>(std::basic_ostringstream<wchar_t, std::char_traits<wchar_t>, std::allocator<wchar_t>>&)
@@ -6231,8 +6559,12 @@ std::remove_reference<std::ios_base::_Words*&>::type&& std::move<std::ios_base::
 std::remove_reference<std::iostream&>::type&& std::move<std::iostream&>(std::iostream&)
 std::remove_reference<std::locale&>::type&& std::move<std::locale&>(std::locale&)
 std::remove_reference<std::ostream*&>::type&& std::move<std::ostream*&>(std::ostream*&)
+std::remove_reference<std::shared_ptr<std::thread::_Impl_base>&>::type&& std::move<std::shared_ptr<std::thread::_Impl_base>&>(std::shared_ptr<std::thread::_Impl_base>&)
 std::remove_reference<std::string&>::type&& std::move<std::string&>(std::string&)
 std::remove_reference<std::string::_Alloc_hider&>::type&& std::move<std::string::_Alloc_hider&>(std::string::_Alloc_hider&)
+std::remove_reference<std::thread::_Impl_base*&>::type&& std::move<std::thread::_Impl_base*&>(std::thread::_Impl_base*&)
+std::remove_reference<std::thread::_State*&>::type&& std::move<std::thread::_State*&>(std::thread::_State*&)
+std::remove_reference<unsigned long&>::type&& std::move<unsigned long&>(unsigned long&)
 std::remove_reference<wchar_t&>::type&& std::move<wchar_t&>(wchar_t&)
 std::remove_reference<wchar_t*&>::type&& std::move<wchar_t*&>(wchar_t*&)
 std::reverse_iterator<__gnu_cxx::__normal_iterator<char const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>>>::reverse_iterator(__gnu_cxx::__normal_iterator<char const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>>)
@@ -6255,6 +6587,9 @@ std::runtime_error::~runtime_error()
 std::set_new_handler(void (*)())
 std::set_terminate(void (*)())
 std::set_unexpected(void (*)())
+std::shared_ptr<std::thread::_Impl_base>::operator=(std::shared_ptr<std::thread::_Impl_base>&&)
+std::shared_ptr<std::thread::_Impl_base>::shared_ptr(std::shared_ptr<std::thread::_Impl_base>&&)
+std::shared_ptr<std::thread::_Impl_base>::~shared_ptr()
 std::string
 std::string std::__str_concat<std::string>(std::string::value_type const*, std::string::size_type, std::string::value_type const*, std::string::size_type, std::string::allocator_type const&)
 std::string std::regex_traits<char>::lookup_collatename<char const*>(char const*, char const*) const
@@ -6428,6 +6763,20 @@ std::system_error::system_error(std::error_code, char const*)
 std::system_error::system_error(std::error_code, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&)
 std::system_error::~system_error()
 std::terminate()
+std::this_thread::__sleep_for(std::chrono::duration<long, std::ratio<1l, 1l>>, std::chrono::duration<long, std::ratio<1l, 1000000000l>>)
+std::thread::_M_start_thread(std::shared_ptr<std::thread::_Impl_base>)
+std::thread::_M_start_thread(std::shared_ptr<std::thread::_Impl_base>, void (*)())
+std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State>>, void (*)())
+std::thread::_M_thread_deps_never_run()
+std::thread::_State* const& std::__get_helper<0ul, std::thread::_State*, std::default_delete<std::thread::_State>>(std::_Tuple_impl<0ul, std::thread::_State*, std::default_delete<std::thread::_State>> const&)
+std::thread::_State*& std::__get_helper<0ul, std::thread::_State*, std::default_delete<std::thread::_State>>(std::_Tuple_impl<0ul, std::thread::_State*, std::default_delete<std::thread::_State>>&)
+std::thread::_State::~_State()
+std::thread::_State_impl<std::thread::_Invoker<std::tuple<tinybvh::JobSystem::Initialize()::'lambda'()>>>::_M_run()
+std::thread::_State_impl<std::thread::_Invoker<std::tuple<tinybvh::JobSystem::Initialize()::'lambda'()>>>::~_State_impl()
+std::thread::detach()
+std::thread::hardware_concurrency()
+std::thread::id::id()
+std::thread::join()
 std::time_base::dateorder std::__facet_shims::__time_get_dateorder<char>(std::integral_constant<bool, false>, std::locale::facet const*)
 std::time_base::dateorder std::__facet_shims::__time_get_dateorder<char>(std::integral_constant<bool, true>, std::locale::facet const*)
 std::time_base::dateorder std::__facet_shims::__time_get_dateorder<wchar_t>(std::integral_constant<bool, false>, std::locale::facet const*)
@@ -6513,6 +6862,10 @@ std::time_put_byname<wchar_t, std::ostreambuf_iterator<wchar_t, std::char_traits
 std::time_put_byname<wchar_t, std::ostreambuf_iterator<wchar_t, std::char_traits<wchar_t>>>::time_put_byname(std::string const&, unsigned long)
 std::time_put_byname<wchar_t, std::ostreambuf_iterator<wchar_t, std::char_traits<wchar_t>>>::~time_put_byname()
 std::to_string(int)
+std::tuple<std::thread::_State*, std::default_delete<std::thread::_State>>::tuple<true, true>()
+std::tuple_element<0ul, std::tuple<std::thread::_State*, std::default_delete<std::thread::_State>>>::type const& std::get<0ul, std::thread::_State*, std::default_delete<std::thread::_State>>(std::tuple<std::thread::_State*, std::default_delete<std::thread::_State>> const&)
+std::tuple_element<0ul, std::tuple<std::thread::_State*, std::default_delete<std::thread::_State>>>::type& std::get<0ul, std::thread::_State*, std::default_delete<std::thread::_State>>(std::tuple<std::thread::_State*, std::default_delete<std::thread::_State>>&)
+std::tuple_element<1ul, std::tuple<std::thread::_State*, std::default_delete<std::thread::_State>>>::type& std::get<1ul, std::thread::_State*, std::default_delete<std::thread::_State>>(std::tuple<std::thread::_State*, std::default_delete<std::thread::_State>>&)
 std::type_info::__do_catch(std::type_info const*, void**, unsigned int) const
 std::type_info::__do_upcast(__cxxabiv1::__class_type_info const*, void**) const
 std::type_info::__is_function_p() const
@@ -6528,6 +6881,14 @@ std::underflow_error::underflow_error(std::__cxx11::basic_string<char, std::char
 std::underflow_error::underflow_error(std::string const&)
 std::underflow_error::~underflow_error()
 std::unexpected()
+std::unique_lock<std::mutex>::mutex() const
+std::unique_lock<std::mutex>::release()
+std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State>>::get() const
+std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State>>::get_deleter()
+std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State>>::operator->() const
+std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State>>::release()
+std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State>>::unique_ptr<std::default_delete<std::thread::_State>, void>(std::thread::_State*)
+std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State>>::~unique_ptr()
 std::vector<char, std::allocator<char>>::vector(std::vector<char, std::allocator<char>> const&)
 std::vector<float, std::allocator<float>>::vector(unsigned long, std::allocator<float> const&)
 std::vector<std::Catalog_info*, std::allocator<std::Catalog_info*>>::_M_check_len(unsigned long, char const*) const
@@ -6548,8 +6909,10 @@ std::vector<std::Catalog_info*, std::allocator<std::Catalog_info*>>::push_back(s
 std::vector<std::Catalog_info*, std::allocator<std::Catalog_info*>>::size() const
 std::vector<std::Catalog_info*, std::allocator<std::Catalog_info*>>::vector()
 std::vector<std::Catalog_info*, std::allocator<std::Catalog_info*>>::~vector()
+std::vector<std::regex_traits<char>::_RegexMask, std::allocator<std::regex_traits<char>::_RegexMask>>::vector(std::vector<std::regex_traits<char>::_RegexMask, std::allocator<std::regex_traits<char>::_RegexMask>> const&)
 std::vector<std::string, std::allocator<std::string>>::push_back(std::string const&)
 std::vector<std::string, std::allocator<std::string>>::vector(std::vector<std::string, std::allocator<std::string>> const&)
+std::vector<std::sub_match<char const*>, std::allocator<std::sub_match<char const*>>>::vector(std::vector<std::sub_match<char const*>, std::allocator<std::sub_match<char const*>>> const&)
 stderr
 stdin
 strchr
@@ -6595,6 +6958,7 @@ throw
 throw 
 tilde
 times_to_fire
+tinybvh_%u
 transaction clone for 
 transaction clone for operator delete(void*)
 transaction clone for operator new[](unsigned long)
@@ -6802,12 +7166,20 @@ typeinfo for std::bad_cast
 typeinfo for std::bad_exception
 typeinfo for std::bad_function_call
 typeinfo for std::bad_typeid
+typeinfo for std::basic_filebuf<char, std::char_traits<char>>
+typeinfo for std::basic_filebuf<wchar_t, std::char_traits<wchar_t>>
+typeinfo for std::basic_fstream<char, std::char_traits<char>>
+typeinfo for std::basic_fstream<wchar_t, std::char_traits<wchar_t>>
+typeinfo for std::basic_ifstream<char, std::char_traits<char>>
+typeinfo for std::basic_ifstream<wchar_t, std::char_traits<wchar_t>>
 typeinfo for std::basic_ios<char, std::char_traits<char>>
 typeinfo for std::basic_ios<wchar_t, std::char_traits<wchar_t>>
 typeinfo for std::basic_iostream<wchar_t, std::char_traits<wchar_t>>
 typeinfo for std::basic_istream<wchar_t, std::char_traits<wchar_t>>
 typeinfo for std::basic_istringstream<char, std::char_traits<char>, std::allocator<char>>
 typeinfo for std::basic_istringstream<wchar_t, std::char_traits<wchar_t>, std::allocator<wchar_t>>
+typeinfo for std::basic_ofstream<char, std::char_traits<char>>
+typeinfo for std::basic_ofstream<wchar_t, std::char_traits<wchar_t>>
 typeinfo for std::basic_ostream<wchar_t, std::char_traits<wchar_t>>
 typeinfo for std::basic_ostringstream<char, std::char_traits<char>, std::allocator<char>>
 typeinfo for std::basic_ostringstream<wchar_t, std::char_traits<wchar_t>, std::allocator<wchar_t>>
@@ -6886,6 +7258,8 @@ typeinfo for std::range_error
 typeinfo for std::regex_error
 typeinfo for std::runtime_error
 typeinfo for std::system_error
+typeinfo for std::thread::_State
+typeinfo for std::thread::_State_impl<std::thread::_Invoker<std::tuple<tinybvh::JobSystem::Initialize()::'lambda'()>>>
 typeinfo for std::time_base
 typeinfo for std::time_get<char, std::istreambuf_iterator<char, std::char_traits<char>>>
 typeinfo for std::time_get<wchar_t, std::istreambuf_iterator<wchar_t, std::char_traits<wchar_t>>>
@@ -7090,12 +7464,20 @@ typeinfo name for std::bad_cast
 typeinfo name for std::bad_exception
 typeinfo name for std::bad_function_call
 typeinfo name for std::bad_typeid
+typeinfo name for std::basic_filebuf<char, std::char_traits<char>>
+typeinfo name for std::basic_filebuf<wchar_t, std::char_traits<wchar_t>>
+typeinfo name for std::basic_fstream<char, std::char_traits<char>>
+typeinfo name for std::basic_fstream<wchar_t, std::char_traits<wchar_t>>
+typeinfo name for std::basic_ifstream<char, std::char_traits<char>>
+typeinfo name for std::basic_ifstream<wchar_t, std::char_traits<wchar_t>>
 typeinfo name for std::basic_ios<char, std::char_traits<char>>
 typeinfo name for std::basic_ios<wchar_t, std::char_traits<wchar_t>>
 typeinfo name for std::basic_iostream<wchar_t, std::char_traits<wchar_t>>
 typeinfo name for std::basic_istream<wchar_t, std::char_traits<wchar_t>>
 typeinfo name for std::basic_istringstream<char, std::char_traits<char>, std::allocator<char>>
 typeinfo name for std::basic_istringstream<wchar_t, std::char_traits<wchar_t>, std::allocator<wchar_t>>
+typeinfo name for std::basic_ofstream<char, std::char_traits<char>>
+typeinfo name for std::basic_ofstream<wchar_t, std::char_traits<wchar_t>>
 typeinfo name for std::basic_ostream<wchar_t, std::char_traits<wchar_t>>
 typeinfo name for std::basic_ostringstream<char, std::char_traits<char>, std::allocator<char>>
 typeinfo name for std::basic_ostringstream<wchar_t, std::char_traits<wchar_t>, std::allocator<wchar_t>>
@@ -7174,6 +7556,8 @@ typeinfo name for std::range_error
 typeinfo name for std::regex_error
 typeinfo name for std::runtime_error
 typeinfo name for std::system_error
+typeinfo name for std::thread::_State
+typeinfo name for std::thread::_State_impl<std::thread::_Invoker<std::tuple<tinybvh::JobSystem::Initialize()::'lambda'()>>>
 typeinfo name for std::time_base
 typeinfo name for std::time_get<char, std::istreambuf_iterator<char, std::char_traits<char>>>
 typeinfo name for std::time_get<wchar_t, std::istreambuf_iterator<wchar_t, std::char_traits<wchar_t>>>
@@ -7230,6 +7614,7 @@ unsigned long
 unsigned long const& std::max<unsigned long>(unsigned long const&, unsigned long const&)
 unsigned long const& std::min<unsigned long>(unsigned long const&, unsigned long const&)
 unsigned long long
+unsigned long std::__exchange<unsigned long, int>(unsigned long&, int&&)
 unsigned short
 unsupported QAngle KV3 input, type %s\n
 unsupported Quaternion KV3 input, type %s\n
@@ -7251,12 +7636,18 @@ vertical-line
 vertical-tab
 very_fast
 virtual thunk to 
+virtual thunk to std::basic_fstream<char, std::char_traits<char>>::~basic_fstream()
+virtual thunk to std::basic_fstream<wchar_t, std::char_traits<wchar_t>>::~basic_fstream()
+virtual thunk to std::basic_ifstream<char, std::char_traits<char>>::~basic_ifstream()
+virtual thunk to std::basic_ifstream<wchar_t, std::char_traits<wchar_t>>::~basic_ifstream()
 virtual thunk to std::basic_iostream<char, std::char_traits<char>>::~basic_iostream()
 virtual thunk to std::basic_iostream<wchar_t, std::char_traits<wchar_t>>::~basic_iostream()
 virtual thunk to std::basic_istream<char, std::char_traits<char>>::~basic_istream()
 virtual thunk to std::basic_istream<wchar_t, std::char_traits<wchar_t>>::~basic_istream()
 virtual thunk to std::basic_istringstream<char, std::char_traits<char>, std::allocator<char>>::~basic_istringstream()
 virtual thunk to std::basic_istringstream<wchar_t, std::char_traits<wchar_t>, std::allocator<wchar_t>>::~basic_istringstream()
+virtual thunk to std::basic_ofstream<char, std::char_traits<char>>::~basic_ofstream()
+virtual thunk to std::basic_ofstream<wchar_t, std::char_traits<wchar_t>>::~basic_ofstream()
 virtual thunk to std::basic_ostream<char, std::char_traits<char>>::~basic_ostream()
 virtual thunk to std::basic_ostream<wchar_t, std::char_traits<wchar_t>>::~basic_ostream()
 virtual thunk to std::basic_ostringstream<char, std::char_traits<char>, std::allocator<char>>::~basic_ostringstream()
@@ -7451,6 +7842,7 @@ void std::vector<std::regex_traits<char>::_RegexMask, std::allocator<std::regex_
 vpk:%s:
 vsnprintf
 vtable for 
+vtable for CCharBufferFormatOutputStream
 vtable for __cxxabiv1::__class_type_info
 vtable for __cxxabiv1::__forced_unwind
 vtable for __cxxabiv1::__foreign_exception
@@ -7528,12 +7920,20 @@ vtable for std::bad_cast
 vtable for std::bad_exception
 vtable for std::bad_function_call
 vtable for std::bad_typeid
+vtable for std::basic_filebuf<char, std::char_traits<char>>
+vtable for std::basic_filebuf<wchar_t, std::char_traits<wchar_t>>
+vtable for std::basic_fstream<char, std::char_traits<char>>
+vtable for std::basic_fstream<wchar_t, std::char_traits<wchar_t>>
+vtable for std::basic_ifstream<char, std::char_traits<char>>
+vtable for std::basic_ifstream<wchar_t, std::char_traits<wchar_t>>
 vtable for std::basic_ios<char, std::char_traits<char>>
 vtable for std::basic_ios<wchar_t, std::char_traits<wchar_t>>
 vtable for std::basic_iostream<wchar_t, std::char_traits<wchar_t>>
 vtable for std::basic_istream<wchar_t, std::char_traits<wchar_t>>
 vtable for std::basic_istringstream<char, std::char_traits<char>, std::allocator<char>>
 vtable for std::basic_istringstream<wchar_t, std::char_traits<wchar_t>, std::allocator<wchar_t>>
+vtable for std::basic_ofstream<char, std::char_traits<char>>
+vtable for std::basic_ofstream<wchar_t, std::char_traits<wchar_t>>
 vtable for std::basic_ostream<wchar_t, std::char_traits<wchar_t>>
 vtable for std::basic_ostringstream<char, std::char_traits<char>, std::allocator<char>>
 vtable for std::basic_ostringstream<wchar_t, std::char_traits<wchar_t>, std::allocator<wchar_t>>
@@ -7601,6 +8001,8 @@ vtable for std::range_error
 vtable for std::regex_error
 vtable for std::runtime_error
 vtable for std::system_error
+vtable for std::thread::_State
+vtable for std::thread::_State_impl<std::thread::_Invoker<std::tuple<tinybvh::JobSystem::Initialize()::'lambda'()>>>
 vtable for std::time_get<char, std::istreambuf_iterator<char, std::char_traits<char>>>
 vtable for std::time_get<wchar_t, std::istreambuf_iterator<wchar_t, std::char_traits<wchar_t>>>
 vtable for std::time_get_byname<char, std::istreambuf_iterator<char, std::char_traits<char>>>
@@ -7611,11 +8013,13 @@ vtable for std::time_put_byname<char, std::ostreambuf_iterator<char, std::char_t
 vtable for std::time_put_byname<wchar_t, std::ostreambuf_iterator<wchar_t, std::char_traits<wchar_t>>>
 vtable for std::type_info
 vtable for std::underflow_error
+w+bx
 wchar_t
 wchar_t const* std::__addressof<wchar_t const>(wchar_t const&)
 wchar_t const* std::addressof<wchar_t const>(wchar_t const&)
 wchar_t* std::__add_grouping<wchar_t>(wchar_t*, wchar_t, char const*, unsigned long, wchar_t const*, wchar_t const*)
 wchar_t* std::__addressof<wchar_t>(wchar_t&)
+wchar_t* std::__exchange<wchar_t*, std::nullptr_t>(wchar_t*&, std::nullptr_t&&)
 wchar_t* std::addressof<wchar_t>(wchar_t&)
 wchar_t* std::basic_string<wchar_t, std::char_traits<wchar_t>, std::allocator<wchar_t>>::_S_construct<__gnu_cxx::__normal_iterator<wchar_t*, std::basic_string<wchar_t, std::char_traits<wchar_t>, std::allocator<wchar_t>>>>(__gnu_cxx::__normal_iterator<wchar_t*, std::basic_string<wchar_t, std::char_traits<wchar_t>, std::allocator<wchar_t>>>, __gnu_cxx::__normal_iterator<wchar_t*, std::basic_string<wchar_t, std::char_traits<wchar_t>, std::allocator<wchar_t>>>, std::allocator<wchar_t> const&)
 wchar_t* std::basic_string<wchar_t, std::char_traits<wchar_t>, std::allocator<wchar_t>>::_S_construct<__gnu_cxx::__normal_iterator<wchar_t*, std::basic_string<wchar_t, std::char_traits<wchar_t>, std::allocator<wchar_t>>>>(__gnu_cxx::__normal_iterator<wchar_t*, std::basic_string<wchar_t, std::char_traits<wchar_t>, std::allocator<wchar_t>>>, __gnu_cxx::__normal_iterator<wchar_t*, std::basic_string<wchar_t, std::char_traits<wchar_t>, std::allocator<wchar_t>>>, std::allocator<wchar_t> const&, std::forward_iterator_tag)
@@ -7645,6 +8049,8 @@ worldrenderer
 worldrenderermgr.cpp
 worldspawn
 wpp >= 1 && wpp <= 2
+write
+writev
 wyS]
 x != __null
 xdigit

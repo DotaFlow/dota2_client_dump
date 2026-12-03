@@ -457,7 +457,6 @@ $xmm9
 *Z22FiberPoolDefaultWorkerPvE23CFiberPoolDefaultWorker
 *Z22FiberPoolDefaultWorkerPvEUlvE_
 *ZNK17CUtlReportPrinter17PrintReportLambdaIZNKS_11PrintReportEi17LoggingSeverity_tRK9ReportOptEUlPKcE_EEvOT_S4_E20CReportOutput_Lambda
-*ZZN11CThreadPool11StopThreadsEvENKUlPK10CJobThreadE_clES2_EUlvE_
 *nullptr*
 +inf
 ,  Features: 
@@ -817,6 +816,7 @@ AllProjects_FatalWritePureCallMiniDump
 AllProjects_FatalWriteStackBufferOverrunMiniDump
 Alloc
 Alloc exceeded allocation limit /+/ %llu > %llu
+AllocPooledFiber
 AllocUnlocked
 Allocation error : not enough memory
 Always Ignore
@@ -1242,6 +1242,7 @@ CBaseEntity::MyDefaultNPCPointer
 CBezierPathEvaluator::GetPathLength
 CBindPoseAnimNode
 CBitVecT<*>::IsBitSet
+CBitVecT<*>::operator[]
 CBlake3HashContext::CBlake3HashContext()
 CBlake3HashContext::Finalize(unsigned char*, unsigned long)
 CBlake3HashContext::ProcessSingleBuffer(void const*, unsigned long, unsigned char*, unsigned long)
@@ -1262,6 +1263,9 @@ CBufferString::%s: unsafe self pointer provided as a modification input\n
 CBufferString::AppendConcat(int, char const* const*, int const*, bool)
 CBufferString::AppendFormat(char const*, ...)
 CBufferString::AppendFormatV(char const*, __va_list_tag*)
+CBufferString::AppendJoin(CUtlVector<CUtlString, int, CUtlVectorMemory_Growable<CUtlString, int, 0ul>> const&, char const*)
+CBufferString::AppendJoin(CUtlVector<char const*, int, CUtlVectorMemory_Growable<char const*, int, 0ul>> const&, char const*)
+CBufferString::AppendJoin(CUtlVector<char*, int, CUtlVectorMemory_Growable<char*, int, 0ul>> const&, char const*)
 CBufferString::AppendRepeat(char, int, bool)
 CBufferString::ComposeFileName(char const*, char const*, char)
 CBufferString::ConvertIn(unsigned short const*, int, bool)
@@ -1467,6 +1471,7 @@ CEntityIdentity::GetClassName
 CEntityIdentity::GetEntityName
 CEntityIdentity::GetWorldGroupId
 CEntityInstance::GetClassName
+CEntityInstance::GetEHandle
 CEntityInstance::GetEntityIndex
 CEntityInstance::GetEntityName
 CEntityInstance::GetWorldGroupId
@@ -1688,6 +1693,7 @@ CMemoryStack::PrintContents() const
 CMemoryStack::Purge(bool)
 CMemoryStack::Term()
 CMemoryStack::~CMemoryStack()
+CMeshInstance::GetRenderMesh
 CMiniDumpComment::AppendComment(char const*)
 CMiniDumpComment::AppendFormattedComment(char const*, ...)
 CMiniDumpComment::AppendOSComment()
@@ -1708,6 +1714,7 @@ CMiniDumpComment::~CMiniDumpComment()
 CMiniDumpCommentBuilderBase::CMiniDumpCommentBuilderBase()
 CMiniDumpCommentBuilderBase::GetNextCommentBuilder()
 CMiniDumpCommentBuilderBase::~CMiniDumpCommentBuilderBase()
+CModelMeshHandleBase<*>::GetData
 CModifierProperty::GetOwner
 CModifierProperty::GetParent
 CModuleListSnapshot::CModuleListSnapshot(unsigned char*, unsigned long)
@@ -1963,6 +1970,7 @@ CStringPool_CI::Purge()
 CStringPool_CI::~CStringPool_CI()
 CStrongHandle<*>::GetData
 CStrongHandle<*>::GetHandle
+CStrongHandle<*>::HasData
 CStrongHandle<*>::operator==
 CStrongHandleBase::BaseHasHandle
 CStrongHandleBase::GetResourceBindingBase
@@ -2055,7 +2063,6 @@ CThreadMultiWaitSemaphore::~CThreadMultiWaitSemaphore()
 CThreadMutex::Lock
 CThreadNullVerificationMutex: Thread %llu acquiring null-mutex while thread %llu is still holding it, indicates unexpected thread-safety issue
 CThreadPool::Start called and it was already initialized.
-CThreadPool::StopThreads: %s thread %d ( %s ) has not exited after %.0f seconds\n
 CThreadRWLock_FastRead::CThreadRWLock_FastRead()
 CThreadRWLock_FastRead::EncounteredComplexReadLockOperation(unsigned int, bool, char const*, int)
 CThreadRWLock_FastRead::HaveWriteLock_BlockReadsNow(bool)
@@ -2311,6 +2318,9 @@ CUtlString::GetForModify()
 CUtlString::IsEmpty
 CUtlString::IsEqual_CaseSensitive(char const*) const
 CUtlString::IsEqual_FastCaseInsensitive(char const*) const
+CUtlString::Join(CUtlVector<CUtlString, int, CUtlVectorMemory_Growable<CUtlString, int, 0ul>> const&, char const*)
+CUtlString::Join(CUtlVector<char const*, int, CUtlVectorMemory_Growable<char const*, int, 0ul>> const&, char const*)
+CUtlString::Join(CUtlVector<char*, int, CUtlVectorMemory_Growable<char*, int, 0ul>> const&, char const*)
 CUtlString::Left(int) const
 CUtlString::Length
 CUtlString::MatchesPattern(CUtlString const&, int) const
@@ -2531,6 +2541,7 @@ CWeakHandle<*>::IsLoadedAndHasNonErrorData
 CWeakHandle<*>::operator->
 CWeakHandleBase::GetBaseChecked
 CZeroPoseAnimNode
+C_BaseEntity::GetEHandle
 C_BaseEntity::GetTeamNumber
 C_BaseEntity::entindex
 C_INIT_CreateWithinSphere
@@ -3046,6 +3057,7 @@ GenuineIntel
 GetAddressInlineCallData
 GetAddressTranslationData
 GetAlternateLaunchLocation
+GetAssertionResponseFlags
 GetBackgroundRoot
 GetCPUInformation
 GetCStringCharConversion
@@ -3310,7 +3322,9 @@ Int value %lld above maximum %lld\n
 Int value %lld below minimum %lld\n
 Intentionally vague touch behavior for %p\n
 Internal error reading fat arch header\n
+InternalResumeJob
 Internal_Coroutine_Continue
+Internal_SetFromString
 Invalid CIE address size %u (ptr size %u)\n
 Invalid CIE segment size %u\n
 Invalid CU-relative offset 0x%llx (form 0x%x)\n
@@ -3377,6 +3391,7 @@ Invalid statement list line info offset 0x%llx\n
 Invalid uniform array count
 Invalid use of KV3 specific type %s with basic type %s, must be basic type %s
 Invalid value "%s"
+Invalid value passed to switch statement
 InvalidateUniqueId
 InvokeMiniDumpHandler
 IsKV3Data(CUtlBuffer const*, KV3ID_t*, char*, int)
@@ -3410,6 +3425,7 @@ KeyValues3: pre-allocated array memory is too small for %u elements (%u bytes av
 KeyValues3: pre-allocated table memory is too small for %u members (%u bytes available, %u bytes needed)\n
 KeyValues3::FindMember
 KeyValues3::GetBasicType
+KeyValues3::HasMember
 KeyValues3::Internal_AssertIsTable
 KeyValues3::Internal_FindMember
 KeyValues3::Internal_Type
@@ -3671,6 +3687,7 @@ LooksLikeKV3TextData(void const*, int, KV3ID_t*, char*, int)
 LooksLikeOldSchemaText(void const*, int, KV3ID_t*)
 Low PC attr without addr value\n
 Low-level allocator: mimalloc\n
+LowLatencySleep
 Lowest-level allocator stats:\n
 MATCHFRAMEWORK_001
 MD5Final
@@ -3895,6 +3912,7 @@ Outflow_NPCScriptedMoveTo
 Outflow_NPCUseScriptedAbility
 Outflow_Simultaneous
 OverrideQuantizedFloatEncoderAlias
+OwnerThreadRun
 PASSED
 PCLMULQDQ 
 PER_USER
@@ -4302,6 +4320,7 @@ Reset stats for all CUtlLRUCaches\n
 ResetQuantizedFloatEncoderAliasOverrides
 Resident virtual bytes: %s\n
 ResourceCompilerSystem001
+ResourceHandleToData
 ResourceHandleUtils001
 ResourceId_t::operator==
 ResourceManifestRegistry001
@@ -4450,6 +4469,7 @@ SDL_RegisterEvents
 SDL_ResetKeyboard
 SDL_RestoreWindow
 SDL_ResumeAudioDevice
+SDL_RumbleGamepad
 SDL_ScreenKeyboardShown
 SDL_ScreenSaverEnabled
 SDL_SetClipboardData
@@ -4845,7 +4865,6 @@ ThreadAtomicNotifyOne(unsigned int const*)
 ThreadAtomicWait(unsigned int volatile*, unsigned int)
 ThreadCloseProcess
 ThreadGetCurrentHandle
-ThreadGetCurrentId
 ThreadGetCurrentProcessHandle
 ThreadGetCurrentProcessId
 ThreadGetDebugNameForThreadHandle
@@ -4883,6 +4902,7 @@ ThreadPoolTest: Jobs doing work, %s main thread\n
 ThreadPoolTest: YieldWaitPerFrameJobs - Basic test\n
 ThreadPoolTest: YieldWaitPerFrameJobs - Dynamic spawn test\n
 ThreadReadProcessMemory
+ThreadSetAffinityToSecondaryCoreComplexes
 ThreadSetDebugNameS2
 ThreadSetPerfSetAffinity
 ThreadSetPriority
@@ -5602,6 +5622,7 @@ V_towlower32
 V_towupper
 V_towupper32
 V_ungetc
+V_uuid_t::operator==
 V_vfprintf
 V_vscprintf
 V_vsnprintf
@@ -5659,6 +5680,7 @@ V_z3_get_dict_id_from_frame
 V_z3_get_error_code
 V_z3_get_error_name
 V_z3_get_frame_content_size
+V_z3_get_thread_dctx
 V_z3_is_error
 V_z3_train_dictionary
 V_z3_version_number
@@ -5711,6 +5733,8 @@ WINXP
 WITH
 WORLD
 WaitForAllDone
+WaitForPresent
+WaitForRendering
 Warning
 Warning: Skipping command %s\n
 WatchDog! Server took too long to process (probably infinite loop)
@@ -6342,6 +6366,7 @@ asin
 asinf
 assert
 assert_cast
+assert_dialog.cpp
 atan
 atan2
 atan2f
@@ -6736,6 +6761,7 @@ ferror
 fflush
 fgetc
 fgets
+fibertools.cpp
 file
 fileio.cpp
 fileno
@@ -6982,6 +7008,7 @@ java resource
 jobthread.cpp
 jointWeightWeight
 k=%u\n
+keyvalues.cpp
 keyvalues3_binarywriter.cpp:1205
 keyvalues3_kv1textwriter.cpp
 keyvalues3_textreader.cpp
@@ -7120,6 +7147,7 @@ m_TargetHandle
 m_TargetName
 m_TargetSettingSource
 m_ThisInparamName
+m_Threads.Count() == 0
 m_TraceSpace
 m_TraceString
 m_ValueSource
@@ -7427,6 +7455,7 @@ nTries < 10000000
 nanosleep
 nav_attribute_avoid
 nav_data
+netadr.cpp
 netadr_t::Clear()
 netadr_t::CompareAdr(netadr_t const&, bool) const
 netadr_t::CompareClassBAdr(netadr_t const&) const
@@ -7743,6 +7772,7 @@ srv*
 srv*http:
 srv*https:
 sse2
+stackcontext.cpp
 start_frame
 start_scale
 start_time
@@ -11135,7 +11165,6 @@ vtable for std::type_info
 vtable for std::underflow_error
 vtest
 waitpid
-wakeup job
 warning
 warning : ZSTD_compressBegin_usingCDict failed \n
 warning : could not compress sample size %u \n

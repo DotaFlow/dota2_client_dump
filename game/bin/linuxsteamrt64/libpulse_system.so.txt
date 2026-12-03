@@ -729,6 +729,7 @@ Compare Values
 Compare strings with case sensitivity, in contrast to normal string equality which is case-insensitive.
 CompletedNormally
 Component Func
+Condition to evaluate when any of its dependent values change.
 Convert %s R%d <- %s R%d
 Copy R%d <- R%d
 Could not execute '%s' because this graph domain does not support the required IPulseHost
@@ -854,7 +855,6 @@ Format4
 Format5
 FormatArgumentsToBuffer(IFormatOutputStream*, char const*, CTypeErasedFormattingWrapper const*, int)
 FormatTo(IFormatOutputStream*, CFormatStringElement, float)
-FormatTo(IFormatOutputStream*, CFormatStringElement, int)
 Func( %s )
 Function signature which has been replaced after compilation.
 Function signature which will be replaced after compilation.
@@ -1117,6 +1117,7 @@ OPEN_BRACE
 OPEN_BRACKET
 OPEN_PAREN
 OP_EQUAL
+Observable
 OnAsyncChild1
 OnAsyncChild2
 OnInterval
@@ -1371,7 +1372,6 @@ Test_ValidateCursorValues
 This convar is being accessed prior to ConVar_Register being called
 This is the overall duration. If -1 timer will continue forever. During this duration, we will fire a new child cursor at each Interval.
 ThreadAtomicNotifyOne(unsigned int const*)
-ThreadGetCurrentId
 Time since the start of the timer
 TimestampedEvent
 TimestampedEventMsgV
@@ -1495,6 +1495,7 @@ V_strnlen(char const*, int)
 V_tanf
 V_vsnprintf
 Value 0-1 how far along duration (always 0 if duration is -1)
+Value to evaluate when any of its dependent values change. The result is compared against each case.
 Var( %s )
 VisBuilder_001
 Vrad3_001
@@ -1829,14 +1830,6 @@ fputc
 fputs
 free
 fwrite
-g_flTValues0To1Inclusive<float vector[4]>
-g_flTValues0To1Inclusive<float>
-g_nSequentialBytes<int vector[4]>
-g_nSequentialBytes<int>
-g_nSequentialIndices<float vector[4]>
-g_nSequentialIndices<float>
-g_nSequentialIndices<int vector[4]>
-g_nSequentialIndices<int>
 g_pMemAlloc
 gamma
 generic

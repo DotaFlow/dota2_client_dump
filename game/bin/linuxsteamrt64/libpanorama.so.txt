@@ -229,7 +229,6 @@ $ORIGIN
 %.*s_%s.%s
 %.1f
 %019lu
-%1.1f
 %5lu file=%s, line=%d, 
 %5s: %s\n
 %I:%M:%S %p
@@ -246,11 +245,6 @@ $ORIGIN
 %lld
 %lli
 %llu
-%llu Composition layer clears (%.1f pf): %llu for content, %llu for blurs, %llu for callbacks, %llu for frame begin/end\n
-%llu Render target binds (%.1f pf): %llu for content, %llu for drawing, %llu for blurs, %llu for callbacks, %llu for frame begin/end\n
-%llu content composition layers used (%.2f pf), %llu reused from cache, %llu internal composition layers used (%llu for blurs)\n
-%llu layer textures from free list, %llu allocated, %llu reused, %llu in atlas\n
-%llu render callbacks (%.1f pf)\n
 %p DispatchAsyncStop\n
 %p Load from %s\n
 %p Load from memory size %d\n
@@ -409,6 +403,7 @@ $ORIGIN
 ...<truncated>...
 ../../public/tier0/tslist.h
 ../common/jpegloader_common.cpp
+../public/panorama/renderer/styleproperties.h
 ../public/tier0/tslist.h
 ../public/tier0/utldict.h
 ../public/tier0/utlsortvector.h
@@ -580,6 +575,7 @@ $ORIGIN
 ???\f???????\n???\r?\t?\v
 @@@@@@@@@@@@@@@@
 @@@@@@@@@@@@@@@@/home/saml/dev/steam/thirdpartycode/nonredist/libyuv/libyuv/source/scale_uv.cc
+@@nvN
 @ABCDEFGHIJKLMNOPQRSTUVWXYZ[\
 @define
 @define missing colon
@@ -911,7 +907,6 @@ Android420ToARGBMatrix
 Android420ToI420
 Android420ToI420Rotate
 AnimGraphEditorUtils001
-Animate FPS:
 AnimationEnd
 AnimationStart
 Any Extended Key Usage
@@ -1647,6 +1642,7 @@ Class data is a '%s', not a table\n
 ClearField
 ClearPanelEvent
 ClearPanelEvents
+Clears: %d total, %d content, %d blur, %d callback, %d frame begin/end\n
 ClientLocalServerAccess001
 Clip-path not supported unless element string table supplied\n
 CloseDebuggerWindow
@@ -1660,6 +1656,8 @@ Compiler.If
 Compiler.If not permitted for this element.
 Complexity of regex match exceeded implementation limits
 Component index %d: mismatching sampling ratio %d:%d, %d:%d, %c
+Composition layer tex: %d texture reused from free pool, %d allocated, %d reused from cache, %d in atlas\n
+Composition layers: %d content, %d reused from cache, %d internal, %d blur\n
 ComputeCumulativeSumRow_C
 ComputeCumulativeSumRow_SSE2
 Conflicting @define value for '%s', was '%s', new '%s'
@@ -2549,6 +2547,7 @@ Invalid type for first param to Each() must be an array or object
 Invalid type for second param to Each() must be a function
 Invalid value for boolean field "
 Invalid value for property '%s': %s
+Invalid value passed to switch statement
 Invalid weak dependency index.
 Invalid wire type for CPPTYPE_INT32: 
 Invalid wire type for CPPTYPE_INT64: 
@@ -2643,8 +2642,6 @@ LV_HIGHEST_VERBOSITY
 LV_MAXIMUM
 LV_MORE_DETAILED
 Latam_Spanish
-Layout FPS:
-Layout FPS:\t%1.2f\nAnimate FPS:\t%1.2f\nRender FPS:\t%1.2f\n
 Layout XSD contents copied to clipboard.\n
 LayoutAndPaintIfNeeded
 LayoutAndPaintWindows
@@ -3686,6 +3683,7 @@ RSAES-OAEP
 RSASSA-PSS
 RSA_blinding
 RST%d
+RT binds: %d total, %d content, %d draw, %d blur, %d callback, %d frame begin/end\n
 RandomFloat
 RawMemoryAlloc
 Reached an unintended state: CPPTYPE_MESSAGE
@@ -3735,7 +3733,7 @@ RemoveStyleAfterDelay
 RemoveStyleFromEachChild
 Render
 Render Command Stats\n
-Render FPS:
+Render callbacks: %d\n
 Render cmd %u unhandled!\n
 RenderDevice003
 RenderHardwareConfig002
@@ -4157,6 +4155,7 @@ ShowTooltip
 Shutdown
 Simplified_Chinese
 SkipBlanks
+Skipped fills: %d, skipped clears: %d\n
 Slow image load - %s (dimensions %dx%d, took %d msec)\n
 SmartPropsSystem_001
 Smoothing not supported with nonstandard sampling ratios
@@ -4427,7 +4426,7 @@ Subject Information Access
 Success
 Suggested field numbers for 
 Sunday
-Surface %p %s stats: %llu frames rendered in %.3f seconds, %.3fms per frame\n
+Surface %p %s stats: %llu frames rendered in %.3f seconds\n
 Suspension not allowed here
 Swap
 SwapUVPlane
@@ -4452,6 +4451,8 @@ TabBackward
 TabForward
 Temp%d%dx%d
 Text content inside of element is not permitted.
+Text layout opacity mask cache: %d hits, %d miss, %d total\n
+Text opacity mask cache: %d hits, %d miss, %d total\n
 TextEntryFocusChange(): Cleared for %s\n
 TextEntryFocusChange(): Set for %s\n
 TextEntryInvalid(): Cleared for %s\n
@@ -4474,7 +4475,6 @@ This program requires version
 This program was compiled against version 
 This shouldn't be called if all the sizes are equal.
 ThreadAtomicNotifyOne(unsigned int const*)
-ThreadGetCurrentId
 ThreadGetCurrentProcessId
 ThreadInMainThread
 ThreadInitOnceCall_Finish
@@ -4489,6 +4489,7 @@ To google::protobuf::internal::down_cast(From*) [with To = const google::protobu
 To google::protobuf::internal::down_cast(From*) [with To = const google::protobuf::UninterpretedOption*; From = const google::protobuf::Message]
 To google::protobuf::internal::down_cast(From*) [with To = google::protobuf::Message*; From = google::protobuf::MessageLite]
 To google::protobuf::internal::down_cast(From*) [with To = google::protobuf::internal::DynamicMapField*; From = google::protobuf::internal::MapFieldBase]
+ToString
 Toggle whether a panel has the given CSS class.
 Toggle whether this panel is :selected.
 ToggleConsole
@@ -5983,7 +5984,6 @@ clip
 clip-path
 clip-rule
 clipPath
-clipaftertransform
 close
 close() failed: 
 closedir
@@ -6986,6 +6986,7 @@ k_EDrawBoxShadow
 k_EDrawFilledRect
 k_EDrawOpacityBrush
 k_EDrawPanelBlur
+k_EDrawTextLayout
 k_EDrawTextRegion
 k_EEndFrame
 k_EEndPaintBackground

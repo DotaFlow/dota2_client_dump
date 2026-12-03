@@ -290,6 +290,7 @@
 "/*" inside block comment.  Block comments cannot be nested.
 "0x" must be followed by hex digits.
 "????'????????????????????????????????????????????????????\????
+"@std::bad_alloc
 "Context" functions are simple helpers to associate a Popup to a given Item or Window identifier.
 "DeleteMapValue"
 "GetMapData"
@@ -647,16 +648,12 @@ $ORIGIN
 %s 0x%04X%s: %d windows (vis: '%s')
 %s 0x%04X%s: %s (vis: '%s')
 %s 0x%08X (%d tabs)%s  {
-%s GetOnDiskTextureDesc failed!\n
 %s allocation count overflow
 %s allocation count overflow( %llu + %llu > %llu )\n
 %s allocation count overflow( %llu > %llu )\n
 %s allocation count overflow( add %llu + current %llu > max %llu )\n
 %s at ( %.0f %.0f %.0f ) has RT dynamic materials enabled, but %s. It keeps the baked RT proxy colors.\n
 %s called on a pool arena (no root available)\n
-%s has no mip levels of size %dx%d\n
-%s is not a 2D texture!\n
-%s is wrong format %s - expected %s!\n
 %s###Menu_%02d
 %s###doc%d
 %s##%d
@@ -774,9 +771,12 @@ $ORIGIN
 *N12_GLOBAL__N_117io_error_categoryE
 *N12_GLOBAL__N_121system_error_categoryE
 *N12_GLOBAL__N_122generic_error_categoryE
+*N24CParallelProcessLauncher18CParallelLambdaJobIZ11ParallelForILb1EZN12CSceneSystem16UpdateFinalBonesEvEUliE_EviiPKcOT0_ii13JobPriority_tQ14is_invocable_vIS6_JiEEEUliE_EE
 *N24CParallelProcessLauncher18CParallelLambdaJobIZ11ParallelForILb1EZN25CAggregateSceneObjectDesc21OnBeginRenderingFrameEvEUliE_EviiPKcOT0_ii13JobPriority_tQ14is_invocable_vIS6_JiEEEUliE_EE
 *N24CParallelProcessLauncher18CParallelLambdaJobIZN12CSceneSystem15Thread_CullViewEP10CSceneViewP13CViewDrawListEUliE_EE
 *N24CParallelProcessLauncher18CParallelLambdaJobIZN25CAggregateSceneObjectDesc23GpuCullPrimitivesInViewE13EGpuCullPhaseP14IRenderContextPK10ISceneViewPK11ISceneLayerP20CMeshDrawPrimitive_tjP26SceneSystemPerFrameStats_tEUliE_EE
+*N24CParallelProcessLauncher18CParallelLambdaJobIZNK13FloatBitMap_t19WriteToBufferBC_bcnEPvm11ImageFormatRK27FloatBitmapEncodeSettings_tEUliE_EE
+*N24CParallelProcessLauncher18CParallelLambdaJobIZNK13FloatBitMap_t20WriteInMemoryEXRFastER10CUtlBufferEUliE_EE
 *N6google8protobuf12_GLOBAL__N_123AggregateErrorCollectorE
 *N6google8protobuf12_GLOBAL__N_123GeneratedMessageFactoryE
 *N6google8protobuf12_GLOBAL__N_123StringBaseTextGeneratorE
@@ -824,6 +824,21 @@ $ORIGIN
 *ZN12CSceneSystem30GenerateVertexCacheUpdateTasksER10CUtlVectorI9CSmartPtrI13CThreadFutureIP12CDisplayListE17CRefCountAccessorEi25CUtlVectorMemory_GrowableIS7_iLm0EEEbbEUlvE3_
 *ZN12CSceneSystem30GenerateVertexCacheUpdateTasksER10CUtlVectorI9CSmartPtrI13CThreadFutureIP12CDisplayListE17CRefCountAccessorEi25CUtlVectorMemory_GrowableIS7_iLm0EEEbbEUlvE_
 *ZN12CSceneSystem32ReleaseProceduralLayerDependentsEP11CSceneLayerSt10shared_ptrI13CViewDrawListEEUlvE_
+*ZN13CSOAContainer10FilterFromERKS_iiiiiPKfbEUlvE0_
+*ZN13CSOAContainer10FilterFromERKS_iiiiiPKfbEUlvE_
+*ZN13CSOAContainer17SrgbGammaToLinearEiEUlvE_
+*ZN13CSOAContainer17SrgbLinearToGammaEiEUlvE_
+*ZN13CSOAContainer24IIRGaussianApproximationEjfEUliiE0_
+*ZN13CSOAContainer24IIRGaussianApproximationEjfEUliiE1_
+*ZN13CSOAContainer24IIRGaussianApproximationEjfEUliiE_
+*ZN13CSOAContainer28QuarterSizeAttrWithBoxFilterERKS_iiP10CCallQueueEUlvE0_
+*ZN13CSOAContainer28QuarterSizeAttrWithBoxFilterERKS_iiP10CCallQueueEUlvE_
+*ZN13CSOAContainer32Normalized3x3SobelEdgeFilterFromERKS_iiibEUlvE0_
+*ZN13CSOAContainer32Normalized3x3SobelEdgeFilterFromERKS_iiibEUlvE_
+*ZN13CSOAContainer37Normalize3ComponentVectorInAttributesEiii5Vec3DIfEbbEUlvE0_
+*ZN13CSOAContainer37Normalize3ComponentVectorInAttributesEiii5Vec3DIfEbbEUlvE_
+*ZN13CSOAContainer9FilterInYEi9IntAABB_tiPKfbEUlvE_
+*ZN13CSOAContainer9FilterInZEi9IntAABB_tiPKfbEUlvE_
 *ZN15CLightBinnerGPU18GatherHammerLightsEvEUlP17CSceneLightObjectE_
 *ZN15CLightBinnerGPU25AddEnvironmentMapsForViewEP10CSceneViewEUlP18CEnvMapSceneObjectE_
 *ZN15CLightBinnerGPU25DebugLightProbeVolumeGridEP10CSceneViewEUlP28CSceneLightProbeVolumeObjectE0_
@@ -886,6 +901,7 @@ $ORIGIN
 ..-         -XXXXXXX-    X    -           X           -XXXXXXX          -          XXXXXXX-     XX          - XX       XX ..-         -X.....X-   X.X   -          X.X          -X.....X          -          X.....X-    X..X         -X..X     X..X---         -XXX.XXX-  X...X  -         X...X         -X....X           -           X....X-    X..X         -X...X   X...XX           -  X.X  - X.....X -        X.....X        -X...X            -            X...X-    X..X         - X...X X...X XX          -  X.X  -X.......X-       X.......X       -X..X.X           -           X.X..X-    X..X         -  X...X...X  X.X         -  X.X  -XXXX.XXXX-       XXXX.XXXX       -X.X X.X          -          X.X X.X-    X..XXX       -   X.....X   X..X        -  X.X  -   X.X   -          X.X          -XX   X.X         -         X.X   XX-    X..X..XXX    -    X...X    X...X       -  X.X  -   X.X   -    XX    X.X    XX    -      X.X        -        X.X      -    X..X..X..XX  -     X.X     X....X      -  X.X  -   X.X   -   X.X    X.X    X.X   -       X.X       -       X.X       -    X..X..X..X.X -    X...X    X.....X     -  X.X  -   X.X   -  X..X    X.X    X..X  -        X.X      -      X.X        -XXX X..X..X..X..X-   X.....X   X......X    -  X.X  -   X.X   - X...XXXXXX.XXXXXX...X -         X.X   XX-XX   X.X         -X..XX........X..X-  X...X...X  X.......X   -  X.X  -   X.X   -X.....................X-          X.X X.X-X.X X.X          -X...X...........X- X...X X...X X........X  -  X.X  -   X.X   - X...XXXXXX.XXXXXX...X -           X.X..X-X..X.X           - X..............X-X...X   X...XX.........X -XXX.XXX-   X.X   -  X..X    X.X    X..X  -            X...X-X...X            -  X.............X-X..X     X..XX..........X-X.....X-   X.X   -   X.X    X.X    X.X   -           X....X-X....X           -  X.............X- XX       XX X......XXXXX-XXXXXXX-   X.X   -    XX    X.X    XX    -          X.....X-X.....X          -   X............X--------------X...X..X    ---------   X.X   -          X.X          -          XXXXXXX-XXXXXXX          -   X...........X -             X..X X..X   -       -XXXX.XXXX-       XXXX.XXXX       -------------------------------------    X..........X -             X.X  X..X   -       -X.......X-       X.......X       -    XX           XX    -           -    X..........X -             XX    X..X  -       - X.....X -        X.....X        -   X.X           X.X   -           -     X........X  -                   X..X  -       -  X...X  -         X...X         -  X..X           X..X  -           -     X........X  -                    XX   -       -   X.X   -          X.X          - X...XXXXXXXXXXXXX...X -           -     XXXXXXXXXX  -             -------------       -    X    -           X           -X.....................X-           -------------------                                 ----------------------------------- X...XXXXXXXXXXXXX...X -                                                                                                 -  X..X           X..X  -                                                                                                 -   X.X           X.X   -                                                                                                 -    XX           XX    -                                           
 ...<truncated>...
 ../../_build_/scenesystem/_vpc_scenesystem/default/linuxsteamrt64/_schema_/release/../../../../../../../src/scenesystem/lightbinner_gpu.cpp
+../../public/tier0/tslist.h
 ../public/tier0/tslist.h
 ../public/tier0/utldict.h
 ./google/protobuf/arena.h
@@ -982,11 +998,13 @@ $ORIGIN
 12ILightBinner
 12ISceneSystem
 13CImGuiWrapper
+13CLightCookies
 13CMsgTransform
 13CQuadRenderer
 13CThreadFutureIP12CDisplayListE
 13ConCommandRef
 13IBaseSequence
+13ILightCookies
 14CBaseAppSystemI10IAppSystemE
 14CBaseAppSystemI11ISceneUtilsE
 14CBaseAppSystemI12ISceneSystemE
@@ -1068,6 +1086,7 @@ $ORIGIN
 20CPathTraceSceneWorld
 20CPostConnectCallback
 20CRefCountServiceBaseI6CRefMTE
+20ILightCookieRenderer
 20IPathTraceSceneWorld
 20IRayTraceComputeWork
 20ISceneObjectDescBaseI17CSceneLightObjectE
@@ -1121,10 +1140,13 @@ $ORIGIN
 23ISceneViewDebugOverlays
 24 Hour Clock
 24CBarnLightObjectDescNull
+24CBlitLightCookieRenderer
 24CFixedSizeCircularBufferI20CGPUProfHistoryFrameLi128EiE
+24CLightCookieTextureCache
 24CPointLightObjectDescGPU
 24CSignalSemaphoreRenderer
 24CVConCommandMessageScene
+24ILightCookieTextureCache
 24IProceduralLayerRenderer
 25CAggregateSceneObjectDesc
 25CConCommandMemberAccessorI12CSceneSystemE
@@ -1234,7 +1256,6 @@ $ORIGIN
 <Unknown>
 <b>Viewport X</b>=%d <b>Y</b>=%d <b>Width</b>=%d <b>Height</b>=%d  <b>MinZ</b>=%.3f <b>MaxZ</b>=%.3f
 <empty member name>
-<font color="red">Display lists discarded</font>
 <hashed>
 <i>Label Layer</i>
 <no failure reason set>
@@ -1246,6 +1267,7 @@ $ORIGIN
 <td><font color="red">Clear() was suppressed</font></td>
 <td>CLEAR_DEPTH</td>
 <td>CLEAR_STENCIL</td>
+<td>LAYERFLAGS_ALLOW_FRAMEBUFFER_COPY_TEXTURE</td>
 <td>LAYERFLAGS_DEBUGDRAW</td>
 <td>LAYERFLAGS_DEBUGDRAW_2D</td>
 <td>LAYERFLAGS_DEBUGDRAW_UI</td>
@@ -1273,8 +1295,7 @@ $ORIGIN
 <tr><td><b>Excluded obj flags</b></td><td>0x%llx</td>
 <tr><td><b>Frustum Override Count</b></td><td>%d</td></tr>
 <tr><td><b>Required obj flags</b><td>0x%llx</td>
-<tr><td><b>m_bDisableReflectionsAndRefractions</b></td><td>true</td></tr>
-<tr><td><b>m_flTonemapScaleOveride</b></td><td>%.3f</td></tr>
+<tr><td><b>m_flTonemapScaleOverride</b></td><td>%.3f</td></tr>
 <tr><td><b>m_nClearFlags</b></td><td>0x%x</td>
 <tr><td><b>m_nLayerFlags</b></td><td>0x%llx</td>
 <tr><td><b>m_nObjectMatchID</b></b></td><td>0x%x</td></tr>
@@ -1300,6 +1321,7 @@ $ORIGIN
 <unknown>
 <unnamed>
 >333?
+?*ZN13CSOAContainer8FillAttrEifEUlvE_
 ???\f???????\n???\r?\t?\v
 @33333#
 @333333
@@ -2349,6 +2371,7 @@ CRC64_ProcessBuffer
 CSM%d
 CSM%i "%s" (%s)
 CSM%i Skybox "%s"
+CSOAContainer::SetAttributeType - ERROR, trying to change type of previously-defined attribute %d!\n
 CSSTCopyDepthQuadRenderer
 CSceneObjectDesc
 CSceneSystem::FrameUpdate
@@ -2358,6 +2381,7 @@ CSceneViewDebugOverlays::Render3DLineOverlay GetMode("Default") == NULL? Can't R
 CSceneViewDebugOverlays::Render3DTriangleOverlay GetMode("Default") == NULL? Can't Render with material %s\n
 CSceneViewDebugOverlays::Render3DVectorTextOverlays GetMode("Default") == NULL? Can't Render with material %s!\n
 CSceneViewDebugOverlays::RenderTextureOverlays GetMode("Default") == NULL? Can't Render with material %s!\n
+CSceneWorld
 CScratchRenderTargetSystem::AllocateRenderTarget: Encountered two different specs for the same render target "%s"!\n
 CScratchRenderTargetSystem::AllocateRenderTarget: Scratch RT for "%s" already allocated in this view. Move this allocation earlier!\n
 CScratchRenderTargetSystem::AllocateRenderTarget: Tried to specify RENDER_MULTISAMPLE_INVALID! "%s"\n
@@ -2718,7 +2742,6 @@ Compact
 Completion
 Completion, History, Edit Callbacks
 Complexity of regex match exceeded implementation limits
-Compressed texture bits for mip %i are corrupt, decompression error!
 Compute
 Compute Skinning Stats
 Compute Smooth Normals Pass 1
@@ -2845,6 +2868,7 @@ CumulativeSumToAverageRow_C
 CumulativeSumToAverageRow_SSE2
 Current mouse cursor = %d: %s
 Currently all this does is to lift the 0..1 limits on dragging widgets.
+Curve
 Curve Tessellation Tolerance
 Curves segments override
 Custom Data and Getters
@@ -2937,8 +2961,6 @@ DecalRenderingLayer
 DecalRenderingView
 December
 Declared shortcut routes automatically set key owner when mods matches.
-DecompressTextureBits: %u bytes of texture data, but %d mips of %dx%d %s need %u; it comes out black\n
-DecompressTextureBits: virtual texture %s; it comes out black\n
 Decoration
 Decorations:
 Deep
@@ -3346,6 +3368,7 @@ Fill
 Fill %s
 Fill Button
 FillAlpha
+FillAttr
 FillButton
 Filled Line Plots
 Filled Markers
@@ -3393,6 +3416,10 @@ Flags: 0x%08X (%s%s%s%s%s%s%s%s%s..)
 Flamegraph
 Flash given color to identify places where it is used.
 Float3
+FloatBitMap_t::LoadFromBuffer: Received improper buffer size, skipping!\n
+FloatBitMap_t::LoadFromBuffer: Unsupported color format, skipping!\n
+FloatBitMap_t::LoadFromFloatBitmap: Received improper bitmap size, skipping!\n
+FloatBitMap_t::WriteToBuffer: Received improper buffer size %s (expecting %s), skipping!\n
 Focus
 Focus from code
 Focus on 1
@@ -4258,6 +4285,7 @@ InitCpuFlags
 InitGfxObjects
 Initial Texture Barriers
 Initial layout\n  UNDEFINED -> %s
+InitializeDummyRow
 Initialized: %s
 InlayText
 Inline color editor
@@ -4306,6 +4334,7 @@ Instruct dear imgui to disable mouse inputs and interactions.
 Insufficient memory to compile regular expression
 Insufficient memory to determine regex match
 Integer out of range (
+Integer overflow writing large exr: %ix%i %ibpp\n
 Interactive Data
 Internal inconsistency between the layout format and attribute is detected.\nTry changing the number of bones per vertex or the skin weighting, and send Sergiy a repro mesh with this error description.\n
 Internal state
@@ -4319,6 +4348,7 @@ InterpolateRow_C
 InterpolateRow_SSSE3
 Interpreting non ascii codepoint %d.
 Invalid '?', '*', or '+' in regular expression
+Invalid argument for SaveEXRImageToMemory
 Invalid back reference in regular expression
 Invalid character class in regular expression
 Invalid character range in regular expression
@@ -4559,8 +4589,16 @@ Liars
 Light
 Light %p: failed to allocate %ix%i shadow %s from atlas (%i failed this frame, freed %i lru rects)\n
 Light Bounds Debugger
-Light Cookies
+Light cookie %d hasn't been drawn yet for %s\n
+Light cookie generator %s still has %d references at shutdown\n
+Light cookie texture %s still has %d references at shutdown\n
+Light cookies are %dx%d, which isn't a stack of square slices\n
 LightBinner
+LightCookie
+LightCookieBlit
+LightCookieGenerator
+LightCookieSource
+LightCookies
 LightProbeVolume
 LightProbeVolumeDebugColors
 LightProbeVolumeDebugColors_%s
@@ -4608,7 +4646,6 @@ LoadKV3(KeyValues3*, CUtlString*, CUtlBuffer*, KV3ID_t const&, char const*, unsi
 LoadKV3(KeyValues3*, CUtlString*, char const*, KV3ID_t const&, char const*, unsigned int)
 LoadKV3ObjectInPlace error: %s\n
 LoadKV3Text_NoHeader(KeyValues3*, CUtlString*, char const*, KV3ID_t const&, char const*, unsigned int)
-LoadTextureBits failed to read file %s\n
 Loaded
 Loader
 Loader: '%s'
@@ -5050,6 +5087,9 @@ N22CMeshInstanceGroomData17IVirtualDestuctorE
 N22CVirtualTextureManager17CFeedbackReadbackE
 N23CCharacterDecalRenderer26CCharacterDecalSceneObjectE
 N23CCharacterDecalRenderer27CCharacterDecalRendererDescE
+N24CLightCookieTextureCache14CTextureCookieE
+N24CLightCookieTextureCache21CLightCookieGeneratorE
+N24ILightCookieTextureCache19ILightCookieTextureE
 N6google8protobuf10TextFormat17BaseTextGeneratorE
 N6google8protobuf10TextFormat17FieldValuePrinterE
 N6google8protobuf10TextFormat21FastFieldValuePrinterE
@@ -5378,6 +5418,7 @@ Note that enum values use C++ scoping rules, meaning that enum values are siblin
 Note: some memory buffers have been compacted/freed.
 November
 Num Dummy Items (Demo Scrolling)
+NumCols() <= V_ARRAYSIZE( s_DummyRow )
 NumLock
 Number of lines
 Number of targets (%d) exceeds maximum (%d).  List of targets:\n
@@ -5417,6 +5458,7 @@ OneSweet Pass Histogram
 One\nTwo\nThree
 Oneof must have at least one field.
 OneofOptions
+Only DXT1/DXT5 online texture compression supported.\n
 Only Modified Colors
 Only available if ScrollX is disabled.
 Only makes a difference if the popup is larger than the combo
@@ -5454,6 +5496,7 @@ OuterRectClipped
 Output
 Output aborted.
 Output flags:
+Output memory size is zero
 OutputToTTY
 OutputToTestEngine
 Outputdepth
@@ -5557,6 +5600,7 @@ Passing ImGuiHoveredFlags_ForTooltip to IsItemHovered() is the preferred way to 
 Password Input
 Paste
 Pastel
+PathTraceLightCookies
 PathTracingShaderBindingTable
 Pauciloquent
 Pause
@@ -5944,7 +5988,6 @@ ReleaseLast() called on a RepeatedPtrField that is on an arena,
 ReleaseMessage
 Release\n  [%s:%s]\n->\n  all later work
 Releases
-Reloaded %s into textureset\n
 Remaining
 Remaining contents
 Remap w/ Ctrl+Shift: click anywhere to select new mouse button.
@@ -6365,7 +6408,6 @@ SceneSystem/TransformTextureRowCount
 SceneSystem/TransformTextureRowCountToolsMode
 SceneSystem/VirtualTextures
 SceneSystem/VolumetricFog
-SceneSystem/WellKnownLightCookies
 SceneSystem/WindController
 SceneSystemInit
 SceneTLAS
@@ -7125,7 +7167,6 @@ This widget is only here to be able to tab-out of the widgets above and see e.g.
 This window has a changing title.
 Those flags are set by the backends (imgui_impl_xxx files) to specify their capabilities.\nHere we expose them as read-only fields to avoid breaking interactions with your backend.
 ThreadAtomicNotifyOne(unsigned int const*)
-ThreadGetCurrentId
 ThreadInMainThread
 ThreadInPrimaryOrSecondaryMainThread
 ThreadMultiWait
@@ -7243,6 +7284,7 @@ Tried to register a non-generated type with the generated type registry.
 Tris
 Trump
 Truncated header.
+Trying to find ISceneObjectDesc for '%s' before it was registered
 Tube light with end caps
 Tube light without end caps
 Tuesday
@@ -7321,11 +7363,9 @@ UYVYToYRow_Any_AVX2
 UYVYToYRow_Any_SSE2
 UYVYToYRow_C
 UYVYToYRow_SSE2
-Unable to AddTextureToSet( %s ): %s\n
-Unable to AddTextureToSet( %s ): Loading Texture failed\n
+Unable to AcquireTextureCookie( %s ): not a texture from disk, use a CBlitLightCookieRenderer\n
 Unable to open '%s' for writing.\n
-Unable to reload texture %s into textureset: %s\n
-Unable to reload texture %s into textureset: couldn't load from disk\n
+Unable to read back light cookie %d for %s\n
 Unable to write '%s'.\n
 Uncertain Data
 Underlying float value: %f
@@ -7338,7 +7378,6 @@ Unimplemented type:
 Uninterpreted option is missing name or value.
 Unknown FrameBufferCopyFormat: %s, using 8888
 Unknown command: '%s'\n
-Unknown compressed mip format
 Unknown enumeration value of "
 Unknown error
 Unknown image format in gameinfo.gi WorldRenderer/EnvironmentMapFormat. Defaulting to DXT5.\n
@@ -7360,6 +7399,7 @@ Update VT Texture Info Array
 UpdateAOProxySceneObject
 UpdateBuffers
 UpdateDirtyObjects
+UpdateFinalBones
 UpdateGroomDensityAndAo
 Use 24 Hour Clock
 Use Ctrl+Wheel to zoom
@@ -7652,6 +7692,7 @@ WARNING: Encountered %d total problems with vertex data (first %d shown above)\n
 WARNING: Trying to create a CRenderContextPtr without a valid context.\n
 WINDOWING
 WS hair verts
+WaitForRendering
 WaitForRenderingToComplete
 Walker
 WantCapture override
@@ -7858,6 +7899,7 @@ WorldRenderer/LightProbeVolumeAlgorithm
 WorldRenderer/LightProbeVolumeColorSpace
 WorldRenderer/LightProbeVolumeUncompressedFormat
 Wrap width
+WriteInMemoryEXRFast
 Wrote %d frames (%.1f s) of GPU profiler data to %s and %s\n
 X-Axis
 X-Axis %d
@@ -7921,6 +7963,7 @@ You can't pop more modifiers than have been pushed!
 Your application can render a different mouse cursor based on what ImGui::GetMouseCursor() returns. If software cursor rendering (io.MouseDrawCursor) is set ImGui will draw the right cursor for you, otherwise your backend needs to handle it.
 Your current configuration is:
 Z23DoNotDeleteReadCallbackI19IReadBufferCallbackESt10shared_ptrIT_EPS2_EUlPS0_E_
+ZFP compression is not supported in this build
 Zero-area light
 Zoom %f\n
 Zoom Constraints
@@ -8054,9 +8097,10 @@ Zoom and pan the X-axis. Disable Stems to see a difference in fit.
 \t\tRender Attributes:\n
 \t\tRender Target Desc:\n
 \t\t\t"%s": msaa = %s\n
-\t\t\tColor Target %d: HRT = %llX, MSAA = %s, Resolve = %llX, Width = %d, Height = %d\n
-\t\t\tDepth Target: HRT = %llX, MSAA = %s, Resolve = %llX, Width = %d, Height = %d\n
+\t\t\tColor Target %d: HRT = %llX, MSAA = %s, Width = %d, Height = %d\n
+\t\t\tDepth Target: HRT = %llX, MSAA = %s, Width = %d, Height = %d\n
 \t\t\tHRT = %llX, MSAA = %s\n
+\t\t\t\t\n\n\n\n\n\n\n\n\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\v\f\f\f\f\f\f\f\f\f\f\f\f\f\f\f\f\f\f\f\f\f\f\f\f\f\f\f\f\f\f\f\f\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r\r
 \t\tviewport TopLeftX: %d TopLeftY: %d Width: %d Height: %d\n
 \v%\v%\v%\v%\v%\v%\v%\v%\v%\v%\v%\v%\v%\v%\v%\v%
 \x%02x
@@ -8388,7 +8432,6 @@ active resources
 active sceneobject: %i clusters
 adapter,
 after
-aggregate
 aggregate cullrequests
 aggregate meshlet overflow handling
 aggregate.fragmentCount
@@ -8398,7 +8441,7 @@ aggregate.meshletCount
 aggregate.model_name
 aggregate.object_flags
 aggregatedesc.cpp
-aggregatedesc.cpp:2064
+aggregatedesc.cpp:1994
 aggregatertproxydesc.cpp
 aggregates
 alert
@@ -8605,6 +8648,7 @@ bool std::operator==<wchar_t, std::char_traits<wchar_t>>(std::istreambuf_iterato
 bool&& std::forward<bool>(std::remove_reference<bool>::type&)
 boolean
 bootstrap
+box2i
 bpp >= 1 && bpp <= 4
 btowc
 buffer
@@ -8638,6 +8682,7 @@ cfg/imgui_%s
 cfg_infos
 cfog
 changes
+channels
 char
 char const (&std::forward<char const (&) [10]>(std::remove_reference<char const (&) [10]>::type&)) [10]
 char const (&std::forward<char const (&) [9]>(std::remove_reference<char const (&) [9]>::type&)) [9]
@@ -8664,6 +8709,7 @@ char32_t
 char32_t const& std::min<char32_t>(char32_t const&, char32_t const&)
 char8_t
 checkbox
+chlist
 circumflex
 clamping cascade count
 clap
@@ -8700,6 +8746,7 @@ compacted draw count
 compacted drawindirectargs
 compaction requests
 compressedtangentframe
+compression
 computes
 concave
 const google::protobuf::UnknownFieldSet& google::protobuf::UnknownField::group() const
@@ -8725,6 +8772,7 @@ curvature
 custom_scale
 custom_size
 data%d
+dataWindow
 data_ == other.data_
 dddd
 dear imgui says hello! (%s) (%d)
@@ -8766,6 +8814,7 @@ digital_0
 digital_1
 dimensions
 display very important message here!
+displayWindow
 dist
 distancefieldscene.cpp
 dlBNvz!/u{1?cmR^
@@ -8907,6 +8956,12 @@ float##5a
 float0
 float1
 float64
+floatbitmap.cpp
+floatbitmap.cpp(1207): Unsupported color format "%s", skipping!\n
+floatbitmap.cpp(2135): Error! Allocated %llu bytes when %llu are required!\n
+floatbitmap.cpp(515): Conversion not supported yet!\n
+floatbitmap.cpp(604): Conversion not supported yet!\n
+floatbitmap.cpp:2264
 floor
 floorf
 fmaf
@@ -8937,6 +8992,8 @@ full sets
 fullscreenquad
 func
 fwrite
+g2[4] b2[4] b3[4] r0[9:0] g0[9:0] b0[9:0] r1[4:0] g3[4] g2[3:0] g1[4:0] b3[0] g3[3:0] b1[4:0] b3[1] b2[3:0] r2[4:0] b3[2] r3[4:0] b3[3]
+g2[5] g3[4] g3[5] r0[6:0] b3[0] b3[1] b2[4] g0[6:0] b2[5] b3[2] g2[4] b0[6:0] b3[3] b3[5] b3[4] r1[5:0] g2[3:0] g1[5:0] g3[3:0] b1[5:0] b2[3:0] r2[5:0] r3[5:0]
 g_BitBuf_BitWriteMasks
 g_BitBuf_ExtraMasks
 g_Mathlib_GammaToLinearByteTable
@@ -9136,11 +9193,6 @@ hairsimvelocityvolume
 hairtangentaccumvolume
 half
 hardware
-has a bad tile offset table ( %d tiles )
-has compressed tiles but no offsets
-has no tile layout block, it needs recompiling
-has no tiles for mip %d
-has tiles in unknown compression %d
 has_preferred_x: %d (%.2f)
 heat
 heat1
@@ -9243,6 +9295,8 @@ instance cull stats shadow
 instanced
 instanced mesh cull requests
 instanced mesh data
+instanced mesh prev transforms
+instanced mesh visible in first pass
 instanced meshlet overflow handling
 instancedmesh.material_name
 instancedmesh.max_instances
@@ -9408,13 +9462,14 @@ light AABB: %i clusters
 light frustum & illum bounds: %i clusters
 light frustum: %i clusters
 light illum bounds: %i clusters
-light_cookie
 lightbinner
 lighting_array_fog_RT1.vtex
 lighting_array_fog_RT2.vtex
 lightmapuv
 lights
 line
+lineOrder
+lineartogamma
 listbox
 listbox 1
 loca
@@ -9582,8 +9637,8 @@ my_toggle_popup
 mycolumns
 mycolumns3
 mypicker
+nDataSize > 0
 nIndex < m_RenderTargets.Count()
-nPrevTransformBufferIndex < V_ARRAYSIZE( m_transformBufferSlotsForIndex )
 nTries < 10000000
 nan_expectfail
 nanosleep
@@ -9662,12 +9717,14 @@ outer_child
 outer_size
 output specified is nullptr
 overlay_deferred
+pDesc != nullptr
 package $0;\n\n
 parallel
 parse
 parsing
 particle
 particle data buffer
+particle_system
 particles
 passes
 password (clear)
@@ -9682,6 +9739,7 @@ permutations
 pervertexlighting
 phys_res
 picker
+pixelAspectRatio
 please implement MergeFrom for your type.
 plots
 plus-sign
@@ -9726,6 +9784,18 @@ qsort
 quadLayout
 question-mark
 quotation-mark
+r0[5:0] g3[4] b3[0] b3[1] b2[4] g0[5:0] g2[5] b2[5] b3[2] g2[4] b0[5:0] g3[5] b3[3] b3[5] b3[4] r1[5:0] g2[3:0] g1[5:0] g3[3:0] b1[5:0] b2[3:0] r2[5:0] r3[5:0]
+r0[7:0] b3[0] b2[4] g0[7:0] g2[5] g2[4] b0[7:0] g3[5] b3[4] r1[4:0] g3[4] g2[3:0] g1[5:0] g3[3:0] b1[4:0] b3[1] b2[3:0] r2[4:0] b3[2] r3[4:0] b3[3]
+r0[7:0] b3[1] b2[4] g0[7:0] b2[5] g2[4] b0[7:0] b3[5] b3[4] r1[4:0] g3[4] g2[3:0] g1[4:0] b3[0] g3[3:0] b1[5:0] b2[3:0] r2[4:0] b3[2] r3[4:0] b3[3]
+r0[7:0] g3[4] b2[4] g0[7:0] b3[2] g2[4] b0[7:0] b3[3] b3[4] r1[5:0] g2[3:0] g1[4:0] b3[0] g3[3:0] b1[4:0] b3[1] b2[3:0] r2[5:0] r3[5:0]
+r0[8:0] b2[4] g0[8:0] g2[4] b0[8:0] b3[4] r1[4:0] g3[4] g2[3:0] g1[4:0] b3[0] g3[3:0] b1[4:0] b3[1] b2[3:0] r2[4:0] b3[2] r3[4:0] b3[3]
+r0[9:0] g0[9:0] b0[9:0] r1[3:0] r0[10:15] g1[3:0] g0[10:15] b1[3:0] b0[10:15]
+r0[9:0] g0[9:0] b0[9:0] r1[3:0] r0[10] b2[4] g2[3:0] g1[3:0] g0[10] b3[0] g3[3:0] b1[4:0] b0[10] b2[3:0] r2[3:0] b3[1] b3[2] r3[3:0] b3[4] b3[3]
+r0[9:0] g0[9:0] b0[9:0] r1[3:0] r0[10] g3[4] g2[3:0] g1[4:0] g0[10] g3[3:0] b1[3:0] b0[10] b3[1] b2[3:0] r2[3:0] b3[0] b3[2] r3[3:0] g2[4] b3[3]
+r0[9:0] g0[9:0] b0[9:0] r1[4:0] r0[10] g2[3:0] g1[3:0] g0[10] b3[0] g3[3:0] b1[3:0] b0[10] b3[1] b2[3:0] r2[4:0] b3[2] r3[4:0] b3[3]
+r0[9:0] g0[9:0] b0[9:0] r1[7:0] r0[10:11] g1[7:0] g0[10:11] b1[7:0] b0[10:11]
+r0[9:0] g0[9:0] b0[9:0] r1[8:0] r0[10] g1[8:0] g0[10] b1[8:0] b0[10]
+r0[9:0] g0[9:0] b0[9:0] r1[9:0] g1[9:0] b1[9:0]
 radio a
 radio b
 radio c
@@ -9782,6 +9852,7 @@ row_min_height
 rtx_nonopaque
 rtx_random_samples.vtex
 s5J5J5J5J5J5J5J5J5J5J5J5J5J5J5J5Jx
+sRGB
 s_hScrambledHalton != GENERIC_DATA_HANDLE_INVALID
 sc_dumpworld %d
 sc_dumpworld3d %d
@@ -9794,6 +9865,7 @@ scene_quadindexbuffer
 scenegfxresources
 scenegfxresources.cpp
 sceneinfo_gpu - Load Materials
+scenelightcookies
 scenelpvdebuggrid.cpp
 sceneobject cull stats
 sceneobject dummy meshlet indirect dispatch debug
@@ -9808,18 +9880,19 @@ scenesysDodecahedron
 scenesysPyramid
 scenesystem
 scenesystem.cpp
-scenesystem.cpp(5148): Expecting 1 renderable pass for material "%s" but found %d!\n
-scenesystem.cpp:2832
+scenesystem.cpp(5105): Expecting 1 renderable pass for material "%s" but found %d!\n
+scenesystem.cpp:2838
 scenesystemdebug
 scenesystemperframedata
-scenetextureset_%d
 sceneviewdebugoverlays.cpp
+sceneworld.cpp
 sched_yield
 scottd_e24c1c6d
 scratch_rt_result_%d_%d
 scratchrendertarget_%d_%dx%d_%d_%d.vtex
 scratchrendertargetsystem.cpp
-screenquad
+screenWindowCenter
+screenWindowWidth
 script_b94a0343
 scroll
 scrolling
@@ -11142,7 +11215,6 @@ std::auto_ptr<std::Catalog_info>::get() const
 std::auto_ptr<std::Catalog_info>::operator->() const
 std::auto_ptr<std::Catalog_info>::release()
 std::auto_ptr<std::Catalog_info>::~auto_ptr()
-std::bad_alloc
 std::bad_alloc::bad_alloc()
 std::bad_alloc::what() const
 std::bad_alloc::~bad_alloc()
@@ -13518,12 +13590,13 @@ throw
 throw 
 tied
 tilde
-tile %d ( %u bytes at %u ) is not in the %u bytes read or does not decompress
 tile cull items
 time
 timegm
 tiny_bvh_base.h
 tinybvh_%u
+tinyexr_impl.cpp
+tinyexr_impl.cpp:171
 tom-hi
 tom-low
 tom-mid
@@ -14245,6 +14318,7 @@ vector4
 vector::_M_default_append
 vector::_M_emplace_back_aux
 vector::_M_insert_aux
+vector::_M_range_check: __n (which is %zu) >= this->size() (which is %zu)
 vector::_M_range_insert
 vector::_M_realloc_append
 vector::reserve

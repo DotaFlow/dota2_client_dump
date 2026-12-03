@@ -79,8 +79,7 @@
 #include
 #line
 $ORIGIN
-%%%s%c
-%%%sd
+%%%s*.*%s%c
 %-100s %-6s %-6s\n
 %-160s | %8.2fms\n
 %-160s | %8s\n
@@ -114,6 +113,7 @@ $ORIGIN
 %s allocation count overflow
 %s allocation count overflow( %llu + %llu > %llu )\n
 %s allocation count overflow( %llu > %llu )\n
+%s block %d
 %s called on a pool arena (no root available)\n
 %s does not support all required features, disabling.\n
 %s does not support computeDerivativeGroupQuads, disabling.\n
@@ -183,11 +183,11 @@ $ORIGIN
 *** VB "%s": Tried to lock too much memory (%s > %s)!\n
 *** VB "%s": Tried to lock too much memory for subregion (%s > %s)!\n
 *** VB "%s": Tried to lock twice without an unlock!\n
-*** vfx_common.cpp(1221): Error opening file "%s"!\n\n
-*** vfx_common.cpp(1229): Error opening file "%s"!\n\n
-*** vfx_common.cpp(1381): Source cache incomplete, file "%s" missing!\n\n
-*** vfx_common.cpp(1393): Error masking unused parts for "%s"!\n\n
-*** vfx_common.cpp(7556): Programmer Error! The order of VfxVariableSourceType_t does not match s_shaderVariableSource!\n
+*** vfx_common.cpp(1222): Error opening file "%s"!\n\n
+*** vfx_common.cpp(1230): Error opening file "%s"!\n\n
+*** vfx_common.cpp(1382): Source cache incomplete, file "%s" missing!\n\n
+*** vfx_common.cpp(1394): Error masking unused parts for "%s"!\n\n
+*** vfx_common.cpp(7668): Programmer Error! The order of VfxVariableSourceType_t does not match s_shaderVariableSource!\n
 *.spv
 *N12_GLOBAL__N_117io_error_categoryE
 *N12_GLOBAL__N_121future_error_categoryE
@@ -458,7 +458,6 @@ $ORIGIN
 32CVfxShaderFileRenderShaderBuffer
 33CRayTraceShaderBindingTableVulkan
 34CRenderSystemVulkanDebugVisualizer
-35CBufferBackedObjectDeferredDeletionIP15VkMicromapEXT_TXadL_Z20vkDestroyMicromapEXTEEE
 35CBufferBackedObjectDeferredDeletionIP28VkAccelerationStructureKHR_TXadL_Z33vkDestroyAccelerationStructureKHREEE
 36CBufferMovedListenerDeferredDeletion
 37CCompileTargetExprStackMachineBuilder
@@ -478,6 +477,7 @@ $ORIGIN
 <invalid %d>
 <invalid>
 <missing 
+<missing arg>
 <no failure reason set>
 <no text for the token>
 <none>
@@ -766,6 +766,7 @@ April
 Arithmetic table 0x%02x was not defined
 ArmCpuCaps
 Asking for 2d Texture Array with Cube map as input and no compatible view found when setting "%s" - returning error texture in CTextureManagerVK::GetImageView: "%s"\n
+AssertInlineUniformBlockLimits
 AssertIsValidTextureSpec
 Assert_ConditionFailed(_AssertCompileTimeConstantStruct_t const&)
 Assert_ConditionFailed(_AssertCompileTimeConstantStruct_t const&, char const*, ...)
@@ -994,7 +995,8 @@ CRenderDeviceVulkan::InitDevice: vkEnumerateDeviceExtensionProperties( ... ) fai
 CRenderDeviceVulkan::RebakeDescriptorSetsReferencing - could not allocate descriptor in new pool.\n
 CRenderDeviceVulkan::SetHardwareGammaRamp failed to get swap chain.\n
 CRenderDeviceVulkan::UpdateDescriptorSet: Failed to update descriptor set.\n
-CRenderDeviceVulkan::WaitIfAheadOfTheGPUByMoreThanNFrames(): waited for %0.2f seconds\n
+CRenderDeviceVulkan::WaitForFrameCompletedOnGPU(): waited for %0.2f seconds for frame %d\n
+CRenderDeviceVulkan::WaitForFrameCompletedOnGPU(): waiting for frame %d, highest frame completed is %d\n
 CRenderThreadVulkan::OnReadPixels not supported for MSAA depth.  Requires shader-based MSAA depth resolve to be implemented.\n
 CSOAContainer::SetAttributeType - ERROR, trying to change type of previously-defined attribute %d!\n
 CSplitString::Split(char const*, int, char const**, int, bool)
@@ -1005,7 +1007,6 @@ CStringPool_CI::CStringPool_CI()
 CStringPool_CI::~CStringPool_CI()
 CSwapChainBase::QueuePresentAndWait() looped for %d iterations without a present event.\n
 CSwapChainVulkan::SwapBuffers vkAcquireNextImageKHR
-CSwapChainVulkan::SwapBuffers(): the main thread is more than %d frames ahead which means no swap queue images are available.  Waiting for outstanding frames...\n
 CTSListBase::CTSListBase()
 CTSListBase::Detach()
 CTSListBase::InternalPop()
@@ -1199,7 +1200,6 @@ CpuId
 CreateConstantBufferInternal
 CreateDefaultShaders
 CreateDocument failed
-CreateGPUBufferFormatted(%s)
 CreateIndirectExecutionSet
 CreateInterface
 CreateNewThreadPool
@@ -1375,6 +1375,7 @@ Deleting texture with outstanding streaming request (%s)\n
 DemoUpconverterVersion001
 Depth
 DepthHighRes
+Descriptor set '%s' inline uniform block is %u bytes, maxInlineUniformBlockSize is %u.\n
 Descriptor set layout
 Desktop-friendly Fullscreen
 DestroyAllDescriptorSetPools...\n
@@ -1428,6 +1429,7 @@ Enabling instance extension: %s.\n
 Enabling validation feature: %s\n
 Enabling validation layer: %s.\n
 End Of Image
+EndRenderDocCapture
 Ending RenderDoc capture...\n
 EnsureCapacity
 EnsureElementCapacity
@@ -1998,6 +2000,7 @@ Invalid texture spec (%s): %ix%i %i mips fmt %i
 Invalid texture spec (%s): %ix%ix%i %i mips fmt %i
 Invalid tile size x : 
 Invalid tile size y : 
+Invalid value passed to switch statement
 Invalid varint format.\n
 InvokeMiniDumpHandler
 IsParticleMask
@@ -2530,6 +2533,11 @@ Persistently Mapped Memory\n
 PhysicsBuilderMgr001
 Pipeline creation time of %fms exceeded throttle limit of %fms.\n
 Pipeline layout
+Pipeline layout has %u bytes of inline uniform blocks, maxInlineUniformTotalSize is %u.\n
+Pipeline layout has %u inline uniform blocks in shader stage 0x%x, maxPerStageDescriptorInlineUniformBlocks is %u.\n
+Pipeline layout has %u inline uniform blocks in shader stage 0x%x, maxPerStageDescriptorUpdateAfterBindInlineUniformBlocks is %u.\n
+Pipeline layout has %u inline uniform blocks, maxDescriptorSetInlineUniformBlocks is %u.\n
+Pipeline layout has %u inline uniform blocks, maxDescriptorSetUpdateAfterBindInlineUniformBlocks is %u.\n
 Pipeline() != VK_NULL_HANDLE
 Plat_CPUTickFrequency
 Plat_DestroyWindow
@@ -2757,6 +2765,7 @@ RenderSystem/MaxPreloadTextureResolution
 RenderSystem/MinStreamingPoolSizeMB
 RenderSystem/MinStreamingPoolSizeMBTools
 RenderSystem/ReserveMemoryForNonTextureUseMB
+RenderSystem/SparseResidency
 RenderSystem/SwapChainSampleableStencil
 RenderSystem/Use32BitDepthBuffer
 RenderSystem/Use32BitDepthBufferWithoutStencil
@@ -2848,6 +2857,7 @@ S_GPU_DEVICE_ID
 S_GPU_VENDOR_ID
 S_MOLTEN_VK
 S_NEEDS_MESHLET_OVERFLOW_HANDLING
+S_OPACITY_MICROMAPS
 S_REVERSE_DEPTH_BUFFER
 S_SHADER_QUALITY
 S_SUBGROUP_WAVE_OPS
@@ -3082,6 +3092,7 @@ ShaderBindingTable
 ShaderIDColor
 ShadingComplexity
 Sharpness
+ShutdownPerThreadDataPortion
 Size
 SizeInBytes
 Skipping pipeline layout creation, encountered null descriptor set layout.\n
@@ -3104,6 +3115,11 @@ SobelYRow_C
 SobelYRow_SSE2
 Source2
 Source2ModTools001
+Sparse buffer '%s': committing %s -> %s of %s reserved, vkAllocateMemory took %.2fms\n
+Sparse page pool '%s' (%d pages) was never destroyed\n
+Sparse page pool '%s': added block %d (%s, memory type %u), vkAllocateMemory took %.2fms\n
+Sparse textures %s: maintenance4 %d, shaderResourceMinLod %d, residencyNonResidentStrict %d, residencyStandard2DBlockShape %d, residencyAlignedMipSize %d, shaderResourceResidency %d, sparseResidencyAliased %d, sparseAddressSpaceSize %s, BC7 %d, BC3 %d, BC5 %d, memory types 0x%x\n
+Sparse textures not supported: no transfer-only queue family can do sparse binds\n
 SplitARGBPlane
 SplitARGBPlaneAlpha
 SplitARGBPlaneOpaque
@@ -3310,6 +3326,8 @@ SwapUVRow_Any_SSSE3
 SwapUVRow_C
 SwapUVRow_SSSE3
 Swapchain extent(s) are 0, skipping swapchain creation\n
+Switching IBPool to %s (%s)\n
+Switching VBPool to %s (%s)\n
 TANGENT
 TEX read request: %d KB; %s\n
 TEXCOORD
@@ -3321,7 +3339,7 @@ TEXMAN: %s MarkTextureBitsLoaded (%s)\n
 TEXMAN: %s TextureBecameEvicted (%s)\n
 TEXMAN: %s has %d tiles, too few for mip %d, can't sample it as an ordinary texture\n
 TEXMAN: %s has no tile layout block, it needs recompiling\n
-TEXMAN: %s is sampled as an ordinary texture, but the virtual texture manager has no tiles for it\n
+TEXMAN: %s is sampled as an ordinary texture, but the virtual texture manager never set it up ( see its VT: warnings ), so it samples its 1x1 fallback\n
 TEXMAN: %s is sampled as an ordinary texture, streaming its mips detiled from its %s\n
 TEXMAN: %s loaded %s %i/%i mips (%ix%i / %ix%i) of %s (%i bytes)\n
 TEXMAN: %s stores its tiled mips out of order, every load of it as an ordinary texture reads all of them\n
@@ -3352,7 +3370,6 @@ Texture manager out of space! Can't allocate new texture!\n
 Texture memory: %s / %s MB; in %s textures (%s MB non-evictable)\n
 Texture missing shader resource view when setting "%s" - returning error texture in CTextureManagerVK::GetImageView: "%s"\n
 Texture streaming validation OK (%d texture loads in flight).\n
-TextureBecameEvicted - %s is null!\n
 TextureDim
 TextureDimLog2
 TextureSheetData
@@ -3365,7 +3382,6 @@ This shader says it isn't in the queue, but we found it there!
 ThreadAtomicNotifyAll(unsigned int const*)
 ThreadAtomicNotifyOne(unsigned int const*)
 ThreadAtomicWait(unsigned int volatile*, unsigned int)
-ThreadGetCurrentId
 ThreadGetDebugNameForThreadId
 ThreadInMainThread
 ThreadJoin
@@ -3593,7 +3609,6 @@ VK_EXT_memory_priority
 VK_EXT_mesh_shader
 VK_EXT_multi_draw
 VK_EXT_mutable_descriptor_type
-VK_EXT_opacity_micromap
 VK_EXT_pageable_device_local_memory
 VK_EXT_pipeline_creation_cache_control
 VK_EXT_pipeline_robustness
@@ -3611,6 +3626,7 @@ VK_KHR_create_renderpass2
 VK_KHR_dedicated_allocation
 VK_KHR_deferred_host_operations
 VK_KHR_depth_stencil_resolve
+VK_KHR_device_address_commands
 VK_KHR_device_fault
 VK_KHR_device_group_creation
 VK_KHR_dynamic_rendering
@@ -3620,7 +3636,9 @@ VK_KHR_get_memory_requirements2
 VK_KHR_get_physical_device_properties2
 VK_KHR_get_surface_capabilities2
 VK_KHR_maintenance3
+VK_KHR_maintenance4
 VK_KHR_maintenance6
+VK_KHR_opacity_micromap
 VK_KHR_pipeline_executable_properties
 VK_KHR_pipeline_library
 VK_KHR_present_id2
@@ -3634,7 +3652,6 @@ VK_KHR_ray_tracing_position_fetch
 VK_KHR_separate_depth_stencil_layouts
 VK_KHR_shader_abort
 VK_KHR_shader_abort message: %s\n
-VK_KHR_shader_abort_message: %s\n
 VK_KHR_shader_clock
 VK_KHR_shader_clock does not support shaderDeviceClock, disabling.\n
 VK_KHR_shader_float16_int8
@@ -3682,6 +3699,7 @@ VK_OBJECT_TYPE_EVENT
 VK_OBJECT_TYPE_EXTERNAL_COMPUTE_QUEUE_NV
 VK_OBJECT_TYPE_FENCE
 VK_OBJECT_TYPE_FRAMEBUFFER
+VK_OBJECT_TYPE_GPA_SESSION_AMD
 VK_OBJECT_TYPE_IMAGE
 VK_OBJECT_TYPE_IMAGE_VIEW
 VK_OBJECT_TYPE_INDIRECT_COMMANDS_LAYOUT_EXT
@@ -3867,10 +3885,24 @@ V_strtoi64
 V_strtoui64
 V_tanf
 V_vsnprintf
+V_z3_cctx_ref_cdict
+V_z3_cctx_set_parameter
+V_z3_compress2
+V_z3_compress_bound
+V_z3_create_cctx
+V_z3_create_cdict
+V_z3_create_ddict
+V_z3_decompress_using_ddict
+V_z3_free_cctx
+V_z3_get_dict_id
+V_z3_get_dict_id_from_frame
+V_z3_get_frame_content_size
+V_z3_get_thread_dctx
 Vendor ID mismatch in pipeline cache blob (Got: %x Expected: %x).\n
 VendorID
 Version
 Vertex Input Library
+VfxCompileTargetIsInPlatformGroup
 Video Card %s (%04x : %04x)\n
 Video config version number changed ( '%s' is version %i, current version is %i ). Resetting video config.\n
 ViewToClipMatrix
@@ -3880,7 +3912,7 @@ Virtual textures created before the virtual texture manager
 VisBuilder_001
 VisibilityNodeMask
 VkPhysicalDeviceAddressBindingReportFeaturesEXT.reportAddressBinding not supported, disabling extension.\n
-VkPhysicalDeviceOpacityMicromapFeaturesEXT.micromap not supported, disabling opacity micromaps.\n
+VkPhysicalDeviceOpacityMicromapFeaturesKHR.micromap (%d) or VkPhysicalDeviceDeviceAddressCommandsFeaturesKHR.deviceAddressCommands (%d) not supported, disabling opacity micromaps.\n
 VkPhysicalDeviceSwapchainMaintenance1FeaturesEXT.swapchainMaintenance1 not supported, disabling extension.\n
 VkPhysicalDeviceVulkan11Features.variablePointers not supported, ConstBufferPointer<> will not work.\n
 VkPipelineCacheHeaderVersion mismatch in pipeline cache blob (Got: %d Expected: %d).\n
@@ -3926,6 +3958,7 @@ WARNING: Trying to create a CRenderContextPtr without a valid context.\n
 WITHIN_BUDGET
 WStrToUTF8Str
 WStrToUTF8Str[abi:cxx11](wchar_t const*, char const*)
+WaitForPresent
 WaitOnPresent
 Waited for left eye command buffers to finish for 250ms, trying again.  Likely a GPU hang.\n
 Warning
@@ -4073,15 +4106,15 @@ ZFP compression is not supported.
 \n*** Unable to parse Version in HEADER section of %s!\n\n
 \n*** Unknown rule "%s" in %s!\n\n
 \n*** Unknown text found in FEATURES section in %s: "%s"\n\n
-\n*** vfx_common.cpp(1496): Error opening file "%s"!\n\n
-\n*** vfx_common.cpp(1573): Error opening file "%s"!\n\n
-\n*** vfx_common.cpp(6360): Error opening file "%s"!\n\n
-\n*** vfx_common.cpp(6510): Error opening include file in features list"%s"!\n\n
-\n*** vfx_common.cpp(6552): Error opening file "%s"!\n\n
-\n*** vfx_common.cpp(6866): Error opening file "%s"!\n\n
-\n*** vfx_common.cpp(6912): Error opening file "%s"!\n\n
-\n*** vfx_common.cpp(6951): Error opening file "%s"!\n\n
+\n*** vfx_common.cpp(1497): Error opening file "%s"!\n\n
+\n*** vfx_common.cpp(1574): Error opening file "%s"!\n\n
+\n*** vfx_common.cpp(6472): Error opening file "%s"!\n\n
+\n*** vfx_common.cpp(6622): Error opening include file in features list"%s"!\n\n
+\n*** vfx_common.cpp(6664): Error opening file "%s"!\n\n
+\n*** vfx_common.cpp(6978): Error opening file "%s"!\n\n
+\n*** vfx_common.cpp(7024): Error opening file "%s"!\n\n
 \n*** vfx_common.cpp(7063): Error opening file "%s"!\n\n
+\n*** vfx_common.cpp(7175): Error opening file "%s"!\n\n
 \n***ASSERT FAILED*** Image data section has too many channels (%d).
 \n***ASSERT FAILED*** Pointer is null.
 \n***ERROR*** [DecompressRle] Malformed RLE data encountered
@@ -4661,6 +4694,7 @@ discardRectangleCount
 discardRectangleMode
 discardRectangles
 displayWindow
+diuxXoeEfFgGaAp
 divisor
 dlBNvz!/u{1?cmR^
 dl_iterate_phdr
@@ -4689,6 +4723,7 @@ dxsupport.cfg
 dy != __null
 dynamicState
 dynamic_cast
+eEfFgGaA
 eaFO
 eight
 engineName
@@ -5115,6 +5150,12 @@ mt19937
 multisampleState
 munmap
 mutableDescriptorTypeLists
+nArraySize <= VulkanPhysicalDeviceInfo()->m_Vulkan13Properties.maxInlineUniformBlockSize
+nBlocks <= limits.maxDescriptorSetUpdateAfterBindInlineUniformBlocks
+nBlocksPerStage[ nStageBit ] <= limits.maxPerStageDescriptorUpdateAfterBindInlineUniformBlocks
+nNonUpdateAfterBindBlocks <= limits.maxDescriptorSetInlineUniformBlocks
+nNonUpdateAfterBindBlocksPerStage[ nStageBit ] <= limits.maxPerStageDescriptorInlineUniformBlocks
+nResult
 nResult = vmaBindBufferMemory( m_MemoryManager.GetVmaAllocator(), pVmaAllocation, pBuffer )
 nResult = vmaBindBufferMemory( m_pVmaAllocator, pMove->dstTmpAllocation, ( VkBuffer ) nNewObject )
 nResult = vmaBindImageMemory( m_MemoryManager.GetVmaAllocator(), pNewVulkanImage->GetVmaAllocation(), pNewVulkanImage->GetImage() )
@@ -5124,6 +5165,7 @@ nResult = vmaCreatePool( m_pVmaAllocator, &poolCreateInfo, &allocInfo.pool )
 nResult = vmaCreatePool( m_pVmaAllocator, &poolCreateInfo, &pNewPool )
 nSemaphoreIndex < static_cast< int32 >( m_nSwapQueueImageCount )
 nSemaphoreIndex >= 0
+nTotalBytes <= limits.maxInlineUniformTotalSize
 nTries < 10000000
 nanosleep
 near '%c' :\n
@@ -5162,6 +5204,7 @@ no memory during frame initialization.
 no message
 noInvocationFragmentShadingRates
 noexcept
+non-sparse
 non-transaction clone for 
 non-virtual thunk to 
 non-virtual thunk to std::basic_iostream<char, std::char_traits<char>>::~basic_iostream()
@@ -5170,6 +5213,7 @@ non-virtual thunk to std::basic_stringstream<char, std::char_traits<char>, std::
 non-virtual thunk to std::basic_stringstream<wchar_t, std::char_traits<wchar_t>, std::allocator<wchar_t>>::~basic_stringstream()
 nonCoherentAtomSize
 noname
+not supported
 null VP8Io passed to VP8GetHeaders()
 nullDescriptor
 numImmutableSamplers
@@ -5348,6 +5392,7 @@ renderdevicebase.cpp
 renderdevicemgrbase.cpp
 renderdoc
 renderdoc_captures
+renderdocapi.cpp
 renderdocapi.cpp:934
 rendersystem (%s) tracked resources:\n
 rendersystemvulkan
@@ -5357,7 +5402,7 @@ resolveAttachments
 resource_manifests
 resources
 resourcesystem
-returning error texture in CTextureManagerVulkan::GetTextureResource\n
+returning error texture for %s in CTextureManagerVulkan::GetTextureResource\n
 rewind
 right-curly-bracket
 right-parenthesis
@@ -5467,6 +5512,7 @@ solid color
 source_file
 source_line
 space
+sparse
 spdCounter
 spdIntermediateA
 spdIntermediateB
@@ -8892,6 +8938,7 @@ subpasses
 subpassinput
 subpassinputms
 supersampleFragmentShadingRates
+supported
 swprintf
 syncval_shader_accesses_heuristic
 syscall
@@ -8917,25 +8964,25 @@ texture2dms
 texture2dmsarray
 texture3d
 texturebase.cpp
-texturebase.cpp(3285):Error loading texture: %s\n
-texturebase.cpp(4129):ResourceHandleToData( %s ) failed! Falling back to error texture!\n
-texturebase.cpp(4132):ResourceHandleToData( %s ) failed! Falling back to error texture!\n
-texturebase.cpp(4151):ResourceHandleToData( %s ) failed! Falling back to error texture!\n
-texturebase.cpp(4154):ResourceHandleToData( %s ) failed! Falling back to error texture!\n
-texturebase.cpp(4187):ResourceHandleToData( %s ) failed! Falling back to error texture!\n
-texturebase.cpp(4190):ResourceHandleToData( %s ) failed! Falling back to error texture!\n
-texturebase.cpp(4212):ResourceHandleToData( %s ) failed! Falling back to error texture!\n
-texturebase.cpp(4215):ResourceHandleToData( %s ) failed! Falling back to error texture!\n
-texturebase.cpp(4235):ResourceHandleToData( %s ) failed! Falling back to error texture!\n
-texturebase.cpp(4238):ResourceHandleToData( %s ) failed! Falling back to error texture!\n
-texturebase.cpp(4258):ResourceHandleToData( %s ) failed! Falling back to error texture!\n
-texturebase.cpp(4261):ResourceHandleToData( %s ) failed! Falling back to error texture!\n
-texturebase.cpp(4283):ResourceHandleToData( %s ) failed! Falling back to error texture!\n
-texturebase.cpp(4286):ResourceHandleToData( %s ) failed! Falling back to error texture!\n
-texturebase.cpp(4298):ResourceHandleToData( %s ) failed! Falling back to error texture!\n
-texturebase.cpp(4301):ResourceHandleToData( %s ) failed! Falling back to error texture!\n
-texturebase.cpp(4313):ResourceHandleToData( %s ) failed! Falling back to error texture!\n
-texturebase.cpp(4316):ResourceHandleToData( %s ) failed! Falling back to error texture!\n
+texturebase.cpp(3284):Error loading texture: %s\n
+texturebase.cpp(4128):ResourceHandleToData( %s ) failed! Falling back to error texture!\n
+texturebase.cpp(4131):ResourceHandleToData( %s ) failed! Falling back to error texture!\n
+texturebase.cpp(4150):ResourceHandleToData( %s ) failed! Falling back to error texture!\n
+texturebase.cpp(4153):ResourceHandleToData( %s ) failed! Falling back to error texture!\n
+texturebase.cpp(4186):ResourceHandleToData( %s ) failed! Falling back to error texture!\n
+texturebase.cpp(4189):ResourceHandleToData( %s ) failed! Falling back to error texture!\n
+texturebase.cpp(4211):ResourceHandleToData( %s ) failed! Falling back to error texture!\n
+texturebase.cpp(4214):ResourceHandleToData( %s ) failed! Falling back to error texture!\n
+texturebase.cpp(4234):ResourceHandleToData( %s ) failed! Falling back to error texture!\n
+texturebase.cpp(4237):ResourceHandleToData( %s ) failed! Falling back to error texture!\n
+texturebase.cpp(4257):ResourceHandleToData( %s ) failed! Falling back to error texture!\n
+texturebase.cpp(4260):ResourceHandleToData( %s ) failed! Falling back to error texture!\n
+texturebase.cpp(4282):ResourceHandleToData( %s ) failed! Falling back to error texture!\n
+texturebase.cpp(4285):ResourceHandleToData( %s ) failed! Falling back to error texture!\n
+texturebase.cpp(4297):ResourceHandleToData( %s ) failed! Falling back to error texture!\n
+texturebase.cpp(4300):ResourceHandleToData( %s ) failed! Falling back to error texture!\n
+texturebase.cpp(4312):ResourceHandleToData( %s ) failed! Falling back to error texture!\n
+texturebase.cpp(4315):ResourceHandleToData( %s ) failed! Falling back to error texture!\n
 texturebuffer
 texturecube
 texturecubearray
@@ -9389,6 +9436,7 @@ unknown NVSDK_NGX_Result value
 unknown compression method
 unknown header flags set
 unknown reason
+unnamed
 unnormalizedCoordinates
 unsigned
 unsigned __int128
@@ -9413,6 +9461,7 @@ useNullDescriptorSetLayoutMask
 uselocale
 utime
 utlstreambuffer.cpp
+uxXo
 vH7B
 validate_core
 validate_sync
@@ -9504,6 +9553,8 @@ vkCmdBeginConditionalRendering2EXT
 vkCmdBeginConditionalRenderingEXT
 vkCmdBeginCustomResolveEXT
 vkCmdBeginDebugUtilsLabelEXT
+vkCmdBeginGpaSampleAMD
+vkCmdBeginGpaSessionAMD
 vkCmdBeginPerTileExecutionQCOM
 vkCmdBeginQuery
 vkCmdBeginQueryIndexedEXT
@@ -9563,6 +9614,7 @@ vkCmdCopyBuffer2KHR
 vkCmdCopyBufferToImage
 vkCmdCopyBufferToImage2
 vkCmdCopyBufferToImage2KHR
+vkCmdCopyGpaSessionResultsAMD
 vkCmdCopyImage
 vkCmdCopyImage2
 vkCmdCopyImage2KHR
@@ -9634,6 +9686,8 @@ vkCmdDrawMultiIndexedEXT
 vkCmdEncodeVideoKHR
 vkCmdEndConditionalRenderingEXT
 vkCmdEndDebugUtilsLabelEXT
+vkCmdEndGpaSampleAMD
+vkCmdEndGpaSessionAMD
 vkCmdEndPerTileExecutionQCOM
 vkCmdEndQuery
 vkCmdEndQueryIndexedEXT
@@ -9826,6 +9880,7 @@ vkCopyMemoryToMicromapEXT
 vkCopyMicromapEXT
 vkCopyMicromapToMemoryEXT
 vkCreateAccelerationStructure2KHR
+vkCreateAccelerationStructure2KHR( m_pDevice, &micromapCreateInfo, nullptr, &m_pMicromap )
 vkCreateAccelerationStructureKHR
 vkCreateAccelerationStructureKHR( Device(), &asci, nullptr, &m_pAccelerationStructure )
 vkCreateAccelerationStructureKHR( Device(), &asci, nullptr, &pCompactedAcclerationStructure )
@@ -9833,6 +9888,7 @@ vkCreateAccelerationStructureKHR( Device(), &asci, nullptr, &pNewAcclerationStru
 vkCreateAccelerationStructureNV
 vkCreateBuffer
 vkCreateBuffer( m_pDeviceVulkan, &bufferCreateInfo, NULL, &pNewMemoryPool->m_pVulkanBuffer )
+vkCreateBuffer( m_pDeviceVulkan, &bufferCreateInfo, nullptr, &m_pVulkanBuffer )
 vkCreateBuffer( m_pDeviceVulkan, &bufferCreateInfo, nullptr, &pBuffer )
 vkCreateBufferView
 vkCreateBufferView( m_pDeviceVulkan, &bufferViewCreateInfo, NULL, &m_pTexelBufferView )
@@ -9870,6 +9926,7 @@ vkCreateFence
 vkCreateFence( VulkanDevice(), &fenceCreateInfo, NULL, &pFence )
 vkCreateFramebuffer
 vkCreateFramebuffer( m_pDeviceVulkan, &framebufferCreateInfo, NULL, &pFramebufferVulkan )
+vkCreateGpaSessionAMD
 vkCreateGraphicsPipelines
 vkCreateGraphicsPipelines failed after %d retries. Giving up.\n
 vkCreateGraphicsPipelines( m_pDeviceVulkan, VK_NULL_HANDLE, 1, &pipelineCreateInfo, NULL, &pPipelineOut->m_pPipeline )
@@ -9907,7 +9964,6 @@ vkCreateIndirectExecutionSetEXT( m_pDeviceVulkan, &indirectExecutionSetCreateInf
 vkCreateInstance
 vkCreateInstance failed, unable to create instance.\n
 vkCreateMicromapEXT
-vkCreateMicromapEXT( m_pDevice, &micromapCreateInfo, nullptr, &m_pMicromap )
 vkCreateOpticalFlowSessionNV
 vkCreatePipelineBinariesKHR
 vkCreatePipelineCache
@@ -9939,6 +9995,8 @@ vkCreateSemaphore
 vkCreateSemaphore( VulkanDevice(), &semaphoreCreateInfo, NULL, &m_pMultiGpuTransferSemaphores[ nTransfer ] )
 vkCreateSemaphore( VulkanDevice(), &semaphoreCreateInfo, NULL, &pSemaphore )
 vkCreateSemaphore( m_pDeviceVulkan, &acquireNextImageSemaphoreCreateInfo, NULL, &m_ppAcquireNextImageSemaphores[ nSem ] )
+vkCreateSemaphore( m_pDeviceVulkan, &semaphoreCreateInfo, nullptr, &m_pSparseBindTimelineSemaphore )
+vkCreateSemaphore( m_pDeviceVulkan, &semaphoreCreateInfo, nullptr, &m_pSparseTextureBindTimelineSemaphore )
 vkCreateSemaphore( m_pDeviceVulkan, &semaphoreCreateInfo, nullptr, &pVulkanSemaphore->m_pSemaphore )
 vkCreateSemaphore() return error '%s'\n
 vkCreateShaderInstrumentationARM
@@ -9981,6 +10039,7 @@ vkDestroyEvent
 vkDestroyExternalComputeQueueNV
 vkDestroyFence
 vkDestroyFramebuffer
+vkDestroyGpaSessionAMD
 vkDestroyImage
 vkDestroyImageView
 vkDestroyIndirectCommandsLayoutEXT
@@ -10118,6 +10177,9 @@ vkGetFenceStatus
 vkGetFramebufferTilePropertiesQCOM
 vkGetGeneratedCommandsMemoryRequirementsEXT
 vkGetGeneratedCommandsMemoryRequirementsNV
+vkGetGpaDeviceClockInfoAMD
+vkGetGpaSessionResultsAMD
+vkGetGpaSessionStatusAMD
 vkGetImageDrmFormatModifierPropertiesEXT
 vkGetImageMemoryRequirements
 vkGetImageMemoryRequirements2
@@ -10136,6 +10198,7 @@ vkGetImageViewHandle64NVX
 vkGetImageViewHandleNVX
 vkGetImageViewOpaqueCaptureDescriptorDataEXT
 vkGetInstanceProcAddr
+vkGetLatencyTimingsLegacyNV
 vkGetLatencyTimingsNV
 vkGetMemoryFdKHR
 vkGetMemoryFdPropertiesKHR
@@ -10149,6 +10212,7 @@ vkGetPerformanceParameterINTEL
 vkGetPhysicalDeviceCalibrateableTimeDomainsEXT
 vkGetPhysicalDeviceCalibrateableTimeDomainsKHR
 vkGetPhysicalDeviceCooperativeMatrixFlexibleDimensionsPropertiesNV
+vkGetPhysicalDeviceCooperativeMatrixProperties2EXT
 vkGetPhysicalDeviceCooperativeMatrixPropertiesKHR
 vkGetPhysicalDeviceCooperativeMatrixPropertiesNV
 vkGetPhysicalDeviceCooperativeVectorPropertiesNV
@@ -10244,6 +10308,7 @@ vkGetRenderingAreaGranularity
 vkGetRenderingAreaGranularityKHR
 vkGetSamplerOpaqueCaptureDescriptorDataEXT
 vkGetSemaphoreCounterValue
+vkGetSemaphoreCounterValue( m_pDeviceVulkan, m_pSparseTextureBindTimelineSemaphore, &nCompletedValue )
 vkGetSemaphoreCounterValueKHR
 vkGetSemaphoreFdKHR
 vkGetShaderBinaryDataEXT
@@ -10251,6 +10316,7 @@ vkGetShaderInfoAMD
 vkGetShaderInstrumentationValuesARM
 vkGetShaderModuleCreateInfoIdentifierEXT
 vkGetShaderModuleIdentifierEXT
+vkGetSleepStatusLegacyNV
 vkGetSwapchainCounterEXT
 vkGetSwapchainImagesKHR
 vkGetSwapchainImagesKHR( m_pDeviceVulkan, m_pSwapChainKHR, &m_nSwapQueueImageCount, NULL )
@@ -10268,6 +10334,7 @@ vkImportFenceFdKHR
 vkImportSemaphoreFdKHR
 vkInitializePerformanceApiINTEL
 vkInvalidateMappedMemoryRanges
+vkLatencySleepLegacyNV
 vkLatencySleepNV
 vkMapMemory
 vkMapMemory( m_pDeviceVulkan, pNewMemoryPool->m_pGPUMemory, 0, pNewMemoryPool->m_nPoolSize, 0, ( void ** ) &pNewMemoryPool->m_pMappedBuffer )
@@ -10277,8 +10344,14 @@ vkMergePipelineCaches
 vkMergeValidationCachesEXT
 vkQueueBeginDebugUtilsLabelEXT
 vkQueueBindSparse
+vkQueueBindSparse( m_pSparseBindQueueVulkan, 1, &bindSparseInfo, VK_NULL_HANDLE )
+vkQueueBindSparse( m_pUniversalQueueVulkan, 1, &bindSparseInfo, VK_NULL_HANDLE )
+vkQueueBindSparse: %d buffer bind(s), %s, took %.2fms\n
+vkQueueBindSparse: %d texture bind(s) in %d bind info(s), batch %llu, took %.2fms\n
+vkQueueBindSparse: issuing texture bind batch %llu (%d binds) while batch %llu is still in flight, the sparse bind queue is behind.  Keep at most two bind batches in flight, see IRenderDevice::QueueSparseTextureBinds\n
 vkQueueEndDebugUtilsLabelEXT
 vkQueueInsertDebugUtilsLabelEXT
+vkQueueNotifyOutOfBandLegacyNV
 vkQueueNotifyOutOfBandNV
 vkQueuePresentKHR
 vkQueueSetPerfHintQCOM
@@ -10293,6 +10366,7 @@ vkQueueSubmit2KHR
 vkQueueWaitIdle
 vkQueueWaitIdle( VulkanQueue() )
 vkQueueWaitIdle( m_pQueueVulkan )
+vkQueueWaitIdle( m_pSparseBindQueueVulkan )
 vkRegisterCustomBorderColorEXT
 vkRegisterDeviceEventEXT
 vkRegisterDisplayEventEXT
@@ -10312,20 +10386,25 @@ vkResetCommandPool
 vkResetDescriptorPool
 vkResetEvent
 vkResetFences
+vkResetGpaSessionAMD
 vkResetQueryPool
 vkResetQueryPoolEXT
 vkSetDebugUtilsObjectNameEXT
 vkSetDebugUtilsObjectTagEXT
 vkSetDeviceMemoryPriorityEXT
 vkSetEvent
+vkSetGpaDeviceClockModeAMD
 vkSetHdrMetadataEXT
+vkSetLatencyMarkerLegacyNV
 vkSetLatencyMarkerNV
+vkSetLatencySleepModeLegacyNV
 vkSetLatencySleepModeNV
 vkSetLatencySleepModeNV() return error '%s'\n
 vkSetLocalDimmingAMD
 vkSetPrivateData
 vkSetPrivateDataEXT
 vkSetSwapchainPresentTimingQueueSizeEXT
+vkShutdownLatencyDeviceLegacyNV
 vkSignalSemaphore
 vkSignalSemaphoreKHR
 vkSubmitDebugUtilsMessageEXT
@@ -10729,37 +10808,38 @@ vtable for std::type_info
 vtable for std::underflow_error
 vulkan
 vulkan/asynccompilehelpervulkan.cpp
+vulkan/descriptorsetvulkan.cpp
 vulkan/memorymgrvulkan.cpp
-vulkan/memorymgrvulkan.cpp(1660): vmaCreatePool failed with error: %d\n
-vulkan/memorymgrvulkan.cpp(1734): vmaCreatePool failed with error: %d\n
+vulkan/memorymgrvulkan.cpp(1718): vmaCreatePool failed with error: %d\n
+vulkan/memorymgrvulkan.cpp(1792): vmaCreatePool failed with error: %d\n
 vulkan/memorymgrvulkan.cpp:839
 vulkan/pipelinecachemgrvulkan.cpp
 vulkan/pipelinemgrvulkan.cpp
 vulkan/raytracevulkan.cpp
 vulkan/rendercontextvulkan.cpp
 vulkan/rendercontextvulkan.cpp(449): 
-vulkan/rendercontextvulkan.cpp(6464):  - invalid offset, aborting texture update to avoid hanging the GPU [texture: %s].\n
+vulkan/rendercontextvulkan.cpp(6490):  - invalid offset, aborting texture update to avoid hanging the GPU [texture: %s].\n
 vulkan/renderdevicevulkan.cpp
-vulkan/renderdevicevulkan.cpp(10177): Allocation already set for %s, it is not valid to assign a new allocation.\n
-vulkan/renderdevicevulkan.cpp(10256): failed to allocate GPU memory in custom pool for %s.\n
-vulkan/renderdevicevulkan.cpp(10323): vmaBindImageMemory failed for image %s with error %d.\n
-vulkan/renderdevicevulkan.cpp(10356): Unable to get Vulkan image for %s.\n
-vulkan/renderdevicevulkan.cpp(10362): no allocation for image %s.\n
-vulkan/renderdevicevulkan.cpp(10513): failed to allocate GPU memory in custom pool for %s.\n
-vulkan/renderdevicevulkan.cpp(10568): vmaBindImageMemory failed for buffer %s with error %d.\n
-vulkan/renderdevicevulkan.cpp(10606): Unable to get Vulkan buffer.\n
-vulkan/renderdevicevulkan.cpp(10612): no allocation for buffer %s.\n
-vulkan/renderdevicevulkan.cpp(10705): Unable to get Vulkan image for %s.\n
-vulkan/renderdevicevulkan.cpp(10711): no allocation for image %s.\n
-vulkan/renderdevicevulkan.cpp(10729): Unable to get Vulkan buffer.\n
-vulkan/renderdevicevulkan.cpp(10735): no allocation for buffer %s.\n
-vulkan/renderdevicevulkan.cpp(3320): 
-vulkan/renderdevicevulkan.cpp(4535): 
+vulkan/renderdevicevulkan.cpp(10541): Allocation already set for %s, it is not valid to assign a new allocation.\n
+vulkan/renderdevicevulkan.cpp(10620): failed to allocate GPU memory in custom pool for %s.\n
+vulkan/renderdevicevulkan.cpp(10689): vmaBindImageMemory failed for image %s with error %d.\n
+vulkan/renderdevicevulkan.cpp(10722): Unable to get Vulkan image for %s.\n
+vulkan/renderdevicevulkan.cpp(10728): no allocation for image %s.\n
+vulkan/renderdevicevulkan.cpp(10881): failed to allocate GPU memory in custom pool for %s.\n
+vulkan/renderdevicevulkan.cpp(10936): vmaBindImageMemory failed for buffer %s with error %d.\n
+vulkan/renderdevicevulkan.cpp(10974): Unable to get Vulkan buffer.\n
+vulkan/renderdevicevulkan.cpp(10980): no allocation for buffer %s.\n
+vulkan/renderdevicevulkan.cpp(11073): Unable to get Vulkan image for %s.\n
+vulkan/renderdevicevulkan.cpp(11079): no allocation for image %s.\n
+vulkan/renderdevicevulkan.cpp(11097): Unable to get Vulkan buffer.\n
+vulkan/renderdevicevulkan.cpp(11103): no allocation for buffer %s.\n
+vulkan/renderdevicevulkan.cpp(3438): 
+vulkan/renderdevicevulkan.cpp(4687): 
 vulkan/renderdevicevulkan.h
 vulkan/renderthreadvulkan.cpp
 vulkan/shadertablevulkan.cpp
 vulkan/texturevulkan.cpp
-vulkan/texturevulkan.cpp(1475): 
+vulkan/texturevulkan.cpp(1515): 
 vulkan/vulkanfunctions.h
 vulkan_peer2peer_mgpu.vtex
 vulkan_readpixels_resolve

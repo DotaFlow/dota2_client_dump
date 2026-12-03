@@ -800,7 +800,6 @@ $ORIGIN
 %s_%04d%s%s
 %s_%u_slot%d
 %s_current.meta
-%s_tempcontent
 %u %u %u
 %u MB
 %u/%u started, %u full, %u cancels / %u stops, %u fails%s
@@ -1036,11 +1035,11 @@ $ORIGIN
 ../../thirdparty/webrtc/webrtc/rtc_base/checks.h
 ../common/protobuf_helpers.cpp
 ../public/appframework/tier2app.h
+../public/tier0/eventdispatcher.h
 ../public/tier0/quantizedfloatencoder.h
 ../public/tier0/threadtoolstypes.h
 ../public/tier0/tslist.h
 ../public/tier0/utldict.h
-../public/tier0/utlmap.h
 ../public/tier0/utlsortvector.h
 ../src/shaders
 ..\content
@@ -1161,7 +1160,6 @@ $ORIGIN
 12CDelayedCallI16CHLTVServerAsyncNS0_29AppendSpawnGroupMessageCall_tEE
 12CDelayedCallI16CHLTVServerAsyncNS0_31OnStartedRecordingReverseCall_tEE
 12CDemoUserCmd
-12CGameUIFuncs
 12CMsgVector2D
 12CNETMsg_Tick
 12CRefCounted1I27CCompressedResourceManifest20CRefCountServiceBaseI6CRefMTEE
@@ -1172,7 +1170,6 @@ $ORIGIN
 12CToolService
 12IApplication
 12IDemoMessage
-12IGameUIFuncs
 12IToolService
 12IVProfExport
 12IVoiceTarget
@@ -1295,6 +1292,7 @@ $ORIGIN
 13CNetMessagePBILin1E22C2S_CONNECTION_MessageL13SignonGroup_t0EL19NetChannelBufType_t1ELb0EE
 13CNetMessagePBILin1E26NetMessageConnectionClosedL13SignonGroup_t11EL19NetChannelBufType_t1ELb0EE
 13CNetMessagePBILin1E27NetMessageConnectionCrashedL13SignonGroup_t11EL19NetChannelBufType_t1ELb0EE
+13CNetMessagePBILin1E28C2S_CONNECT_SameProcessCheckL13SignonGroup_t0EL19NetChannelBufType_t1ELb0EE
 13CNetMessagePBILin1E32NetMessageSplitscreenUserChangedL13SignonGroup_t11EL19NetChannelBufType_t1ELb0EE
 13CNullTypeInfo
 13CSVCMsg_Print
@@ -1319,7 +1317,6 @@ $ORIGIN
 14CBaseAppSystemI10IAppSystemE
 14CBaseAppSystemI11INetSupportE
 14CBaseAppSystemI12IApplicationE
-14CBaseAppSystemI12IGameUIFuncsE
 14CBaseAppSystemI12IToolServiceE
 14CBaseAppSystemI12IVProfExportE
 14CBaseAppSystemI13IEngineGameUIE
@@ -1394,7 +1391,6 @@ $ORIGIN
 14IRenderHandler
 14IRenderService
 14ISource2Engine
-15:16:23
 15CBaseSpawnGroup
 15CDemoConsoleCmd
 15CDemoCustomData
@@ -1419,7 +1415,6 @@ $ORIGIN
 15CStdFunctionJob
 15CThreadedLogger
 15CTier0AppSystemI12IApplicationLx0EE
-15CTier0AppSystemI12IGameUIFuncsLx0EE
 15CTier0AppSystemI12IToolServiceLx0EE
 15CTier0AppSystemI12IVProfExportLx0EE
 15CTier0AppSystemI13IEngineGameUILx0EE
@@ -1447,7 +1442,6 @@ $ORIGIN
 15CTier0AppSystemI28INetworkStringTableContainerLx0EE
 15CTier0AppSystemI31IClientServerSharedHandleSystemLx0EE
 15CTier1AppSystemI12IApplicationLx0EE
-15CTier1AppSystemI12IGameUIFuncsLx0EE
 15CTier1AppSystemI12IToolServiceLx0EE
 15CTier1AppSystemI12IVProfExportLx0EE
 15CTier1AppSystemI13IEngineGameUILx0EE
@@ -1474,7 +1468,6 @@ $ORIGIN
 15CTier1AppSystemI21INetworkServerServiceLx0EE
 15CTier1AppSystemI28INetworkStringTableContainerLx0EE
 15CTier1AppSystemI31IClientServerSharedHandleSystemLx0EE
-15CTier2AppSystemI12IGameUIFuncsLx0EE
 15CTier2AppSystemI12IToolServiceLx0EE
 15CTier2AppSystemI12IVProfExportLx0EE
 15CTier2AppSystemI13IEngineGameUILx0EE
@@ -1501,7 +1494,6 @@ $ORIGIN
 15CTier2AppSystemI21INetworkServerServiceLx0EE
 15CTier2AppSystemI28INetworkStringTableContainerLx0EE
 15CTier2AppSystemI31IClientServerSharedHandleSystemLx0EE
-15CTier3AppSystemI12IGameUIFuncsLx0EE
 15CTier3AppSystemI12IToolServiceLx0EE
 15CTier3AppSystemI12IVProfExportLx0EE
 15CTier3AppSystemI13IEngineGameUILx0EE
@@ -1595,6 +1587,7 @@ $ORIGIN
 16ILoggingListener
 16ILoopModeFactory
 16IMatchEventsSink
+17:11:30
 17CBaseCmdKeyValuesI20CCLCMsg_CmdKeyValuesE
 17CBaseCmdKeyValuesI20CSVCMsg_CmdKeyValuesE
 17CBaseCmdKeyValuesI32CSVCMsg_GameSessionConfigurationE
@@ -1735,6 +1728,7 @@ $ORIGIN
 20ISource2WorldSession
 20PacketEntitiesFilter
 21C2S_CONNECT_Message_t
+21CBaseVDataFileManager
 21CCLCMsg_BaselineAck_t
 21CEngineGotvSyncPacket
 21CEngineWatchdogThread
@@ -1794,6 +1788,7 @@ $ORIGIN
 22IServerConsoleRedirect
 22ISocketCreatorListener
 22IToolsResourceListener
+22IVDataResourceListener
 22ProtoCoordSizeParams_t
 23CBaseGameUIInputHandler
 23CCLCMsg_LoadingProgress
@@ -1892,6 +1887,7 @@ $ORIGIN
 26ProtoFlattenedSerializer_t
 27CBidirMsg_RebroadcastSource
 27CCompressedResourceManifest
+27CFramePerfSampleTagRegistry
 27CHLTVBuildFullFrameSplitJob
 27CMsgServerNetworkStats_Port
 27CNETMsg_SpawnGroup_Unload_t
@@ -2123,7 +2119,6 @@ $ORIGIN
 @23IInstantReplayIntercept
 @@@@@@@@@@@@@@@@
 @@@@@@@@@@@@@@@@/home/saml/dev/steam/thirdpartycode/nonredist/libyuv/libyuv/source/scale_uv.cc
-@@Ncv
 A command with the specified name already exists. Cannot create an alias with the same name.\n
 A file with this name is already in the pool.
 A game file appears to be missing or corrupted.  In the Steam client go to the game's properties.  In the 'Local Files' tab select 'Verify Integrity of Game Cache' to have Steam double-check the game's installation.
@@ -2704,6 +2699,8 @@ CCIR601 sampling not implemented yet
 CCallQueue::ParallelCallQueued(char const*, IThreadPool*)
 CChangeFrameList CUtlMemoryPool
 CChangelevelGameClientPrerequisite
+CCharBufferFormatOutputStream::PutC(char)
+CCharBufferFormatOutputStream::Terminate()
 CCircularBuffer::Advance(int)
 CCircularBuffer::CCircularBuffer()
 CCircularBuffer::CCircularBuffer(unsigned int)
@@ -3667,6 +3664,7 @@ Caller should provide us with *buffer_ when buffer is non-empty
 Calling Steam to write a minidump for the assert\n
 Camera settings can't be changed during a live broadcast.\n
 Can't 
+Can't %s the primary slot %d\n
 Can't %s, no game running\n
 Can't %s, no more split screen player slots!\n
 Can't %s, no splitscreen users\n
@@ -3768,6 +3766,7 @@ Class data is a '%s', not a table\n
 Class does not allow destruction from its schema binding
 ClearField
 ClearLayer
+ClearPairedEndData
 ClearSecondaryMainThread
 Client "%s" SteamID %s userinfo ignored: "%s" = "%s"\n
 Client #%d "%s" connected @ %s\n
@@ -3776,6 +3775,7 @@ Client %d '%s' setting rate to %d\n
 Client %d '%s' signon state %s -> %s\n
 Client %d (eidx %d, user id %d) %s - aborting wait for ack for tick %d, stopping replay at %d>=%d\n
 Client %d(%s) tried to send a RebroadcastSourceId msg.\n
+Client %s sent split player disconnect for invalid slot %d\n
 Client %s(%d) tried to execute command "%s" before being fully connected.\n
 Client %s(%d) tried to execute command "%s" but it is not marked FCVAR_CLIENT_CAN_EXECUTE.\n
 Client GameSessionManifest
@@ -3903,7 +3903,6 @@ Could not create an instance of
 Could not decode alpha data.
 Could not establish connection to Steam servers.\n
 Could not find type "
-Could not get ILegacyGameUI interface from client %s\n
 Couldn't allocate memory in AlignedMalloc
 Couldn't open %s\n
 Couldn't parse default value "
@@ -3989,6 +3988,7 @@ DebugUI
 DebugVisualizerMgr
 DebugVisualizerMgr2D
 Debugger
+Dec  2 2026
 December
 DeclareCurrentThreadIsMainThread
 DeclareCurrentThreadIsSecondaryMainThread
@@ -4071,6 +4071,7 @@ Disconnecting from server: %s\n
 Disconnecting from server: changelevel\n
 Disconnection during connection phase. Sign-on state: %d (%s). Disconnect reason: %s.\n
 DispatchActivate
+DispatchEvent
 DispatchEvent( %s ) took %f msecs
 DispatchPrecache
 DispatchSpawn
@@ -4367,7 +4368,6 @@ Files with optimize_for = LITE_RUNTIME cannot define services unless you set bot
 FillAttr
 Filter 
 Find
-FindElement
 FindOrCreateWorldSession
 FindResourceByName %s failed\n
 Finished
@@ -4403,6 +4403,7 @@ FormatTo(IFormatOutputStream*, CFormatStringElement, char const*)
 FormatTo(IFormatOutputStream*, CFormatStringElement, double)
 FormatTo(IFormatOutputStream*, CFormatStringElement, float)
 FormatTo(IFormatOutputStream*, CFormatStringElement, int)
+FormatTo(IFormatOutputStream*, CFormatStringElement, std::basic_string_view<char, std::char_traits<char>>)
 FormatTo(IFormatOutputStream*, CFormatStringElement, unsigned int)
 FormatTo(IFormatOutputStream*, CFormatStringElement, void const*)
 Forward
@@ -4420,6 +4421,7 @@ Frame rate warnings ENABLED after %d+%d frames (%.1fms), most recent amnesty was
 Frame samples:\n
 Frame setup failed
 FrameBoundary
+FramePerfSampleTagsManifest
 FrameRateSpikeDump
 Framerate spike report\n
 Free page file: %.2f MiB\n
@@ -4631,7 +4633,6 @@ Hangul
 Hanunoo
 HasElement
 HasField
-HasLegacyGameUI
 HasModAppSystems
 Hebrew
 Hello world!
@@ -5007,6 +5008,7 @@ Invalid splitscreen slot %d specified for convar in '%s'.\n
 Invalid strings::Substitute() format string: "
 Invalid symbol name: 
 Invalid value for boolean field "
+Invalid value passed to switch statement
 Invalid weak dependency index.
 Invalid wire type for CPPTYPE_INT32: 
 Invalid wire type for CPPTYPE_INT64: 
@@ -5015,7 +5017,6 @@ Invalid wire type for CPPTYPE_UINT32:
 Invalid wire type for CPPTYPE_UINT64: 
 InvokeMiniDumpHandler
 Is fixup operator client running at low FPS? Only %d/%d fixup ticks available for %s\n
-IsValidIndex( i )
 Italian
 J400ToARGB
 J400ToARGBRow_Any_SSE2
@@ -5251,6 +5252,7 @@ LoopTypeInit
 Lost RCON connection, please retry command (%s)\n
 Lost RCON connection, please retry command.\n
 Lost RCON connection, please retry command\n
+LowLatencySleep
 Lycian
 Lydian
 M0>B
@@ -5844,7 +5846,7 @@ Not saving user configuration because host_readconfig_ignore_userconfig is set.\
 Not supported.
 Note that enum values use C++ scoping rules, meaning that enum values are siblings of their type, not children of it.  Therefore, "
 Note: should use "addip" instead of "banip".\n
-Nov 18 2026
+NotifyNetChannelConnectionListeners
 November
 Now recording to "%s", immediate mode, recorded length so far is %s.\n
 Now recording to "%s", recorded length so far is %s.\n
@@ -5933,7 +5935,6 @@ Option must not use reserved name "uninterpreted_option".
 Options
 Oriya
 Osmanya
-Other
 Other Players
 OutOfPVS ParseDeltaHeader Failure: Previously parsed entity id: %d class: %s entity: %s\n
 OutOfPVS ParseDeltaHeader Failure: Previously parsed entity id: %d\n
@@ -6029,6 +6030,7 @@ Packet Entities has a larger spawn group creation sequence (%u) than we received
 Packet Entities has a larger spawn group creation sequence (%u) than we received, forcing to max %u\n
 PacketEntities @%d\n
 PacketEntities tick not set\n
+PacketEntities with baseline=%d\n
 PacketEntities with delta_from=%d, tick=%d??\n
 Packets
 Panorama Anim Update
@@ -6107,7 +6109,6 @@ Plat_GetModuleFilename
 Plat_GetModuleInterfaceFactory
 Plat_GetModuleProcAddress
 Plat_GetMonitorBounds
-Plat_GetMonitorResolution
 Plat_GetNumberCpusOnline
 Plat_GetOSType
 Plat_GetPeakRSS
@@ -7489,7 +7490,6 @@ This program was compiled against version
 This server is password protected for console access. Must send PASS command\n\r
 This shouldn't be called if all the sizes are equal.
 ThreadAtomicNotifyOne(unsigned int const*)
-ThreadGetCurrentId
 ThreadGetCurrentProcessHandle
 ThreadGetCurrentProcessId
 ThreadGetMainThreadId
@@ -7922,7 +7922,6 @@ V_ftell
 V_fwrite
 V_isdigit_str
 V_isnand
-V_log10f
 V_log2_uint
 V_logd
 V_logf
@@ -8179,6 +8178,7 @@ WriteDeltaEntities
 WriteEnterPVS: GetEntServerClass failed for ent %d.\n
 WriteEnterPVS: missing instance baseline for '%s'.
 WriteEnterPVS: missing pFromData for '%s'.
+WriteEntityUpdate
 WriteFrame
 WriteFrameImmediate
 WriteFrameImmediate_CopyToProto
@@ -9095,6 +9095,7 @@ configconflictresolutiondialog
 connect %s\n
 connect0x%08X
 connect_address
+connected_secs
 connecting
 connection problem
 connectionless_netmessages.proto
@@ -9891,6 +9892,7 @@ loopmodemainmenu.cpp
 loopmoderemoteconnect.cpp
 looptypeclientserver.cpp
 loss
+low_cardinality_string
 low_violence
 lower
 lroundf
@@ -9912,7 +9914,6 @@ m_nStackDepthWhenAdded
 m_nUniqueID
 m_nYieldToken
 m_pFrameSnapshotManager->Reset()
-m_pGameUIFuncs->Start
 machine
 machine_convars
 machine_convars_default
@@ -9976,6 +9977,7 @@ missing )
 missing ) after comment
 missing opening brace after \o
 missing terminating ] for character class
+missing wait times
 mkdir
 mkfifo
 modifierhandle, 
@@ -10254,6 +10256,7 @@ period
 permanent
 permanently
 ping
+pipeutils.cpp
 pitch_based_vad_.VoicingProbability( features_, &chunkwise_voice_probabilities_[0]) >= 0
 pitch_downsample
 pitch_filter
@@ -10506,6 +10509,8 @@ screenshot_service.cpp(435):
 screenshots
 script
 scripts/cheatcodes.txt
+scripts/frame_perf_sample_tags_core.vdata
+scripts/frame_perf_sample_tags_game.vdata
 scripts/mod_cheatcodes.txt
 scripts/vscripts/
 scripts/vscripts/%s
@@ -11818,6 +11823,7 @@ std::__detail::_Compiler<std::regex_traits<char>>::_M_cur_int_value(int)
 std::__detail::_Compiler<std::regex_traits<char>>::_M_disjunction()
 std::__detail::_Compiler<std::regex_traits<char>>::_M_pop()
 std::__detail::_Compiler<std::regex_traits<char>>::_M_quantifier()
+std::__detail::_Compiler<std::regex_traits<char>>::_M_quantifier()::'lambda'()::operator()() const
 std::__detail::_Compiler<std::regex_traits<char>>::_M_try_char()
 std::__detail::_Executor<__gnu_cxx::__normal_iterator<char const*, std::string>, std::allocator<std::sub_match<__gnu_cxx::__normal_iterator<char const*, std::string>>>, std::regex_traits<char>, false>::_M_dfs(std::__detail::_Executor<__gnu_cxx::__normal_iterator<char const*, std::string>, std::allocator<std::sub_match<__gnu_cxx::__normal_iterator<char const*, std::string>>>, std::regex_traits<char>, false>::_Match_mode, long)
 std::__detail::_Executor<__gnu_cxx::__normal_iterator<char const*, std::string>, std::allocator<std::sub_match<__gnu_cxx::__normal_iterator<char const*, std::string>>>, std::regex_traits<char>, false>::_M_handle_alternative(std::__detail::_Executor<__gnu_cxx::__normal_iterator<char const*, std::string>, std::allocator<std::sub_match<__gnu_cxx::__normal_iterator<char const*, std::string>>>, std::regex_traits<char>, false>::_Match_mode, long)
@@ -11832,6 +11838,21 @@ std::__detail::_Executor<__gnu_cxx::__normal_iterator<char const*, std::string>,
 std::__detail::_Executor<__gnu_cxx::__normal_iterator<char const*, std::string>, std::allocator<std::sub_match<__gnu_cxx::__normal_iterator<char const*, std::string>>>, std::regex_traits<char>, true>::_M_is_word(char) const::__s
 std::__detail::_Executor<__gnu_cxx::__normal_iterator<char const*, std::string>, std::allocator<std::sub_match<__gnu_cxx::__normal_iterator<char const*, std::string>>>, std::regex_traits<char>, true>::_M_lookahead(long)
 std::__detail::_Executor<__gnu_cxx::__normal_iterator<char const*, std::string>, std::allocator<std::sub_match<__gnu_cxx::__normal_iterator<char const*, std::string>>>, std::regex_traits<char>, true>::_M_rep_once_more(std::__detail::_Executor<__gnu_cxx::__normal_iterator<char const*, std::string>, std::allocator<std::sub_match<__gnu_cxx::__normal_iterator<char const*, std::string>>>, std::regex_traits<char>, true>::_Match_mode, long)
+std::__detail::_Executor<char const*, std::allocator<std::sub_match<char const*>>, std::regex_traits<char>, false>::_M_dfs(std::__detail::_Executor<char const*, std::allocator<std::sub_match<char const*>>, std::regex_traits<char>, false>::_Match_mode, long)
+std::__detail::_Executor<char const*, std::allocator<std::sub_match<char const*>>, std::regex_traits<char>, false>::_M_handle_alternative(std::__detail::_Executor<char const*, std::allocator<std::sub_match<char const*>>, std::regex_traits<char>, false>::_Match_mode, long)
+std::__detail::_Executor<char const*, std::allocator<std::sub_match<char const*>>, std::regex_traits<char>, false>::_M_handle_backref(std::__detail::_Executor<char const*, std::allocator<std::sub_match<char const*>>, std::regex_traits<char>, false>::_Match_mode, long)
+std::__detail::_Executor<char const*, std::allocator<std::sub_match<char const*>>, std::regex_traits<char>, false>::_M_handle_repeat(std::__detail::_Executor<char const*, std::allocator<std::sub_match<char const*>>, std::regex_traits<char>, false>::_Match_mode, long)
+std::__detail::_Executor<char const*, std::allocator<std::sub_match<char const*>>, std::regex_traits<char>, false>::_M_handle_word_boundary(std::__detail::_Executor<char const*, std::allocator<std::sub_match<char const*>>, std::regex_traits<char>, false>::_Match_mode, long)
+std::__detail::_Executor<char const*, std::allocator<std::sub_match<char const*>>, std::regex_traits<char>, false>::_M_is_line_terminator(char) const
+std::__detail::_Executor<char const*, std::allocator<std::sub_match<char const*>>, std::regex_traits<char>, false>::_M_is_word(char) const::__s
+std::__detail::_Executor<char const*, std::allocator<std::sub_match<char const*>>, std::regex_traits<char>, false>::_M_lookahead(long)
+std::__detail::_Executor<char const*, std::allocator<std::sub_match<char const*>>, std::regex_traits<char>, false>::_M_rep_once_more(std::__detail::_Executor<char const*, std::allocator<std::sub_match<char const*>>, std::regex_traits<char>, false>::_Match_mode, long)
+std::__detail::_Executor<char const*, std::allocator<std::sub_match<char const*>>, std::regex_traits<char>, true>::_M_dfs(std::__detail::_Executor<char const*, std::allocator<std::sub_match<char const*>>, std::regex_traits<char>, true>::_Match_mode, long)
+std::__detail::_Executor<char const*, std::allocator<std::sub_match<char const*>>, std::regex_traits<char>, true>::_M_handle_backref(std::__detail::_Executor<char const*, std::allocator<std::sub_match<char const*>>, std::regex_traits<char>, true>::_Match_mode, long)
+std::__detail::_Executor<char const*, std::allocator<std::sub_match<char const*>>, std::regex_traits<char>, true>::_M_is_line_terminator(char) const
+std::__detail::_Executor<char const*, std::allocator<std::sub_match<char const*>>, std::regex_traits<char>, true>::_M_is_word(char) const::__s
+std::__detail::_Executor<char const*, std::allocator<std::sub_match<char const*>>, std::regex_traits<char>, true>::_M_lookahead(long)
+std::__detail::_Executor<char const*, std::allocator<std::sub_match<char const*>>, std::regex_traits<char>, true>::_M_rep_once_more(std::__detail::_Executor<char const*, std::allocator<std::sub_match<char const*>>, std::regex_traits<char>, true>::_Match_mode, long)
 std::__detail::_NFA<std::regex_traits<char>>::_M_insert_dummy()
 std::__detail::_NFA<std::regex_traits<char>>::_M_insert_matcher(std::function<bool (char)>)
 std::__detail::_NFA<std::regex_traits<char>>::_M_insert_repeat(long, long, bool)
@@ -14289,7 +14310,9 @@ std::vector<std::Catalog_info*, std::allocator<std::Catalog_info*>>::push_back(s
 std::vector<std::Catalog_info*, std::allocator<std::Catalog_info*>>::size() const
 std::vector<std::Catalog_info*, std::allocator<std::Catalog_info*>>::vector()
 std::vector<std::Catalog_info*, std::allocator<std::Catalog_info*>>::~vector()
+std::vector<std::regex_traits<char>::_RegexMask, std::allocator<std::regex_traits<char>::_RegexMask>>::vector(std::vector<std::regex_traits<char>::_RegexMask, std::allocator<std::regex_traits<char>::_RegexMask>> const&)
 std::vector<std::string, std::allocator<std::string>>::vector(std::vector<std::string, std::allocator<std::string>> const&)
+std::vector<std::sub_match<char const*>, std::allocator<std::sub_match<char const*>>>::vector(std::vector<std::sub_match<char const*>, std::allocator<std::sub_match<char const*>>> const&)
 std::wcerr
 std::wcin
 std::wclog
@@ -14348,6 +14371,7 @@ summary
 support for \P, \p, and \X has not been compiled
 sv_SE
 sv_cheats 1\n%s\n
+sv_ents_write.cpp
 sv_packedentities.cpp
 sv_shutdown console command received.\n
 sv_steamauth.cpp
@@ -14364,6 +14388,13 @@ system_state
 tCR;\HdY\
 table
 table %32.32s  %5i\n
+tag '%s' appears more than once
+tag '%s' has unsupported value case %d
+tag '%s' not declared
+tag '%s' sent as string but declared as type %d
+tag '%s' sent as uint16 but declared as type %d
+tag '%s' value %u outside declared range [%d,%d]
+tag '%s' value '%s' not in the declared list
 tags
 tanhf
 target_type
@@ -15628,6 +15659,7 @@ vtune "pause" | "resume" : Suspend or resume VTune's sampling.\n
 vxml
 w+bx
 wKVq
+wait time %g ms out of range
 wait_time
 waiting
 waiting for IsServerRunning()

@@ -49,6 +49,7 @@ $ORIGIN
 *ZN25CAsyncResourceDataRequest15InitForFileReadEPK21ResourceBindingBase_t30ResourceManifestLoadPriority_tbPKcEUlP18IAsyncReadRequest220AsyncRequestStatus_tE_
 *pExisting == nTypeManifestPriority
 ../public/tier0/tslist.h
+../public/tier0/utldict.h
 ../public/tier0/utlsortvector.h
 /dev/random
 /dev/urandom
@@ -81,6 +82,7 @@ $ORIGIN
 21IVConCommDataReceived
 22CSchemaInstallCallback
 22CStreamingResourceData
+22IAddonListChangeNotify
 23CKV3ResourceBlockHelper
 23CKV3ResourceTypeManagerILy418564367478EE
 23CKV3ResourceTypeManagerILy500152235126EE
@@ -90,6 +92,7 @@ $ORIGIN
 23CResourceSystemProfiler
 23IRD_ResourceExtrefUtils
 23IResourceSystemProfiler
+24CAddonListChangeListener
 24CTestResourceTypeManager
 25CAsyncResourceDataRequest
 25CConCommandMemberAccessorI23CResourceSystemProfilerE
@@ -307,6 +310,8 @@ Failed loading resource "%s" (%s)\n
 Failed to apply FLC data to resource '%s': %s\n
 Failed to find or register resource "%s" for external reference: referring resource is %s\n
 Failed to load resource "%s" and ExitOnResourceLoadFailure was set and it's not in badresources_whitelist.txt\n\tUse '-allow_missing_resources' to ignore.
+Failed to read resource digest: %s (err: %s)\n
+Failed to save resource digest %s (err: %s)\n
 Failed to save unsupported class
 FileSystem
 Find
@@ -316,6 +321,7 @@ FixupResourceName: Illegal path, missing extension passed in ("%s")!\n
 ForceSynchronizationAndBlockUntilManifestLoaded
 Forgot to remove resource type manager for type %s!\n
 FormatArgumentsToBuffer(IFormatOutputStream*, char const*, CTypeErasedFormattingWrapper const*, int)
+Found existing value when inserting into dict - replacing existing value with new value. If this is intended behavior, use InsertOrReplace. If leaving existing values alone is intended, use InsertIfNotFound.
 FourVectors
 GAME
 GCC: (SteamRT 14.2.0-19~steamrt3.1+bsrt3.1) 14.2.0
@@ -368,6 +374,7 @@ Leaked reference to ERROR resource for type %s!\n
 Leaked resource: Refcount %s for %s%s resource "%s" (%016llX).  This may result in a crash.\n
 LoadKV3(CKV3Arena*, CUtlString*, CUtlBuffer*, KV3ID_t const&, char const*, unsigned int)
 LoadKV3(KeyValues3*, CUtlString*, CUtlBuffer*, KV3ID_t const&, char const*, unsigned int)
+Loaded %d resource digests for %s in %.3f seconds.\n
 LocalServerClientAccess001
 LoggingSystem_GetChannelVerbosity
 LoggingSystem_IsChannelEnabled
@@ -402,6 +409,7 @@ N9__gnu_cxx24__concurrence_lock_errorE
 N9__gnu_cxx26__concurrence_unlock_errorE
 NSt3_V214error_categoryE
 No DATA block for resource\n
+No resource digest found for '%s'\n
 Only wrote %d (of %d) values when saving map!
 PanoramaTextServices001
 PhysicsBuilderMgr001
@@ -419,6 +427,7 @@ Plat_NonFatalErrorFunc
 Plat_NotifyOSAppIsNotHung
 Plat_RelativeTicks
 Plat_TickDiffMilliSecF
+Plat_TickDiffSecF
 Plat_USTime
 Pointers cannot be used as numeric values
 PropertyEditorSystem_001
@@ -436,6 +445,7 @@ Reentrant call to CResourceSystem::FrameUpdate()!\n
 RegisterConCommand: Unknown error registering con command "%s"!\n
 RegisterConVar: Unknown error registering convar "%s"!\n
 Release
+Removed %d orphaned resource digests.\n
 RenderDevice003
 RenderHardwareConfig002
 Resource "%s" was explicitly loaded with a blocking load.\n
@@ -448,6 +458,7 @@ ResourceBinding_t
 ResourceCompilerSystem001
 ResourceHandleUtils001
 ResourceManifestRegistry001
+ResourceSystem/EnableResourceDigests
 ResourceSystem/ExitOnResourceLoadFailure
 ResourceSystem/SpewBlockingLoads
 ResourceSystemWaitingForFutureWork
@@ -455,10 +466,13 @@ Root
 STATUS_ABORTED: Request canceled
 STATUS_PENDING: Request still pending
 STATUS_UNDEFINED: Internal filesystem error
+SaveKV3ToFile(KV3ID_t const&, KV3ID_t const&, KeyValues3 const*, CUtlString*, char const*, char const*, unsigned int)
+Saved %d resource digests in %.3f seconds.\n
 SchemaTestExternal_One_001
 SchemaTestExternal_Two_001
 SeriousWarning
 SetResourceTypeManifestPriority
+Skipping saving resource digest because search path changed\n
 Sleeping
 SmartPropsSystem_001
 Source2ModTools001
@@ -491,7 +505,6 @@ TLS init function for
 TLS wrapper function for 
 TestAllocator
 ThreadAtomicNotifyOne(unsigned int const*)
-ThreadGetCurrentId
 ThreadGetCurrentProcessId
 ThreadNanoSleep
 ThreadSleep
@@ -505,6 +518,7 @@ Tried to install two resource managers for the same resource type "%lld"!\n
 Tried to load resource reference '%s' from a value without a resource reference specific type.
 Tried to release UGC that hasn't been referenced: %lld\n
 UNKNOWN VALUE
+Unable to ensure resource digest up to date outside of content builder or tools mode!\n
 UninstallTestFilesystem
 UnregisterNamedManifest called, but we are not shutting down!!!\n
 Unsupported KV3 basic type '%s' (%d)!
@@ -746,6 +760,7 @@ basic_string::replace
 basic_string::resize
 basic_string::substr
 basic_string_view::substr
+binary
 binary_blob
 bool
 bool __gnu_cxx::__is_null_pointer<__gnu_cxx::__normal_iterator<char*, std::string>>(__gnu_cxx::__normal_iterator<char*, std::string>)
@@ -786,6 +801,7 @@ const_cast
 construction vtable for 
 covariant return thunk to 
 curve
+data
 decimal128
 decimal32
 decimal64
@@ -914,6 +930,7 @@ rdrand
 rdrnd
 rdseed
 read
+readonly_resource_digest.vrd
 realloc
 reference temporary #
 reinterpret_cast
