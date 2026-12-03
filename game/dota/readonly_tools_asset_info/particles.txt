@@ -701092,7 +701092,7 @@ particles/events/dark_carnival/offscreen_hero_arrow_hand_shadow.vpcf
 particles/events/dark_carnival/ancient/dark_carnival_heart_ancient_ambient.vpcf
 - GAME: dota/particles/events/dark_carnival/ancient/dark_carnival_heart_ancient_ambient.vpcf_c
 - CONTENT: dota/particles/events/dark_carnival/ancient/dark_carnival_heart_ancient_ambient.vpcf
-- INPUT: dota/particles/events/dark_carnival/ancient/dark_carnival_heart_ancient_ambient.vpcf (crc 116762611)
+- INPUT: dota/particles/events/dark_carnival/ancient/dark_carnival_heart_ancient_ambient.vpcf (crc 3655473574)
 - REF: particles/events/dark_carnival/ancient/dark_carnival_heart_ancient_ambient_candles.vpcf
 - REF: particles/events/dark_carnival/ancient/dark_carnival_heart_ancient_ambient_chimneys.vpcf
 - REF: particles/events/dark_carnival/ancient/dark_carnival_heart_ancient_ambient_cog_window.vpcf
@@ -701100,7 +701100,6 @@ particles/events/dark_carnival/ancient/dark_carnival_heart_ancient_ambient.vpcf
 - REF: particles/events/dark_carnival/ancient/dark_carnival_heart_ancient_ambient_model_sparks.vpcf
 - SUBASSET REF: particle_operator
  - C_OP_Decay 1
- - C_OP_RenderSprites 1
  - C_INIT_CreateWithinSphereTransform 1
  - C_OP_SetSingleControlPointPosition 5
 
@@ -701330,7 +701329,7 @@ particles/events/dark_carnival/ancient/dark_carnival_heart_ancient_ambient_cog_w
 particles/events/dark_carnival/ancient/dark_carnival_heart_ancient_ambient_dire.vpcf
 - GAME: dota/particles/events/dark_carnival/ancient/dark_carnival_heart_ancient_ambient_dire.vpcf_c
 - CONTENT: dota/particles/events/dark_carnival/ancient/dark_carnival_heart_ancient_ambient_dire.vpcf
-- INPUT: dota/particles/events/dark_carnival/ancient/dark_carnival_heart_ancient_ambient_dire.vpcf (crc 1739256281)
+- INPUT: dota/particles/events/dark_carnival/ancient/dark_carnival_heart_ancient_ambient_dire.vpcf (crc 383103277)
 - REF: particles/events/dark_carnival/ancient/dark_carnival_heart_ancient_ambient_candles.vpcf
 - REF: particles/events/dark_carnival/ancient/dark_carnival_heart_ancient_ambient_chimneys.vpcf
 - REF: particles/events/dark_carnival/ancient/dark_carnival_heart_ancient_ambient_cog_window.vpcf
@@ -701338,7 +701337,6 @@ particles/events/dark_carnival/ancient/dark_carnival_heart_ancient_ambient_dire.
 - REF: particles/events/dark_carnival/ancient/dark_carnival_heart_ancient_ambient_model_sparks.vpcf
 - SUBASSET REF: particle_operator
  - C_OP_Decay 1
- - C_OP_RenderSprites 1
  - C_INIT_CreateWithinSphereTransform 1
  - C_OP_SetSingleControlPointPosition 5
 
@@ -714935,7 +714933,7 @@ particles/ui/events/dark_carnival/ui_overworld_steam_sequence.vpcf
 particles/ui/events/dark_carnival/ui_overworld_vortex.vpcf
 - GAME: dota/particles/ui/events/dark_carnival/ui_overworld_vortex.vpcf_c
 - CONTENT: dota/particles/ui/events/dark_carnival/ui_overworld_vortex.vpcf
-- INPUT: dota/particles/ui/events/dark_carnival/ui_overworld_vortex.vpcf (crc 3903547949)
+- INPUT: dota/particles/ui/events/dark_carnival/ui_overworld_vortex.vpcf (crc 344776812)
 - REF: particles/ui/events/dark_carnival/ui_overworld_vortex_ring.vpcf
 - SUBASSET REF: particle_operator
  - C_OP_InstantaneousEmitter 1
@@ -714945,13 +714943,12 @@ particles/ui/events/dark_carnival/ui_overworld_vortex.vpcf
 particles/ui/events/dark_carnival/ui_overworld_vortex_ring.vpcf
 - GAME: dota/particles/ui/events/dark_carnival/ui_overworld_vortex_ring.vpcf_c
 - CONTENT: dota/particles/ui/events/dark_carnival/ui_overworld_vortex_ring.vpcf
-- INPUT: dota/particles/ui/events/dark_carnival/ui_overworld_vortex_ring.vpcf (crc 3790725244)
+- INPUT: dota/particles/ui/events/dark_carnival/ui_overworld_vortex_ring.vpcf (crc 3234557958)
+- REF: particles/ui/events/dark_carnival/ui_overworld_vortex_tendril.vpcf
 - SUBASSET REF: particle_operator
- - C_OP_InstantaneousEmitter 1
- - C_OP_Decay 1
- - C_OP_RenderSprites 1
- - C_INIT_RingWave 1
- - C_OP_SetControlPointToVectorExpression 1
+ - C_OP_SetControlPointPositions 2
+ - C_OP_SetParentControlPointsToChildCP 1
+ - C_OP_SetControlPointToVectorExpression 2
 
 particles/units/heroes/hero_gyrocopter/gyro_calldown_marker_ground_tint.vpcf
 - GAME: dota/particles/units/heroes/hero_gyrocopter/gyro_calldown_marker_ground_tint.vpcf_c
@@ -716113,4 +716110,309 @@ particles/econ/items/clinkz/clinkz_dark_carnival/clinkz_dark_carnival_summon_pro
  - C_OP_CurlNoiseForce 1
  - C_OP_SetVec 1
  - C_INIT_RemapInitialDirectionToTransformToVector 1
+
+particles/econ/items/sven/sven_ti7_sword/sven_ti7_sword_ambient_refit.vpcf
+- GAME: dota/particles/econ/items/sven/sven_ti7_sword/sven_ti7_sword_ambient_refit.vpcf_c
+- CONTENT: dota/particles/econ/items/sven/sven_ti7_sword/sven_ti7_sword_ambient_refit.vpcf
+- INPUT: dota/particles/econ/items/sven/sven_ti7_sword/sven_ti7_sword_ambient_refit.vpcf (crc 1060060514)
+- REF: materials/particle/beam_hotblue.vtex
+- REF: materials/particle/electrical_arc/electrical_arc.vtex
+- REF: materials/particle/particle_glow_05.vtex
+- REF: materials/particle/ribbon_electric2.vtex
+- REF: particles/econ/items/sven/sven_ti7_sword/sven_ti7_sword_ambient_refit_b.vpcf
+- REF: particles/econ/items/sven/sven_ti7_sword/sven_ti7_sword_ambient_refit_c.vpcf
+- REF: particles/econ/items/sven/sven_ti7_sword/sven_ti7_sword_ambient_refit_d.vpcf
+- REF: particles/econ/items/sven/sven_ti7_sword/sven_ti7_sword_ambient_refit_e.vpcf
+- REF: particles/econ/items/sven/sven_ti7_sword/sven_ti7_sword_ambient_refit_g.vpcf
+- REF: particles/econ/items/sven/sven_ti7_sword/sven_ti7_sword_ambient_refit_h.vpcf
+- REF: particles/econ/items/sven/sven_ti7_sword/sven_ti7_sword_ambient_refit_ring.vpcf
+- REF: particles/econ/items/sven/sven_ti7_sword/sven_ti7_sword_ambient_refit_ring_b.vpcf
+- REF: particles/econ/items/sven/sven_ti7_sword/sven_ti7_sword_ambient_refit_warp.vpcf
+- REF: particles/models/items/sven/sven_ti7_immortal_sword/sven_ti7_immortal_sword_edge_refit.vsnap
+- SUBASSET REF: particle_operator
+ - C_OP_InstantaneousEmitter 1
+ - C_INIT_InitFloat 1
+ - C_OP_RenderSprites 1
+ - C_OP_RenderRopes 2
+ - C_OP_FadeInSimple 1
+ - C_INIT_RandomYawFlip 1
+ - C_OP_RampScalarLinear 1
+ - C_OP_RenderDeferredLight 1
+ - C_INIT_RemapParticleCountToScalar 2
+ - C_OP_SetChildControlPoints 1
+ - C_OP_EndCapTimedDecay 1
+ - C_INIT_InitSkinnedPositionFromCPSnapshot 1
+ - C_OP_SnapshotRigidSkinToBones 1
+ - C_OP_Noise 4
+ - C_OP_RemapCPtoVector 2
+ - C_INIT_NormalOffset 1
+ - C_OP_RotateVector 1
+- SUBASSET REF: particle_feature
+ - Hitbox 1
+ - Snapshot 10
+
+particles/econ/items/sven/sven_ti7_sword/sven_ti7_sword_ambient_refit_b.vpcf
+- GAME: dota/particles/econ/items/sven/sven_ti7_sword/sven_ti7_sword_ambient_refit_b.vpcf_c
+- CONTENT: dota/particles/econ/items/sven/sven_ti7_sword/sven_ti7_sword_ambient_refit_b.vpcf
+- INPUT: dota/particles/econ/items/sven/sven_ti7_sword/sven_ti7_sword_ambient_refit_b.vpcf (crc 3046920983)
+- REF: materials/particle/ribbon_electric2.vtex
+- REF: particles/econ/items/sven/sven_ti7_sword/sven_ti7_sword_ambient_refit_c.vpcf
+- SUBASSET REF: particle_operator
+ - C_INIT_InitFloat 1
+ - C_OP_Decay 1
+ - C_OP_BasicMovement 1
+ - C_OP_RenderRopes 1
+ - C_OP_InterpolateRadius 1
+ - C_OP_FadeOutSimple 1
+ - C_OP_FadeInSimple 1
+ - C_INIT_InitialVelocityNoise 1
+ - C_OP_VectorNoise 1
+ - C_OP_OscillateVector 1
+ - C_INIT_CreateFromParentParticles 1
+ - C_OP_RemapCPtoVector 1
+ - C_OP_LocalAccelerationForce 1
+ - C_OP_SnapshotSkinToBones 1
+- SUBASSET REF: particle_feature
+ - Hitbox 1
+ - Snapshot 1
+
+particles/econ/items/sven/sven_ti7_sword/sven_ti7_sword_ambient_refit_c.vpcf
+- GAME: dota/particles/econ/items/sven/sven_ti7_sword/sven_ti7_sword_ambient_refit_c.vpcf_c
+- CONTENT: dota/particles/econ/items/sven/sven_ti7_sword/sven_ti7_sword_ambient_refit_c.vpcf
+- INPUT: dota/particles/econ/items/sven/sven_ti7_sword/sven_ti7_sword_ambient_refit_c.vpcf (crc 2368317223)
+- REF: materials/particle/electrical_arc_white/electrical_arc_white.vtex
+- REF: particles/models/items/sven/sven_ti7_immortal_sword/sven_ti7_immortal_sword_edge_refit.vsnap
+- SUBASSET REF: particle_operator
+ - C_INIT_InitFloat 3
+ - C_OP_Decay 1
+ - C_OP_BasicMovement 1
+ - C_OP_RenderSprites 1
+ - C_OP_InterpolateRadius 1
+ - C_INIT_RandomColor 1
+ - C_INIT_RandomSequence 1
+ - C_OP_FadeOutSimple 1
+ - C_OP_ContinuousEmitter 1
+ - C_INIT_InitialVelocityNoise 1
+ - C_INIT_RandomYawFlip 1
+ - C_OP_RampScalarLinear 1
+ - C_INIT_InitSkinnedPositionFromCPSnapshot 1
+ - C_OP_SnapshotRigidSkinToBones 1
+ - C_OP_Noise 1
+ - C_OP_OscillateScalar 1
+ - C_OP_RemapCPtoVector 1
+- SUBASSET REF: particle_feature
+ - Hitbox 1
+ - Snapshot 8
+
+particles/econ/items/sven/sven_ti7_sword/sven_ti7_sword_ambient_refit_d.vpcf
+- GAME: dota/particles/econ/items/sven/sven_ti7_sword/sven_ti7_sword_ambient_refit_d.vpcf_c
+- CONTENT: dota/particles/econ/items/sven/sven_ti7_sword/sven_ti7_sword_ambient_refit_d.vpcf
+- INPUT: dota/particles/econ/items/sven/sven_ti7_sword/sven_ti7_sword_ambient_refit_d.vpcf (crc 3160241965)
+- REF: materials/particle/yellowflare2.vtex
+- REF: particles/models/items/sven/sven_ti7_immortal_sword/sven_ti7_immortal_sword_refit.vsnap
+- SUBASSET REF: particle_operator
+ - C_INIT_InitFloat 3
+ - C_OP_Decay 1
+ - C_OP_BasicMovement 1
+ - C_OP_RenderSprites 1
+ - C_OP_InterpolateRadius 1
+ - C_OP_ContinuousEmitter 1
+ - C_INIT_InitialVelocityNoise 1
+ - C_INIT_RandomYawFlip 1
+ - C_OP_RampScalarLinear 1
+ - C_OP_VectorNoise 1
+ - C_INIT_InitSkinnedPositionFromCPSnapshot 1
+ - C_OP_SpinYaw 1
+ - C_OP_SnapshotSkinToBones 1
+- SUBASSET REF: particle_feature
+ - Hitbox 1
+ - Snapshot 8
+
+particles/econ/items/sven/sven_ti7_sword/sven_ti7_sword_ambient_refit_e.vpcf
+- GAME: dota/particles/econ/items/sven/sven_ti7_sword/sven_ti7_sword_ambient_refit_e.vpcf_c
+- CONTENT: dota/particles/econ/items/sven/sven_ti7_sword/sven_ti7_sword_ambient_refit_e.vpcf
+- INPUT: dota/particles/econ/items/sven/sven_ti7_sword/sven_ti7_sword_ambient_refit_e.vpcf (crc 1816729526)
+- REF: materials/particle/electricity/electricity_20_b_white.vtex
+- REF: particles/econ/items/sven/sven_ti7_sword/sven_ti7_sword_ambient_refit_f.vpcf
+- REF: particles/models/items/sven/sven_ti7_immortal_sword/sven_ti7_immortal_sword_refit.vsnap
+- SUBASSET REF: particle_operator
+ - C_INIT_InitFloat 5
+ - C_OP_Decay 1
+ - C_OP_RenderSprites 1
+ - C_OP_ContinuousEmitter 1
+ - C_OP_RampScalarLinear 1
+ - C_INIT_InitSkinnedPositionFromCPSnapshot 1
+ - C_OP_SnapshotRigidSkinToBones 1
+- SUBASSET REF: particle_feature
+ - Hitbox 1
+ - Snapshot 9
+
+particles/econ/items/sven/sven_ti7_sword/sven_ti7_sword_ambient_refit_f.vpcf
+- GAME: dota/particles/econ/items/sven/sven_ti7_sword/sven_ti7_sword_ambient_refit_f.vpcf_c
+- CONTENT: dota/particles/econ/items/sven/sven_ti7_sword/sven_ti7_sword_ambient_refit_f.vpcf
+- INPUT: dota/particles/econ/items/sven/sven_ti7_sword/sven_ti7_sword_ambient_refit_f.vpcf (crc 2206222695)
+- REF: materials/particle/electricity/electricity_22_d.vtex
+- REF: particles/models/items/sven/sven_ti7_immortal_sword/sven_ti7_immortal_sword_refit.vsnap
+- SUBASSET REF: particle_operator
+ - C_INIT_InitFloat 2
+ - C_OP_Decay 1
+ - C_INIT_InitVec 1
+ - C_OP_RenderRopes 1
+ - C_INIT_RandomColor 1
+ - C_OP_FadeOutSimple 1
+ - C_OP_FadeInSimple 1
+ - C_OP_ContinuousEmitter 1
+ - C_INIT_InitSkinnedPositionFromCPSnapshot 1
+ - C_OP_SnapshotRigidSkinToBones 1
+ - C_OP_RemapCPtoVector 1
+- SUBASSET REF: particle_feature
+ - Hitbox 1
+ - Snapshot 8
+
+particles/econ/items/sven/sven_ti7_sword/sven_ti7_sword_ambient_refit_g.vpcf
+- GAME: dota/particles/econ/items/sven/sven_ti7_sword/sven_ti7_sword_ambient_refit_g.vpcf_c
+- CONTENT: dota/particles/econ/items/sven/sven_ti7_sword/sven_ti7_sword_ambient_refit_g.vpcf
+- INPUT: dota/particles/econ/items/sven/sven_ti7_sword/sven_ti7_sword_ambient_refit_g.vpcf (crc 1750845380)
+- REF: materials/particle/electrical_arc/electrical_arc.vtex
+- REF: materials/particle/particle_flares/aircraft_blue.vtex
+- REF: particles/models/items/sven/sven_ti7_immortal_sword/sven_ti7_immortal_sword_refit.vsnap
+- SUBASSET REF: particle_operator
+ - C_INIT_InitFloat 5
+ - C_OP_Decay 1
+ - C_OP_RenderSprites 2
+ - C_OP_InterpolateRadius 1
+ - C_INIT_RandomSequence 1
+ - C_OP_ContinuousEmitter 1
+ - C_OP_RampScalarLinear 1
+ - C_INIT_InitSkinnedPositionFromCPSnapshot 1
+ - C_OP_SnapshotRigidSkinToBones 1
+ - C_OP_RemapCPtoVector 1
+- SUBASSET REF: particle_feature
+ - Hitbox 1
+ - Snapshot 8
+
+particles/econ/items/sven/sven_ti7_sword/sven_ti7_sword_ambient_refit_h.vpcf
+- GAME: dota/particles/econ/items/sven/sven_ti7_sword/sven_ti7_sword_ambient_refit_h.vpcf_c
+- CONTENT: dota/particles/econ/items/sven/sven_ti7_sword/sven_ti7_sword_ambient_refit_h.vpcf
+- INPUT: dota/particles/econ/items/sven/sven_ti7_sword/sven_ti7_sword_ambient_refit_h.vpcf (crc 2630667176)
+- REF: materials/particles/light_flare/light_glow_01.vtex
+- REF: particles/models/items/sven/sven_ti7_immortal_sword/sven_ti7_immortal_sword_refit.vsnap
+- SUBASSET REF: particle_operator
+ - C_INIT_InitFloat 4
+ - C_OP_Decay 1
+ - C_OP_RenderSprites 1
+ - C_OP_InterpolateRadius 1
+ - C_OP_FadeOutSimple 1
+ - C_OP_FadeInSimple 1
+ - C_OP_ContinuousEmitter 1
+ - C_OP_RampScalarLinear 1
+ - C_INIT_InitSkinnedPositionFromCPSnapshot 1
+ - C_OP_SnapshotRigidSkinToBones 1
+ - C_OP_RemapCPtoVector 1
+- SUBASSET REF: particle_feature
+ - Hitbox 1
+ - Snapshot 8
+
+particles/econ/items/sven/sven_ti7_sword/sven_ti7_sword_ambient_refit_ring.vpcf
+- GAME: dota/particles/econ/items/sven/sven_ti7_sword/sven_ti7_sword_ambient_refit_ring.vpcf_c
+- CONTENT: dota/particles/econ/items/sven/sven_ti7_sword/sven_ti7_sword_ambient_refit_ring.vpcf
+- INPUT: dota/particles/econ/items/sven/sven_ti7_sword/sven_ti7_sword_ambient_refit_ring.vpcf (crc 2413475562)
+- REF: materials/particle/particle_ring_wave_10.vtex
+- REF: particles/models/items/sven/sven_ti7_immortal_sword/sven_ti7_immortal_sword_refit.vsnap
+- SUBASSET REF: particle_operator
+ - C_INIT_InitFloat 4
+ - C_OP_Decay 1
+ - C_OP_RenderSprites 1
+ - C_INIT_CreateOnModel 1
+ - C_OP_InterpolateRadius 1
+ - C_INIT_RandomColor 1
+ - C_OP_FadeOutSimple 1
+ - C_OP_FadeInSimple 1
+ - C_OP_ContinuousEmitter 1
+ - C_OP_RampScalarLinear 1
+ - C_OP_ColorInterpolate 1
+ - C_OP_LockToBone 1
+ - C_INIT_RemapTransformToVector 1
+ - C_OP_SpinYaw 1
+ - C_INIT_NormalOffset 1
+- SUBASSET REF: particle_feature
+ - Hitbox 2
+ - Snapshot 6
+
+particles/econ/items/sven/sven_ti7_sword/sven_ti7_sword_ambient_refit_ring_b.vpcf
+- GAME: dota/particles/econ/items/sven/sven_ti7_sword/sven_ti7_sword_ambient_refit_ring_b.vpcf_c
+- CONTENT: dota/particles/econ/items/sven/sven_ti7_sword/sven_ti7_sword_ambient_refit_ring_b.vpcf
+- INPUT: dota/particles/econ/items/sven/sven_ti7_sword/sven_ti7_sword_ambient_refit_ring_b.vpcf (crc 2269345703)
+- REF: materials/particle/lava_pool_glow.vtex
+- REF: particles/models/items/sven/sven_ti7_immortal_sword/sven_ti7_immortal_sword_refit.vsnap
+- SUBASSET REF: particle_operator
+ - C_INIT_InitFloat 5
+ - C_OP_Decay 1
+ - C_OP_RenderSprites 1
+ - C_INIT_CreateOnModel 1
+ - C_OP_InterpolateRadius 1
+ - C_INIT_RandomColor 1
+ - C_INIT_RandomSequence 1
+ - C_OP_FadeOutSimple 1
+ - C_OP_FadeInSimple 1
+ - C_OP_ContinuousEmitter 1
+ - C_OP_RampScalarLinear 1
+ - C_OP_ColorInterpolate 1
+ - C_OP_LockToBone 1
+ - C_INIT_RemapTransformToVector 1
+ - C_OP_SpinYaw 1
+ - C_INIT_NormalOffset 1
+- SUBASSET REF: particle_feature
+ - Hitbox 2
+ - Snapshot 6
+
+particles/econ/items/sven/sven_ti7_sword/sven_ti7_sword_ambient_refit_warp.vpcf
+- GAME: dota/particles/econ/items/sven/sven_ti7_sword/sven_ti7_sword_ambient_refit_warp.vpcf_c
+- CONTENT: dota/particles/econ/items/sven/sven_ti7_sword/sven_ti7_sword_ambient_refit_warp.vpcf
+- INPUT: dota/particles/econ/items/sven/sven_ti7_sword/sven_ti7_sword_ambient_refit_warp.vpcf (crc 3228297919)
+- REF: materials/particle/warp_noise10.vtex
+- REF: particles/models/items/sven/sven_ti7_immortal_sword/sven_ti7_immortal_sword_refit.vsnap
+- SUBASSET REF: particle_operator
+ - C_OP_Decay 1
+ - C_OP_RenderSprites 1
+ - C_OP_InterpolateRadius 1
+ - C_OP_FadeOutSimple 1
+ - C_OP_FadeInSimple 1
+ - C_OP_ContinuousEmitter 1
+ - C_INIT_RandomYawFlip 1
+ - C_OP_RampScalarLinear 1
+ - C_INIT_InitSkinnedPositionFromCPSnapshot 1
+ - C_OP_SnapshotRigidSkinToBones 1
+- SUBASSET REF: particle_feature
+ - Hitbox 1
+ - Snapshot 8
+ - refraction 1
+
+particles/ui/events/dark_carnival/ui_overworld_vortex_tendril.vpcf
+- GAME: dota/particles/ui/events/dark_carnival/ui_overworld_vortex_tendril.vpcf_c
+- CONTENT: dota/particles/ui/events/dark_carnival/ui_overworld_vortex_tendril.vpcf
+- INPUT: dota/particles/ui/events/dark_carnival/ui_overworld_vortex_tendril.vpcf (crc 1003518589)
+- REF: materials/particle/beam_generic_2.vtex
+- REF: materials/particle/beam_smoke_02.vtex
+- REF: materials/particle/smoke/smoke_loop/smoke_loop.vtex
+- REF: materials/particle/tile/liquid/tile_effects_water_07.vtex
+- SUBASSET REF: particle_operator
+ - C_OP_InstantaneousEmitter 1
+ - C_INIT_InitFloat 5
+ - C_OP_Decay 1
+ - C_OP_RenderSprites 1
+ - C_INIT_InitVec 2
+ - C_OP_RenderRopes 4
+ - C_INIT_RingWave 2
+ - C_OP_SetAttributeToScalarExpression 3
+ - C_INIT_SetVectorAttributeToVectorExpression 1
+ - C_OP_SetVectorAttributeToVectorExpression 2
+ - C_INIT_SetAttributeToScalarExpression 2
+ - C_OP_PointVectorAtNextParticle 1
+
+particles/models/items/sven/sven_ti7_immortal_sword/sven_ti7_immortal_sword_edge_refit.vsnap
+- GAME: dota/particles/models/items/sven/sven_ti7_immortal_sword/sven_ti7_immortal_sword_edge_refit.vsnap_c
+
+particles/models/items/sven/sven_ti7_immortal_sword/sven_ti7_immortal_sword_refit.vsnap
+- GAME: dota/particles/models/items/sven/sven_ti7_immortal_sword/sven_ti7_immortal_sword_refit.vsnap_c
 
