@@ -555871,16 +555871,46 @@ particles/econ/items/earthshaker/baron_minotaur/baron_minotaur_weapon_ambient_gl
 particles/econ/items/lifestealer/ls_carnival/ls_carnival_attack_alt_blur.vpcf
 - GAME: dota/particles/econ/items/lifestealer/ls_carnival/ls_carnival_attack_alt_blur.vpcf_c
 - CONTENT: dota/particles/econ/items/lifestealer/ls_carnival/ls_carnival_attack_alt_blur.vpcf
-- INPUT: dota/particles/econ/items/lifestealer/ls_carnival/ls_carnival_attack_alt_blur.vpcf (crc 2711362583)
+- INPUT: dota/particles/econ/items/lifestealer/ls_carnival/ls_carnival_attack_alt_blur.vpcf (crc 1613286881)
 - REF: materials/particle/beam_smoke_01.vtex
 - REF: materials/particle/morphling/beam_waveform.vtex
+- SUBASSET REF: particle_operator
+ - C_INIT_InitFloat 1
+ - C_OP_Decay 1
+ - C_OP_BasicMovement 1
+ - C_OP_RenderSprites 1
+ - C_OP_RenderRopes 1
+ - C_OP_InterpolateRadius 1
+ - C_OP_FadeOutSimple 1
+ - C_OP_FadeInSimple 1
+ - C_OP_ContinuousEmitter 1
+ - C_INIT_PositionOffset 1
+ - C_INIT_RemapParticleCountToScalar 4
+ - C_INIT_RingWave 1
+ - C_OP_SetControlPointOrientation 1
+ - C_OP_SetVec 1
 
 particles/econ/items/lifestealer/ls_carnival/ls_carnival_attack_blur.vpcf
 - GAME: dota/particles/econ/items/lifestealer/ls_carnival/ls_carnival_attack_blur.vpcf_c
 - CONTENT: dota/particles/econ/items/lifestealer/ls_carnival/ls_carnival_attack_blur.vpcf
-- INPUT: dota/particles/econ/items/lifestealer/ls_carnival/ls_carnival_attack_blur.vpcf (crc 440168524)
+- INPUT: dota/particles/econ/items/lifestealer/ls_carnival/ls_carnival_attack_blur.vpcf (crc 184123903)
 - REF: materials/particle/beam_smoke_01.vtex
 - REF: materials/particle/morphling/beam_waveform.vtex
+- SUBASSET REF: particle_operator
+ - C_INIT_InitFloat 1
+ - C_OP_Decay 1
+ - C_OP_BasicMovement 1
+ - C_OP_RenderSprites 1
+ - C_OP_RenderRopes 1
+ - C_OP_InterpolateRadius 1
+ - C_OP_FadeOutSimple 1
+ - C_OP_FadeInSimple 1
+ - C_OP_ContinuousEmitter 1
+ - C_INIT_PositionOffset 1
+ - C_INIT_RemapParticleCountToScalar 4
+ - C_INIT_RingWave 1
+ - C_OP_SetControlPointOrientation 1
+ - C_OP_SetVec 1
 
 particles/econ/items/lion/dungeon_poacher/dungeon_poacher_arms_ambient.vpcf
 - GAME: dota/particles/econ/items/lion/dungeon_poacher/dungeon_poacher_arms_ambient.vpcf_c
@@ -714933,22 +714963,23 @@ particles/ui/events/dark_carnival/ui_overworld_steam_sequence.vpcf
 particles/ui/events/dark_carnival/ui_overworld_vortex.vpcf
 - GAME: dota/particles/ui/events/dark_carnival/ui_overworld_vortex.vpcf_c
 - CONTENT: dota/particles/ui/events/dark_carnival/ui_overworld_vortex.vpcf
-- INPUT: dota/particles/ui/events/dark_carnival/ui_overworld_vortex.vpcf (crc 344776812)
+- INPUT: dota/particles/ui/events/dark_carnival/ui_overworld_vortex.vpcf (crc 1562799030)
+- REF: particles/ui/events/dark_carnival/ui_overworld_vortex_elec.vpcf
 - REF: particles/ui/events/dark_carnival/ui_overworld_vortex_ring.vpcf
 - SUBASSET REF: particle_operator
  - C_OP_InstantaneousEmitter 1
  - C_OP_Decay 1
  - C_OP_SelectivelyEnableChildren 1
+ - C_OP_SetControlPointToVectorExpression 2
 
 particles/ui/events/dark_carnival/ui_overworld_vortex_ring.vpcf
 - GAME: dota/particles/ui/events/dark_carnival/ui_overworld_vortex_ring.vpcf_c
 - CONTENT: dota/particles/ui/events/dark_carnival/ui_overworld_vortex_ring.vpcf
-- INPUT: dota/particles/ui/events/dark_carnival/ui_overworld_vortex_ring.vpcf (crc 3234557958)
+- INPUT: dota/particles/ui/events/dark_carnival/ui_overworld_vortex_ring.vpcf (crc 2483673391)
 - REF: particles/ui/events/dark_carnival/ui_overworld_vortex_tendril.vpcf
 - SUBASSET REF: particle_operator
  - C_OP_SetControlPointPositions 2
  - C_OP_SetParentControlPointsToChildCP 1
- - C_OP_SetControlPointToVectorExpression 2
 
 particles/units/heroes/hero_gyrocopter/gyro_calldown_marker_ground_tint.vpcf
 - GAME: dota/particles/units/heroes/hero_gyrocopter/gyro_calldown_marker_ground_tint.vpcf_c
@@ -716391,11 +716422,12 @@ particles/econ/items/sven/sven_ti7_sword/sven_ti7_sword_ambient_refit_warp.vpcf
 particles/ui/events/dark_carnival/ui_overworld_vortex_tendril.vpcf
 - GAME: dota/particles/ui/events/dark_carnival/ui_overworld_vortex_tendril.vpcf_c
 - CONTENT: dota/particles/ui/events/dark_carnival/ui_overworld_vortex_tendril.vpcf
-- INPUT: dota/particles/ui/events/dark_carnival/ui_overworld_vortex_tendril.vpcf (crc 1003518589)
+- INPUT: dota/particles/ui/events/dark_carnival/ui_overworld_vortex_tendril.vpcf (crc 22342586)
 - REF: materials/particle/beam_generic_2.vtex
 - REF: materials/particle/beam_smoke_02.vtex
 - REF: materials/particle/smoke/smoke_loop/smoke_loop.vtex
 - REF: materials/particle/tile/liquid/tile_effects_water_07.vtex
+- REF: particles/ui/events/dark_carnival/ui_overworld_vortex_tendril_core.vpcf
 - SUBASSET REF: particle_operator
  - C_OP_InstantaneousEmitter 1
  - C_INIT_InitFloat 5
@@ -716415,4 +716447,87 @@ particles/models/items/sven/sven_ti7_immortal_sword/sven_ti7_immortal_sword_edge
 
 particles/models/items/sven/sven_ti7_immortal_sword/sven_ti7_immortal_sword_refit.vsnap
 - GAME: dota/particles/models/items/sven/sven_ti7_immortal_sword/sven_ti7_immortal_sword_refit.vsnap_c
+
+particles/econ/items/lifestealer/ls_carnival/alt/ls_carnival_attack_alt_blur_alt.vpcf
+- GAME: dota/particles/econ/items/lifestealer/ls_carnival/alt/ls_carnival_attack_alt_blur_alt.vpcf_c
+- CONTENT: dota/particles/econ/items/lifestealer/ls_carnival/alt/ls_carnival_attack_alt_blur_alt.vpcf
+- INPUT: dota/particles/econ/items/lifestealer/ls_carnival/alt/ls_carnival_attack_alt_blur_alt.vpcf (crc 2711362583)
+- REF: materials/particle/beam_smoke_01.vtex
+- REF: materials/particle/morphling/beam_waveform.vtex
+- SUBASSET REF: particle_operator
+ - C_INIT_InitFloat 1
+ - C_OP_Decay 1
+ - C_OP_BasicMovement 1
+ - C_OP_RenderSprites 1
+ - C_OP_RenderRopes 1
+ - C_OP_InterpolateRadius 1
+ - C_OP_FadeOutSimple 1
+ - C_OP_FadeInSimple 1
+ - C_OP_ContinuousEmitter 1
+ - C_INIT_PositionOffset 1
+ - C_INIT_RemapParticleCountToScalar 4
+ - C_INIT_RingWave 1
+ - C_OP_SetControlPointOrientation 1
+ - C_OP_SetVec 1
+
+particles/econ/items/lifestealer/ls_carnival/alt/ls_carnival_attack_blur_alt.vpcf
+- GAME: dota/particles/econ/items/lifestealer/ls_carnival/alt/ls_carnival_attack_blur_alt.vpcf_c
+- CONTENT: dota/particles/econ/items/lifestealer/ls_carnival/alt/ls_carnival_attack_blur_alt.vpcf
+- INPUT: dota/particles/econ/items/lifestealer/ls_carnival/alt/ls_carnival_attack_blur_alt.vpcf (crc 440168524)
+- REF: materials/particle/beam_smoke_01.vtex
+- REF: materials/particle/morphling/beam_waveform.vtex
+- SUBASSET REF: particle_operator
+ - C_INIT_InitFloat 1
+ - C_OP_Decay 1
+ - C_OP_BasicMovement 1
+ - C_OP_RenderSprites 1
+ - C_OP_RenderRopes 1
+ - C_OP_InterpolateRadius 1
+ - C_OP_FadeOutSimple 1
+ - C_OP_FadeInSimple 1
+ - C_OP_ContinuousEmitter 1
+ - C_INIT_PositionOffset 1
+ - C_INIT_RemapParticleCountToScalar 4
+ - C_INIT_RingWave 1
+ - C_OP_SetControlPointOrientation 1
+ - C_OP_SetVec 1
+
+particles/ui/events/dark_carnival/ui_overworld_vortex_elec.vpcf
+- GAME: dota/particles/ui/events/dark_carnival/ui_overworld_vortex_elec.vpcf_c
+- CONTENT: dota/particles/ui/events/dark_carnival/ui_overworld_vortex_elec.vpcf
+- INPUT: dota/particles/ui/events/dark_carnival/ui_overworld_vortex_elec.vpcf (crc 4248407314)
+- REF: materials/particle/electric/electric_animated_mini_desaturated.vtex
+- REF: materials/particle/softglow.vtex
+- SUBASSET REF: particle_operator
+ - C_INIT_InitFloat 3
+ - C_OP_Decay 1
+ - C_OP_RenderSprites 2
+ - C_OP_SetFloat 1
+ - C_INIT_RandomColor 1
+ - C_INIT_RandomSequence 1
+ - C_OP_SetSingleControlPointPosition 1
+ - C_INIT_RingWave 1
+ - C_OP_MaintainEmitter 1
+ - C_INIT_SetVectorAttributeToVectorExpression 1
+
+particles/ui/events/dark_carnival/ui_overworld_vortex_tendril_core.vpcf
+- GAME: dota/particles/ui/events/dark_carnival/ui_overworld_vortex_tendril_core.vpcf_c
+- CONTENT: dota/particles/ui/events/dark_carnival/ui_overworld_vortex_tendril_core.vpcf
+- INPUT: dota/particles/ui/events/dark_carnival/ui_overworld_vortex_tendril_core.vpcf (crc 3572437984)
+- REF: materials/particle/beam_generic_2.vtex
+- REF: materials/particle/beam_smoke_02.vtex
+- REF: materials/particle/smoke/smoke_loop/smoke_loop.vtex
+- REF: materials/particle/tile/liquid/tile_effects_water_07.vtex
+- SUBASSET REF: particle_operator
+ - C_OP_InstantaneousEmitter 1
+ - C_INIT_InitFloat 4
+ - C_OP_Decay 1
+ - C_OP_RenderSprites 2
+ - C_INIT_InitVec 3
+ - C_OP_RenderRopes 4
+ - C_INIT_RingWave 1
+ - C_OP_SetAttributeToScalarExpression 3
+ - C_OP_SetVectorAttributeToVectorExpression 1
+ - C_INIT_SetAttributeToScalarExpression 2
+ - C_OP_PointVectorAtNextParticle 1
 
