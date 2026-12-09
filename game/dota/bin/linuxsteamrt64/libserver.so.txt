@@ -1205,7 +1205,8 @@ $ORIGIN
 %s is specified as the 'Next Script' and cannot be kicked out of the queue\n
 %s items and antiques
 %s landmarks offset (%.2f %2.f %.2f) ang (%.2f %.2f %.2f)\n
-%s limited time offer augment tools
+%s limited time offer augment cleansers
+%s limited time offer augment upgraders
 %s limited time offer items
 %s limited time offer upgrades: %s for hero %s is not an upgrade of %s
 %s limited time offer upgrades: hero %s for item %s is not valid
@@ -2501,38 +2502,42 @@ $ORIGIN
 0 = strength, 1 = agility, 2 = intelligence.
 0 == ( pInstance->GetOwnerEntity()->GetEntityIdentity()->GetFlags() & EF_IN_STAGING_LIST )
 00010203040506070809101112131415161718192021222324252627282930313233343536373839404142434445464748495051525354555657585960616263646566676869707172737475767778798081828384858687888990919293949596979899
-00t\t
 00w\t
 0123456789
 0123456789ABCDEF
 0123456789abcdef
-02c\t
-02w\t
+02r\t
 02x\t
-02z\t
-03l\t
-0At\t
-0Gw\t
-0Gx\t
-0Kz\t
-0Lx\t
-0Px\t
-0Qw\t
-0Uw\t
-0Ws\t
-0Xo\t
-0Yo\t
-0fx\t
-0fy\t
-0kx\t
-0kz\t
-0lz\t
-0ov\t
-0sx\t
-0tz\t
-0uz\t
+08l\t
+08r\t
+09r\t
+0Dx\t
+0Dz\t
+0Et\t
+0Fr\t
+0Gl\t
+0Jr\t
+0Ms\t
+0Nx\t
+0Pr\t
+0Pz\t
+0Ql\t
+0Rx\t
+0Vw\t
+0Yr\t
+0Yx\t
+0ar\t
+0bw\t
+0bx\t
+0jo\t
+0ko\t
+0ls\t
+0no\t
+0oo\t
+0py\t
 0x%s
-0zv\t
+0xx\t
+0xy\t
 1.0.2, 30-Dec-2001
 10BeamType_t
 10CBoneSetup
@@ -24205,10 +24210,8 @@ $ORIGIN
 8INavDraw
 8INextBot
 8IRestore
-8In\t
 8VectorWS
 8itemid_t
-8yn\t
 9BloodType
 9CAnimPose
 9CBaseProp
@@ -35644,6 +35647,7 @@ Hit: hitbox %d, hitgroup %d, bone %d, solid %d, surfaceprop %s, contents %llx, s
 Hit: hitbox %d, hitgroup %d, bone %d, solid %d, surfaceprop %s, contents %llx, shape type: %s\n
 Hit: hitbox %d, hitgroup %d, bone %d, solid %d, surfaceprop %s, shape type: %s\n
 Hits: %d, Misses: %d, percentage = %2.2f\n
+Hjn\t
 Hold
 Hold Event
 Hold Instruction Call Issuer
@@ -36831,6 +36835,7 @@ LaunchHeight
 LaunchLoot
 LaunchLootInitialHeight
 LaunchLootRequiredHeight
+LaunchQueuedSpreadsThink
 LaunchSpear
 Layer Type
 Leap to Chunk C%d
@@ -38879,13 +38884,15 @@ OverrideInvokeChangeLevel!\n
 OverrideWearableClass
 OverworldTarotCardID_t[3]
 OverworldTokenID_t[3]
+P0t\t
+P0y\t
 P14CBodyComponent
 P14CDOTAGameRules
 P15CEntityIdentity
 P15CLightComponent
 P16CDOTAGameManager
 P19CPlayer_UseServices
-P1y\t
+P1w\t
 P20CPlayer_ItemServices
 P21CPlayer_WaterServices
 P22CPlayer_CameraServices
@@ -38900,14 +38907,10 @@ P28CDOTA_ArcanaDataEntity_Razor
 P33CDOTA_ArcanaDataEntity_DrowRanger
 P33CDOTA_ArcanaDataEntity_Tidehunter
 P35CDOTA_ArcanaDataEntity_FacelessVoid
-P3t\t
-P4r\t
-P4z\t
-P5l\t
-P5z\t
+P3z\t
+P4y\t
 P6x\t
-P8r\t
-P9y\t
+P8l\t
 PARAMETER NAME: %s | OPTIONAL: %s, TYPE: %s, BOUND: %s\n
 PARTIAL
 PARTICLE_REPLACE_AMBIENT_EFFECT
@@ -38931,8 +38934,8 @@ PBE-SHA1-RC4-40
 PBES2
 PBKDF2
 PBMAC1
-PBx\t
-PBy\t
+PCt\t
+PCy\t
 PDF128_
 PDF16_
 PDF16b
@@ -38940,20 +38943,19 @@ PDF32_
 PDF32x
 PDF64_
 PDF64x
-PDw\t
 PEM lib
 PEM routines
 PENGUIN
 PERMISSION_DENIED
 PEvent
-PEy\t
-PEz\t
 PF10CTransformRKS_S1_E
-PFy\t
-PGr\t
+PFw\t
+PFz\t
+PGl\t
+PGw\t
+PGz\t
 PHYS_SAVE_RESTORE_VERSION
-PHy\t
-PJw\t
+PHx\t
 PKCS12 lib
 PKCS12 routines
 PKCS7 lib
@@ -38973,19 +38975,18 @@ PKDn
 PKDs
 PKDu
 PKIX
+PKr\t
+PKy\t
 PLACEHOLDER_VALUE
-PLr\t
-PLz\t
-PNw\t
+PNy\t
 POISONED 
 POSIX
 POST
 POS_FLOATLITERAL
 POS_INTLITERAL
-POr\t
-POz\t
-PPw\t
-PQz\t
+POw\t
+POx\t
+PPx\t
 PR::InitPlayersWithLobby - could not find player id for account_id=%u, will not be able to initialize additional account data
 PR:ClearAllDraftHeroChoice called with bogus player id %d, ignoring\n
 PR:ClearAllDraftHeroChoice called with player id %d with no Team Data, ignoring\n
@@ -39032,9 +39033,11 @@ PROJECTILE
 PROPINTER_FIRE_LEAK_OIL
 PROPINTER_FIRE_LEAK_WATER
 PROP_CLEARFLAGS
+PRt\t
+PRw\t
 PSPECIFIED
-PSz\t
-PTz\t
+PTx\t
+PTy\t
 PURCHASE_ITEM_DISALLOWED_ITEM
 PURCHASE_ITEM_INSUFFICIENT_GOLD
 PURCHASE_ITEM_INVALID_ITEM_NAME
@@ -39053,12 +39056,11 @@ PVAL_TYPESAFE_INT
 PVAL_TYPESAFE_INT64
 PVSManagerGameSystem
 PVSModifier
-PVx\t
-PWx\t
+PWw\t
 PWy\t
-PXo\t
-PYo\t
-PZs\t
+PWz\t
+PXy\t
+PZy\t
 Package name is too long
 Paints the river for a duration
 PanelID
@@ -39124,8 +39126,8 @@ PayGoldCost
 PayGoldCostForUpgrade
 PayHealthCost
 PayManaCost
-Pay\t
 Paz\t
+Pcz\t
 PerVertexLighting
 Perform any motion from the given interval on the NPC.
 PerformAction_LinearProjectile failed to find a valid source position\n
@@ -39143,8 +39145,11 @@ PersistentCaller
 Persona
 Pet NPC Script Override:
 Pet failed to pickup item because there was no attachment name specified.\n
-Pgx\t
+Pez\t
+Pfz\t
 Phase
+Phw\t
+Phx\t
 PhysDisableEntityCollisions
 PhysEnableEntityCollisions
 PhysEntityCollisionsAreDisabled called on entities in two different scene worlds (%s - %u vs %s - %u)\n
@@ -39195,7 +39200,9 @@ PitchShift
 PitchYawRoll
 PivotPaint
 Pix\t
-Pkv\t
+Piy\t
+Pjo\t
+Pko\t
 Place a rune in the bottle.
 Place a unit somewhere not already occupied.
 PlaceDecalEvent_t
@@ -39346,10 +39353,9 @@ Please move your current gameinfo.gi agent settings to a %s file and create a %s
 Please specify 0 or 1 with the -stream Parameter\n
 Please specify the filename containing your stats definition.\n
 Please wait for broadcast to start ...
-Plv\t
-Plx\t
-Pns\t
-Pnx\t
+Pmx\t
+Pno\t
+Pnz\t
 Pogo
 Point entity.
 PointToLineDistance
@@ -39360,6 +39366,7 @@ Polyclip : Adding Jumps...
 Polyclip : Generating connections...
 Polyclip : Optimising to Quads...
 Polyclip pipeline: \n
+Poo\t
 Poor network detection: %d players currently timed out.\n
 Poor network detection: %d radiant %d dire bad intervals.  Quorum not reached; poor network conditions not detected based on bad QoS intervals\n
 Poor network detection: ** DETECTED MASS DISCONNECT **  player %d, %d other team, %d total\n
@@ -39382,7 +39389,6 @@ Portal.Loop_Disappear
 PortraitBackgroundModel
 PortraitBackgroundTexture
 PortraitParticle
-Pos\t
 Pose Evaluation Report:\n
 Position
 Position: %0.3f, %0.3f, %0.3f\n
@@ -39395,7 +39401,7 @@ Pottery.Huge
 Pottery.Large
 Pottery.Medium
 Pottery.Small
-Ppl\t
+Pqy\t
 PreAttackSound
 PreGameTime
 PreGraphUpdate
@@ -39511,10 +39517,11 @@ ProvidesBabysit
 ProvidesSetup
 ProvidesVision
 Proxy Certificate Information
-Prx\t
-Pry\t
+Prz\t
 PseudoRandom
+Psr\t
 Psy\t
+Psz\t
 Public: %s
 PullKinematicTransformsWorker
 Pulse Requirement Name
@@ -39543,9 +39550,7 @@ Pushes an identifier used to group overlays. Deletes all existing overlays using
 Pushes an identifier used to group overlays. Overlays marked with this identifier can be deleted in a big batch.
 Pushing %s Lane
 PutObject
-Puy\t
-Pzs\t
-Pzx\t
+Pyx\t
 QAngle
 QSlerp
 QUERY %s FAILED FOR %s.\n
@@ -49838,7 +49843,6 @@ hTeleportOwner
 hThinkFunc
 hUnit
 hUpgradeAbility
-hXn\t
 haha
 hairball
 half
@@ -51767,6 +51771,7 @@ max_simultaneous
 max_slow_debuff_duration
 max_soul_release
 max_spires
+max_spread_targets
 max_stars
 max_summons
 max_target_distance
@@ -57738,71 +57743,82 @@ own_event_id
 owner: %s\n
 owning_item
 p%x\t
-p0x\t
-p1t\t
-p2y\t
-p3x\t
-p4w\t
-p5l\t
-p5w\t
+p1l\t
+p1x\t
+p1y\t
+p2w\t
+p5z\t
 p6z\t
-p8z\t
-p9r\t
+p7j\t
+p7x\t
 pAbility
 pAbilityName
 pAbilityName1
 pAbilityName2
 pActionName
+pAl\t
 pAnimation
+pAt\t
 pAttachment
 pAttachmentName
 pAttachmentname
 pAttributeName
+pAx\t
+pBc\t
 pBodyGroupName
 pBuffer != nullptr
+pBx\t
 pCachedPoseBuffer->m_ID.IsValid()
+pCl\t
 pConfigEntityName
 pConfigName
-pCz\t
 pData->GetDataDescMap() == pTemplateDataMap
 pDefault
+pDy\t
 pEntity
-pEw\t
+pEr\t
+pEx\t
 pFilter
-pFz\t
 pHeroFilename
 pHeroName
 pHeroname
 pHitEntity
+pHn\t
+pHw\t
 pHz\t
 pItem
 pItemDef
 pItemName
-pIz\t
+pIw\t
 pJointName
-pKn\t
-pKw\t
+pJw\t
+pJz\t
+pKl\t
 pLabel
 pLayer->GetOwner() == this
 pLocationEntity
-pLw\t
+pLt\t
+pLy\t
 pMaterialGroup
 pMeshGroupName
 pMessage
 pModelName
 pMover
-pMy\t
+pMr\t
+pMt\t
 pName
 pNameOrWildcard
 pNearestArea index[%d]
 pNestedLootList
 pNewParent
+pNz\t
 pOnEntity
+pOt\t
 pOtherEntity
 pOwner
+pOy\t
 pParam
 pProjectileName
-pQy\t
 pRz\t
 pSequenceName
 pSpawnedEntityName
@@ -57810,25 +57826,21 @@ pSpecified
 pStackBuff != nullptr
 pStartAreaToUse [%d] pGoalAreaTouse [%d]
 pString
-pSx\t
+pSw\t
 pTagName
 pTarget
 pTargettingSource
 pTaskSystem->IsValidCachedPose( pExternalPoseNode->m_externalPoseBufferID )
 pText
-pTx\t
-pTy\t
 pUpdateData->m_updateType == updateType
-pUx\t
+pUz\t
 pVCD
 pValue
-pVw\t
-pVy\t
 pWhitelistKeyValues
-pXo\t
-pXy\t
-pYo\t
-pYx\t
+pXr\t
+pXw\t
+pXz\t
+pZz\t
 pack_config
 pack_grant
 package $0;\n\n
@@ -57850,7 +57862,6 @@ panorama\images\teamfancontent\season_%d\%u\banner_png.vtex
 panorama\images\teamfancontent\season_%d\%u\baselogo_png.vtex
 panorama\images\teams\%d_png.vtex
 panorama\images\teams\%u_png.vtex
-par\t
 param
 param2
 param3
@@ -60913,7 +60924,7 @@ pattern_yaw
 pause_duration
 pause_minigames
 paused
-pax\t
+paw\t
 payment gateway capabilities
 pbeWithMD2AndDES-CBC
 pbeWithMD2AndRC2-CBC
@@ -60928,8 +60939,8 @@ pbeWithSHA1And40BitRC2-CBC
 pbeWithSHA1And40BitRC4
 pbeWithSHA1AndDES-CBC
 pbeWithSHA1AndRC2-CBC
-pcz\t
-pdx\t
+pcy\t
+pdw\t
 pdz\t
 peaktailend
 pedestal
@@ -60969,8 +60980,11 @@ personalSignature
 personalTitle
 persuasion_target
 pet_npc_script_override
-pez\t
-pgz\t
+pex\t
+pfw\t
+pfx\t
+pfy\t
+pgx\t
 phantom_assassin_armor_corruption_debuff
 phantom_assassin_screen_blood_splatter
 phantom_attack
@@ -61036,7 +61050,7 @@ ping_minimap_stop
 pit_duration
 pitchVel
 pity_guaranteed_drop_at
-piy\t
+pjo\t
 pjy\t
 pkcs
 pkcs1
@@ -61053,7 +61067,7 @@ pkcs8ShroudedKeyBag
 pkcs9
 pkgitem
 pkvFantasyDayTimestamps->Count() <= kCardMaxFantasyPeriods
-pky\t
+pkx\t
 place_event_action
 place_event_id
 place_event_id was specified on a sticker, but the event id provided was not valid
@@ -61203,8 +61217,7 @@ plus-sign
 plus_auto_grant
 plus_auto_grant_yearly_pattern_end
 plus_auto_grant_yearly_pattern_start
-ply\t
-pnz\t
+pno\t
 point
 point0
 point1
@@ -61231,6 +61244,7 @@ policyConstraints
 policyMappings
 poll
 polymorphic_arg
+poo\t
 poof_damage
 poof_damage_factor
 pool1
@@ -61284,10 +61298,8 @@ power_reduce
 powershot
 powershot_slow
 poweruptype
+poy\t
 ppBasis
-ppl\t
-pqv\t
-pqy\t
 pre_game
 pre_storage_test
 precache
@@ -61432,7 +61444,9 @@ protobufsharedobject.cpp
 protocolInformation
 provides_vision
 proxyCertInfo
+pry\t
 pseudonym
+psx\t
 pszAbilityName
 pszActionName
 pszBoneOrAttachName
@@ -61475,7 +61489,6 @@ pthread_rwlock_wrlock
 pthread_setname_np
 pthread_setspecific
 pthread_sigmask
-ptx\t
 public
 public.aabb_max
 public.aabb_min
@@ -61559,9 +61572,15 @@ push_vec_x
 push_vec_y
 putc
 putwc
+puz\t
 pvsplayer
-pvy\t
+pvx\t
 pvz\t
+pwr\t
+pwz\t
+pyz\t
+pzv\t
+pzy\t
 qcStatements
 qop_blink
 qsort
