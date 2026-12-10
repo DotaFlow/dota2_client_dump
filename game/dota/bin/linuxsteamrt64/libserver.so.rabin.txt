@@ -1242,7 +1242,6 @@ $ORIGIN
 %s%s=pos(%.2f, %.2f, %.2f) ang(%.2f, %.2f, %.2f) 
 %s%s[%d]
 %s%u
-%s's Score
 %s( %s, %s )\n
 %s(#%d)
 %s(%-4.1f->%-4.1f avg %-4.1f dev %-4.2f)
@@ -2527,44 +2526,60 @@ $ORIGIN
 0 == ( pInstance->GetOwnerEntity()->GetEntityIdentity()->GetFlags() & EF_IN_STAGING_LIST )
 0 to disable graph data networking for perf comparisons.
 00010203040506070809101112131415161718192021222324252627282930313233343536373839404142434445464748495051525354555657585960616263646566676869707172737475767778798081828384858687888990919293949596979899
-00w\t
 0123456789
 0123456789ABCDEF
 0123456789abcdef
-02r\t
-02x\t
-08l\t
-08r\t
-09r\t
+04x\t
+05t\t
+08z\t
+09z\t
 0: eldritch augments roll as separate augments on their own shop components. 1: eldritch augments add their debuff to a normal augment on the same component. 2: after normal augments roll, the same number of eldritch augments roll, each either alone on a component or stacked onto a rolled augment.
 0: no rewind data, 1: record NPC skeletons, 2: record all entities
-0Dx\t
-0Dz\t
-0Et\t
+0Ax\t
+0Bx\t
+0Cc\t
+0Cr\t
+0Ct\t
+0Cy\t
+0Dy\t
 0Fr\t
-0Gl\t
-0Jr\t
-0Ms\t
-0Nx\t
-0Pr\t
-0Pz\t
-0Ql\t
-0Rx\t
-0Vw\t
-0Yr\t
-0Yx\t
-0ar\t
-0bw\t
-0bx\t
+0Gz\t
+0Hy\t
+0Iw\t
+0Kr\t
+0Kw\t
+0Lt\t
+0Ly\t
+0Mr\t
+0Nl\t
+0Ns\t
+0Ny\t
+0Ol\t
+0Oy\t
+0Pl\t
+0Tx\t
+0Xz\t
+0Yz\t
+0Zz\t
+0dw\t
+0ex\t
+0fs\t
+0io\t
+0ix\t
 0jo\t
-0ko\t
-0ls\t
+0mo\t
 0no\t
-0oo\t
-0py\t
+0qy\t
+0tz\t
+0ux\t
+0uy\t
+0uz\t
+0vz\t
 0x%s
-0xx\t
-0xy\t
+0xz\t
+0yy\t
+0zv\t
+0zy\t
 1 == client, 2 == server
 1 to enable graph data networking for all clients.
 1.0.2, 30-Dec-2001
@@ -24242,6 +24257,7 @@ $ORIGIN
 8IRestore
 8VectorWS
 8itemid_t
+8qm\t
 9BloodType
 9CAnimPose
 9CBaseProp
@@ -51186,7 +51202,6 @@ Hit: hitbox %d, hitgroup %d, bone %d, solid %d, surfaceprop %s, shape type: %s\n
 HitGroup_t
 Hitboxes
 Hits: %d, Misses: %d, percentage = %2.2f\n
-Hjn\t
 Hltv Director
 Hold
 Hold Event
@@ -56480,15 +56495,13 @@ OverworldTarotCardID_t
 OverworldTarotCardID_t[3]
 OverworldTokenID_t
 OverworldTokenID_t[3]
-P0t\t
-P0y\t
 P14CBodyComponent
 P14CDOTAGameRules
 P15CEntityIdentity
 P15CLightComponent
 P16CDOTAGameManager
 P19CPlayer_UseServices
-P1w\t
+P1y\t
 P20CPlayer_ItemServices
 P21CPlayer_WaterServices
 P22CPlayer_CameraServices
@@ -56503,10 +56516,17 @@ P28CDOTA_ArcanaDataEntity_Razor
 P33CDOTA_ArcanaDataEntity_DrowRanger
 P33CDOTA_ArcanaDataEntity_Tidehunter
 P35CDOTA_ArcanaDataEntity_FacelessVoid
-P3z\t
-P4y\t
-P6x\t
-P8l\t
+P3p\t
+P4w\t
+P5w\t
+P6y\t
+P7w\t
+P7x\t
+P7y\t
+P8x\t
+P8y\t
+P9l\t
+P9y\t
 PANEL_ID
 PARAMETER NAME: %s | OPTIONAL: %s, TYPE: %s, BOUND: %s\n
 PARTIAL
@@ -56540,6 +56560,8 @@ PATTACH_RENDERORIGIN_FOLLOW
 PATTACH_ROOTBONE_FOLLOW
 PATTACH_WATERWAKE
 PATTACH_WORLDORIGIN
+PAt\t
+PAw\t
 PBE-MD2-DES
 PBE-MD2-RC2-64
 PBE-MD5-DES
@@ -56555,8 +56577,8 @@ PBE-SHA1-RC4-40
 PBES2
 PBKDF2
 PBMAC1
-PCt\t
-PCy\t
+PBz\t
+PCw\t
 PDF128_
 PDF16_
 PDF16b
@@ -56564,6 +56586,7 @@ PDF32_
 PDF32x
 PDF64_
 PDF64x
+PDl\t
 PEM lib
 PEM routines
 PENGUIN
@@ -56572,18 +56595,13 @@ PETLEVELFROM_COMPENDIUM_LEVEL
 PETLEVELFROM_KILLEATER
 PETLEVELFROM_NOTHING
 PEvent
+PEx\t
 PF10CTransformRKS_S1_E
 PFT_SOUND
-PFw\t
-PFz\t
 PGDInstruction_t
-PGl\t
-PGw\t
-PGz\t
 PHASE_Ban
 PHASE_Pick
 PHYS_SAVE_RESTORE_VERSION
-PHx\t
 PIID_IPHYSAGGREGATE
 PIID_IPHYSICSBODY
 PIID_IPHYSICSJOINT
@@ -56595,6 +56613,7 @@ PIID_UNKNOWN
 PING_CONFIRMATION_STATE_ICON_TYPE_ATTACK
 PING_CONFIRMATION_STATE_ICON_TYPE_DEFEND
 PING_CONFIRMATION_STATE_ICON_TYPE_SMOKE
+PJz\t
 PKCS12 lib
 PKCS12 routines
 PKCS7 lib
@@ -56614,13 +56633,13 @@ PKDn
 PKDs
 PKDu
 PKIX
-PKr\t
-PKy\t
+PKz\t
 PLACEHOLDER_VALUE
 PLACEMENT
+PLw\t
 PM_NORMAL
 PM_NO_GIBS
-PNy\t
+PNl\t
 POINT
 POINT_WORLD_TEXT_JUSTIFY_HORIZONTAL_CENTER
 POINT_WORLD_TEXT_JUSTIFY_HORIZONTAL_LEFT
@@ -56644,9 +56663,8 @@ POSIX
 POST
 POS_FLOATLITERAL
 POS_INTLITERAL
-POw\t
-POx\t
-PPx\t
+PPl\t
+PPw\t
 PR::InitPlayersWithLobby - could not find player id for account_id=%u, will not be able to initialize additional account data
 PR:ClearAllDraftHeroChoice called with bogus player id %d, ignoring\n
 PR:ClearAllDraftHeroChoice called with player id %d with no Team Data, ignoring\n
@@ -56697,10 +56715,8 @@ PROP_CLEARFLAGS
 PROVIDER_GENERIC
 PROVIDER_WEAPON
 PRt\t
-PRw\t
+PRz\t
 PSPECIFIED
-PTx\t
-PTy\t
 PULSE_CALL_ASYNC_FIRE
 PULSE_CALL_SYNC
 PURCHASE_ITEM_DISALLOWED_ITEM
@@ -56714,6 +56730,8 @@ PURCHASE_ITEM_SUCCESS
 PUSH_TOWER_BOT
 PUSH_TOWER_MID
 PUSH_TOWER_TOP
+PUx\t
+PUy\t
 PVAL_ANIM_SEQUENCE
 PVAL_ANY
 PVAL_ARRAY
@@ -56755,11 +56773,10 @@ PVAL_VOID
 PVS is shared between teams
 PVSManagerGameSystem
 PVSModifier
-PWw\t
-PWy\t
-PWz\t
-PXy\t
-PZy\t
+PWx\t
+PXw\t
+PYx\t
+PZx\t
 Package name is too long
 PackedAABB_t
 Packet loss threshold (0...1) for declaring a QoS stat interval to be 'bad'
@@ -56852,10 +56869,11 @@ PayGoldCost
 PayGoldCostForUpgrade
 PayHealthCost
 PayManaCost
-Paz\t
+Pbw\t
 Pct Games With Enemy Lane T1 Taken First
 Pct Games With Roshan Advantage (Player team killed Roshan more times)
-Pcz\t
+Pcx\t
+Pcy\t
 PerVertexLighting
 Percent bonus to carnival tickets per ascension level, applied after the Cogliacci rewards and before the ascension unlock reward
 Percent bonus to currency gain per party member >1
@@ -56899,11 +56917,11 @@ Pet NPC Script Override:
 Pet failed to pickup item because there was no attachment name specified.\n
 PetCoopStates_t
 PetLevelup_Rule_t
-Pez\t
+Pfw\t
 Pfz\t
+Pgz\t
 Phase
-Phw\t
-Phx\t
+Phs\t
 PhysBlockHeader_t
 PhysDisableEntityCollisions
 PhysEnableEntityCollisions
@@ -56967,16 +56985,16 @@ PingMinimapIconLayerInfo_t
 PingOverrideText
 PingParticleInfo_t
 PingWheelMessageID_t
+Pio\t
 Pitch
 Pitch Shift
 PitchShift
 PitchYawRoll
 Pivot
 PivotPaint
-Pix\t
-Piy\t
 Pjo\t
-Pko\t
+Pjz\t
+Pkz\t
 Place a message in the telemetry timeline
 Place a rune in the bottle.
 Place a unit somewhere not already occupied.
@@ -57155,7 +57173,6 @@ Please specify the filename containing your stats definition.\n
 Please wait for broadcast to start ...
 Pmx\t
 Pno\t
-Pnz\t
 Pogo
 Point
 Point entity.
@@ -57174,7 +57191,6 @@ Polyclip : Adding Jumps...
 Polyclip : Generating connections...
 Polyclip : Optimising to Quads...
 Polyclip pipeline: \n
-Poo\t
 Poor network detection: %d players currently timed out.\n
 Poor network detection: %d radiant %d dire bad intervals.  Quorum not reached; poor network conditions not detected based on bad QoS intervals\n
 Poor network detection: ** DETECTED MASS DISCONNECT **  player %d, %d other team, %d total\n
@@ -57225,7 +57241,8 @@ Pottery.Huge
 Pottery.Large
 Pottery.Medium
 Pottery.Small
-Pqy\t
+Pox\t
+Ppz\t
 PreAttackSound
 PreGameTime
 PreGraphUpdate
@@ -57384,11 +57401,8 @@ ProvidesBabysit
 ProvidesSetup
 ProvidesVision
 Proxy Certificate Information
-Prz\t
 PseudoRandom
-Psr\t
-Psy\t
-Psz\t
+Pty\t
 Public: %s
 Pudge arcana: color of gibs by default.
 Pudge arcana: color of gibs during ultimate.
@@ -57460,7 +57474,9 @@ Pushes an identifier used to group overlays. Overlays marked with this identifie
 Pushing %s Lane
 Put all physics in all the worlds to sleep
 PutObject
+Pwz\t
 Pyx\t
+Pzz\t
 QAngle
 QSlerp
 QUERY %s FAILED FOR %s.\n
@@ -64304,6 +64320,7 @@ XP from the kills and stars shares that is not earned in a combat or boss round 
 XPAmount
 XPGain
 XY warp curve blowout detected! Falling back to LERP!
+XZn\t
 Xbox VDP is not supported on this platform.
 YYYY
 YYYY-MM-DD
@@ -99058,86 +99075,71 @@ owner_context
 owner_max_barrier_pct_max_health
 ownername
 owning_item
-p%x\t
-p1l\t
+p1r\t
 p1x\t
-p1y\t
-p2w\t
-p5z\t
-p6z\t
-p7j\t
-p7x\t
+p7l\t
+p7r\t
+p8r\t
+p9x\t
 pAbility
 pAbilityName
 pAbilityName1
 pAbilityName2
 pActionName
 pAddedBuff
-pAl\t
 pAnimation
-pAt\t
 pAttachment
 pAttachmentName
 pAttachmentname
 pAttributeName
-pAx\t
-pBc\t
 pBodyGroupName
 pBuffer != nullptr
-pBx\t
 pCachedPoseBuffer->m_ID.IsValid()
-pCl\t
 pConfigEntityName
 pConfigName
+pCx\t
+pCz\t
 pData->GetDataDescMap() == pTemplateDataMap
 pDefault
-pDy\t
+pDt\t
 pEntity
 pEr\t
-pEx\t
 pFilter
+pFl\t
 pHeroFilename
 pHeroName
 pHeroname
 pHitEntity
-pHn\t
-pHw\t
-pHz\t
+pIr\t
 pItem
 pItemDef
 pItemName
-pIw\t
 pJointName
-pJw\t
-pJz\t
-pKl\t
 pLabel
 pLayer->GetOwner() == this
 pLocationEntity
-pLt\t
-pLy\t
+pLs\t
 pMaterialGroup
 pMeshGroupName
 pMessage
 pModelName
 pMover
-pMr\t
-pMt\t
+pMx\t
 pName
 pNameOrWildcard
 pNearestArea index[%d]
 pNestedLootList
 pNewParent
-pNz\t
 pOnEntity
-pOt\t
+pOr\t
 pOtherEntity
 pOwner
-pOy\t
+pOz\t
 pParam
+pPl\t
 pProjectileName
+pQx\t
 pRevenant
-pRz\t
 pSequenceName
 pSpawnedEntityName
 pSpecified
@@ -99145,7 +99147,6 @@ pSpirit
 pStackBuff != nullptr
 pStartAreaToUse [%d] pGoalAreaTouse [%d]
 pString
-pSw\t
 pTagName
 pTarget
 pTargetName
@@ -99153,15 +99154,13 @@ pTargettingSource
 pTaskSystem->IsValidCachedPose( pExternalPoseNode->m_externalPoseBufferID )
 pText
 pUpdateData->m_updateType == updateType
-pUz\t
+pUw\t
 pVCD
 pValue
 pWhitelistKeyValues
 pWorldObject
 pXr\t
-pXw\t
-pXz\t
-pZz\t
+pXx\t
 pack_config
 pack_grant
 package $0;\n\n
@@ -102362,6 +102361,7 @@ pause_transition_duration
 paused
 paw\t
 pawn_mimic_all
+pax\t
 payment gateway capabilities
 pbeWithMD2AndDES-CBC
 pbeWithMD2AndRC2-CBC
@@ -102382,9 +102382,6 @@ pct_health_damage_initial
 pct_increase
 pct_of_incoming_damage_as_bonus
 pct_str_damage_per_second
-pcy\t
-pdw\t
-pdz\t
 peaktailend
 pedestal
 peek_inside_chest_item_def
@@ -102446,11 +102443,6 @@ personalTitle
 persuasion_target
 pet_effigy
 pet_npc_script_override
-pex\t
-pfw\t
-pfx\t
-pfy\t
-pgx\t
 phantom_ass_dagger
 phantom_assassin_armor_corruption_debuff
 phantom_assassin_blur
@@ -102490,7 +102482,6 @@ phonemes
 phonemes_strong
 phonemes_weak
 photo
-phy\t
 phylactery_applied
 phys
 phys_agg_world_compounds
@@ -102626,6 +102617,7 @@ ping_minimap
 ping_minimap_stop
 pinned_damage_amount
 pinned_damage_interval
+pio\t
 pip_health
 pit_damage
 pit_duration
@@ -102637,7 +102629,6 @@ pitchrun
 pitchstart
 pity_guaranteed_drop_at
 pjo\t
-pjy\t
 pkcs
 pkcs1
 pkcs3
@@ -102652,8 +102643,8 @@ pkcs7-signedData
 pkcs8ShroudedKeyBag
 pkcs9
 pkgitem
+pks\t
 pkvFantasyDayTimestamps->Count() <= kCardMaxFantasyPeriods
-pkx\t
 place_anchors_at_constraint_transform
 place_event_action
 place_event_id
@@ -102832,6 +102823,7 @@ plus_auto_grant_yearly_pattern_start
 plus_guild_banner
 plus_high_five
 plus_player_guild_banner
+pmo\t
 pno\t
 pocket_riki_enabled
 point
@@ -102898,7 +102890,6 @@ policyConstraints
 policyMappings
 poll
 polymorphic_arg
-poo\t
 poof_damage
 poof_damage_factor
 pool1
@@ -103234,9 +103225,7 @@ proximity_bonus_factor
 proximity_bonus_radius
 proximity_threshold
 proxyCertInfo
-pry\t
 pseudonym
-psx\t
 pszAbilityName
 pszAbilitySpecialName
 pszActionName
@@ -103447,17 +103436,11 @@ pushdir
 pushscale
 putc
 putwc
-puz\t
 pvs_debugentity
 pvs_flowtype
 pvsplayer
-pvx\t
-pvz\t
-pwr\t
-pwz\t
-pyz\t
-pzv\t
-pzy\t
+pwx\t
+pwy\t
 qAngles
 qangle
 qangle_pitch_yaw
