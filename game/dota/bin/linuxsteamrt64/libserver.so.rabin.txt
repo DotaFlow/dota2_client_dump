@@ -795,6 +795,7 @@
 #dota_hud_error_swap_source_no_gold
 #dota_hud_error_swap_target_no_gold
 #dota_hud_error_target_cannot_be_moved
+#dota_hud_error_target_cant_take_items
 #dota_hud_error_target_invulnerable
 #dota_hud_error_target_magic_immune
 #dota_hud_error_target_out_of_range
@@ -2525,61 +2526,24 @@ $ORIGIN
 0 = watershed, 1 = monotone, 2 = layers
 0 == ( pInstance->GetOwnerEntity()->GetEntityIdentity()->GetFlags() & EF_IN_STAGING_LIST )
 0 to disable graph data networking for perf comparisons.
-0%x\t
 00010203040506070809101112131415161718192021222324252627282930313233343536373839404142434445464748495051525354555657585960616263646566676869707172737475767778798081828384858687888990919293949596979899
-00p\t
 0123456789
 0123456789ABCDEF
 0123456789abcdef
-05x\t
-06t\t
-09z\t
+08v\t
 0: eldritch augments roll as separate augments on their own shop components. 1: eldritch augments add their debuff to a normal augment on the same component. 2: after normal augments roll, the same number of eldritch augments roll, each either alone on a component or stacked onto a rolled augment.
 0: no rewind data, 1: record NPC skeletons, 2: record all entities
-0Aw\t
-0Ax\t
-0Bx\t
-0Cx\t
-0Dc\t
-0Dr\t
-0Dt\t
-0Dy\t
-0Ey\t
-0Gr\t
-0Hz\t
-0Iy\t
-0Jw\t
-0Lr\t
-0Lw\t
-0Mt\t
-0My\t
-0Nr\t
-0Ol\t
-0Os\t
-0Oy\t
-0Pl\t
+0Hu\t
 0Py\t
-0Ql\t
-0Ux\t
-0Yz\t
-0Zz\t
-0ew\t
-0fx\t
-0gs\t
-0jo\t
-0jx\t
-0ko\t
-0no\t
-0oo\t
-0ry\t
-0uz\t
-0vx\t
-0vy\t
-0vz\t
-0wz\t
+0Sr\t
+0Tt\t
+0Ut\t
+0Yt\t
+0a9\t
+0au\t
+0it\t
+0mr\t
 0x%s
-0yz\t
-0zy\t
 1 == client, 2 == server
 1 to enable graph data networking for all clients.
 1.0.2, 30-Dec-2001
@@ -4554,6 +4518,7 @@ $ORIGIN
 15CNetworkVarBaseIbN24DarkCarnivalPlayerData_t28NetworkVar_m_bReadyToAdvanceEE
 15CNetworkVarBaseIbN24DarkCarnivalPlayerData_t28NetworkVar_m_bShardPurchasedEE
 15CNetworkVarBaseIbN24DarkCarnivalPlayerData_t30NetworkVar_m_bScepterPurchasedEE
+15CNetworkVarBaseIbN24DarkCarnivalPlayerData_t31NetworkVar_m_bOwesLifeForReviveEE
 15CNetworkVarBaseIbN24DarkCarnivalPlayerData_t34NetworkVar_m_bReadyForStrategyTimeEE
 15CNetworkVarBaseIbN24DarkCarnivalPlayerData_t36NetworkVar_m_bLifePurchasedThisRoundEE
 15CNetworkVarBaseIbN24DarkCarnivalPlayerData_t36NetworkVar_m_bTomePurchasedThisRoundEE
@@ -10022,6 +9987,7 @@ $ORIGIN
 16CModifierFactoryI56CDOTA_Modifier_DarkCarnival_PugnaAutomaton_DecrepifyWaveE
 16CModifierFactoryI56CDOTA_Modifier_DarkCarnival_SvenAutomaton_Stormbolt_HideE
 16CModifierFactoryI56CDOTA_Modifier_DarkSeer_IonShell_IllusionInvulnerabilityE
+16CModifierFactoryI56CDOTA_Modifier_Dawnbreaker_SolarGuardian_DebuffImmune_DCE
 16CModifierFactoryI56CDOTA_Modifier_DrowRanger_FrostArrows_Hypothermia_ActiveE
 16CModifierFactoryI56CDOTA_Modifier_Elder_Titan_AncestralSpirit_InvincibilityE
 16CModifierFactoryI56CDOTA_Modifier_FacelessVoid_TimeDilation_Distortion_AuraE
@@ -10156,6 +10122,7 @@ $ORIGIN
 16CModifierFactoryI59CDOTA_Modifier_DarkCarnival_MorphlingAutomaton_ShrapnelSlowE
 16CModifierFactoryI59CDOTA_Modifier_DarkCarnival_Primal_Beast_Uproar_Roared_SelfE
 16CModifierFactoryI59CDOTA_Modifier_DarkCarnival_PugnaAutomaton_LifeDrainChannelE
+16CModifierFactoryI59CDOTA_Modifier_Dawnbreaker_FireWreath_IgnoreCelestialHammerE
 16CModifierFactoryI59CDOTA_Modifier_Item_DarkCarnival_Affix_ChangeItemAttributesE
 16CModifierFactoryI59CDOTA_Modifier_Item_DarkCarnival_Relic_BerserkersBlood_BurnE
 16CModifierFactoryI59CDOTA_Modifier_Item_DarkCarnival_Relic_CladdishCutlass_BuffE
@@ -23525,6 +23492,7 @@ $ORIGIN
 56CDOTA_Modifier_DarkCarnival_PugnaAutomaton_DecrepifyWave
 56CDOTA_Modifier_DarkCarnival_SvenAutomaton_Stormbolt_Hide
 56CDOTA_Modifier_DarkSeer_IonShell_IllusionInvulnerability
+56CDOTA_Modifier_Dawnbreaker_SolarGuardian_DebuffImmune_DC
 56CDOTA_Modifier_DrowRanger_FrostArrows_Hypothermia_Active
 56CDOTA_Modifier_Elder_Titan_AncestralSpirit_Invincibility
 56CDOTA_Modifier_FacelessVoid_TimeDilation_Distortion_Aura
@@ -23763,6 +23731,7 @@ $ORIGIN
 59CDOTA_Modifier_DarkCarnival_MorphlingAutomaton_ShrapnelSlow
 59CDOTA_Modifier_DarkCarnival_Primal_Beast_Uproar_Roared_Self
 59CDOTA_Modifier_DarkCarnival_PugnaAutomaton_LifeDrainChannel
+59CDOTA_Modifier_Dawnbreaker_FireWreath_IgnoreCelestialHammer
 59CDOTA_Modifier_Item_DarkCarnival_Affix_ChangeItemAttributes
 59CDOTA_Modifier_Item_DarkCarnival_Relic_BerserkersBlood_Burn
 59CDOTA_Modifier_Item_DarkCarnival_Relic_CladdishCutlass_Buff
@@ -24257,7 +24226,6 @@ $ORIGIN
 8IRestore
 8VectorWS
 8itemid_t
-8rm\t
 9BloodType
 9CAnimPose
 9CBaseProp
@@ -27061,6 +27029,7 @@ Attempted to spawn a not-spawnable entity classname "%s"!\n
 Attempted to use non-precached material %s\n
 Attempting to ban already-banned hero: %s!\n
 Attempting to ban already-selected hero: %s!\n
+Attempting to ban protected hero: %s!\n
 Attempting to call GetNearbyHeroes() on enemies when filtering by bot mode!
 Attempting to create a hero too early, GameRules has not been created yet!.\n
 Attempting to create a unit too early, GameRules has not been created yet!.\n
@@ -33684,6 +33653,7 @@ CDOTA_Modifier_Dawnbreaker_Celestial_Hammer_Movement
 CDOTA_Modifier_Dawnbreaker_Celestial_Hammer_Thinker
 CDOTA_Modifier_Dawnbreaker_Converge
 CDOTA_Modifier_Dawnbreaker_Converge_Thinker
+CDOTA_Modifier_Dawnbreaker_FireWreath_IgnoreCelestialHammer
 CDOTA_Modifier_Dawnbreaker_Fire_Wreath_Attack_Bonus
 CDOTA_Modifier_Dawnbreaker_Fire_Wreath_Caster
 CDOTA_Modifier_Dawnbreaker_Fire_Wreath_Magic_Immunity_Tooltip
@@ -33694,6 +33664,7 @@ CDOTA_Modifier_Dawnbreaker_Hearthfire_Thinker
 CDOTA_Modifier_Dawnbreaker_Luminosity
 CDOTA_Modifier_Dawnbreaker_Luminosity_Attack_Buff
 CDOTA_Modifier_Dawnbreaker_Luminosity_Blaze_Buff
+CDOTA_Modifier_Dawnbreaker_SolarGuardian_DebuffImmune_DC
 CDOTA_Modifier_Dawnbreaker_Solar_Guardian_After_Land
 CDOTA_Modifier_Dawnbreaker_Solar_Guardian_AirTime
 CDOTA_Modifier_Dawnbreaker_Solar_Guardian_Disable
@@ -49806,7 +49777,6 @@ Hero_Bex.Madness.Attack
 Hero_Bex.Madness.Target
 Hero_Bex.Madness.Trigger
 Hero_Bex.Madness.Trigger.FP
-Hero_Bex.Madness.Warning
 Hero_Bex.Shriek.Cast
 Hero_Bex.Shriek.End
 Hero_Bex.Shriek.Impact
@@ -56495,7 +56465,6 @@ OverworldTarotCardID_t
 OverworldTarotCardID_t[3]
 OverworldTokenID_t
 OverworldTokenID_t[3]
-P0x\t
 P14CBodyComponent
 P14CDOTAGameRules
 P15CEntityIdentity
@@ -56513,19 +56482,9 @@ P26CDOTASpectatorGraphManager
 P26CPlayer_FlashlightServices
 P27CDestructiblePartsComponent
 P28CDOTA_ArcanaDataEntity_Razor
-P2y\t
 P33CDOTA_ArcanaDataEntity_DrowRanger
 P33CDOTA_ArcanaDataEntity_Tidehunter
 P35CDOTA_ArcanaDataEntity_FacelessVoid
-P4p\t
-P5w\t
-P6w\t
-P7y\t
-P8w\t
-P8x\t
-P8y\t
-P9x\t
-P9y\t
 PANEL_ID
 PARAMETER NAME: %s | OPTIONAL: %s, TYPE: %s, BOUND: %s\n
 PARTIAL
@@ -56574,9 +56533,6 @@ PBE-SHA1-RC4-40
 PBES2
 PBKDF2
 PBMAC1
-PBt\t
-PBw\t
-PCz\t
 PDF128_
 PDF16_
 PDF16b
@@ -56584,7 +56540,6 @@ PDF32_
 PDF32x
 PDF64_
 PDF64x
-PDw\t
 PEM lib
 PEM routines
 PENGUIN
@@ -56592,15 +56547,15 @@ PERMISSION_DENIED
 PETLEVELFROM_COMPENDIUM_LEVEL
 PETLEVELFROM_KILLEATER
 PETLEVELFROM_NOTHING
-PEl\t
 PEvent
 PF10CTransformRKS_S1_E
 PFT_SOUND
-PFx\t
 PGDInstruction_t
 PHASE_Ban
 PHASE_Pick
 PHYS_SAVE_RESTORE_VERSION
+PHr\t
+PHt\t
 PIID_IPHYSAGGREGATE
 PIID_IPHYSICSBODY
 PIID_IPHYSICSJOINT
@@ -56631,13 +56586,10 @@ PKDn
 PKDs
 PKDu
 PKIX
-PKz\t
 PLACEHOLDER_VALUE
 PLACEMENT
-PLz\t
 PM_NORMAL
 PM_NO_GIBS
-PMw\t
 POINT
 POINT_WORLD_TEXT_JUSTIFY_HORIZONTAL_CENTER
 POINT_WORLD_TEXT_JUSTIFY_HORIZONTAL_LEFT
@@ -56661,9 +56613,6 @@ POSIX
 POST
 POS_FLOATLITERAL
 POS_INTLITERAL
-POl\t
-PQl\t
-PQw\t
 PR::InitPlayersWithLobby - could not find player id for account_id=%u, will not be able to initialize additional account data
 PR:ClearAllDraftHeroChoice called with bogus player id %d, ignoring\n
 PR:ClearAllDraftHeroChoice called with player id %d with no Team Data, ignoring\n
@@ -56715,7 +56664,7 @@ PROVIDER_GENERIC
 PROVIDER_WEAPON
 PSPECIFIED
 PSt\t
-PSz\t
+PSu\t
 PULSE_CALL_ASYNC_FIRE
 PULSE_CALL_SYNC
 PURCHASE_ITEM_DISALLOWED_ITEM
@@ -56770,11 +56719,7 @@ PVAL_VOID
 PVS is shared between teams
 PVSManagerGameSystem
 PVSModifier
-PVx\t
-PVy\t
-PXx\t
-PYw\t
-PZx\t
+Pa9\t
 Package name is too long
 PackedAABB_t
 Packet loss threshold (0...1) for declaring a QoS stat interval to be 'bad'
@@ -56867,11 +56812,9 @@ PayGoldCost
 PayGoldCostForUpgrade
 PayHealthCost
 PayManaCost
+Pbv\t
 Pct Games With Enemy Lane T1 Taken First
 Pct Games With Roshan Advantage (Player team killed Roshan more times)
-Pcw\t
-Pdx\t
-Pdy\t
 PerVertexLighting
 Percent bonus to carnival tickets per ascension level, applied after the Cogliacci rewards and before the ascension unlock reward
 Percent bonus to currency gain per party member >1
@@ -56915,8 +56858,6 @@ Pet NPC Script Override:
 Pet failed to pickup item because there was no attachment name specified.\n
 PetCoopStates_t
 PetLevelup_Rule_t
-Pgw\t
-Pgz\t
 Phase
 PhysBlockHeader_t
 PhysDisableEntityCollisions
@@ -56955,7 +56896,6 @@ PhysicsPusher
 PhysicsRagdollPose_t
 PhysicsSimulate
 PhysicsTraces
-Phz\t
 Pick Random
 Pick Random Shuffle
 Pick a hero for <player-id> <hero> [<random-seed>]
@@ -56982,16 +56922,12 @@ PingMinimapIconLayerInfo_t
 PingOverrideText
 PingParticleInfo_t
 PingWheelMessageID_t
-Pis\t
 Pitch
 Pitch Shift
 PitchShift
 PitchYawRoll
 Pivot
 PivotPaint
-Pjo\t
-Pko\t
-Pkz\t
 Place a message in the telemetry timeline
 Place a rune in the bottle.
 Place a unit somewhere not already occupied.
@@ -57077,7 +57013,6 @@ Play Stop Reverse Sound [sound=%s]
 Play VCD
 Play a VCD on the NPC.
 Play an activity once, and then go back to idle.
-Play an audio warning when this madness threshold is crossed.
 Play footstep sound for players
 Play named sound for all players
 Play named sound on Entity
@@ -57168,8 +57103,8 @@ Please move your current gameinfo.gi agent settings to a %s file and create a %s
 Please specify 0 or 1 with the -stream Parameter\n
 Please specify the filename containing your stats definition.\n
 Please wait for broadcast to start ...
+Plr\t
 Plz\t
-Pnx\t
 Pogo
 Point
 Point entity.
@@ -57188,7 +57123,6 @@ Polyclip : Adding Jumps...
 Polyclip : Generating connections...
 Polyclip : Optimising to Quads...
 Polyclip pipeline: \n
-Poo\t
 Poor network detection: %d players currently timed out.\n
 Poor network detection: %d radiant %d dire bad intervals.  Quorum not reached; poor network conditions not detected based on bad QoS intervals\n
 Poor network detection: ** DETECTED MASS DISCONNECT **  player %d, %d other team, %d total\n
@@ -57239,8 +57173,6 @@ Pottery.Huge
 Pottery.Large
 Pottery.Medium
 Pottery.Small
-Ppx\t
-Pqz\t
 PreAttackSound
 PreGameTime
 PreGraphUpdate
@@ -57471,9 +57403,6 @@ Pushes an identifier used to group overlays. Overlays marked with this identifie
 Pushing %s Lane
 Put all physics in all the worlds to sleep
 PutObject
-Puy\t
-Pxz\t
-Pzx\t
 QAngle
 QSlerp
 QUERY %s FAILED FOR %s.\n
@@ -68429,6 +68358,7 @@ clearing_wave_radius
 cleartext track 2
 cleave
 cleave_angle
+cleave_attacks
 cleave_damage
 cleave_damage_pct
 cleave_damage_percent
@@ -70729,7 +70659,6 @@ dota_hero_bex_gib_color_default
 dota_hero_bex_gib_color_howling_mass
 dota_hero_blob_ball_radius
 dota_hero_blob_ball_vertical_offset
-dota_hero_blob_madness_audio_warning_threshold
 dota_hero_blob_madness_on_attack_override
 dota_hero_blob_radial_shriek_debug
 dota_hero_blob_tentacle_attach_point_debug
@@ -81904,7 +81833,6 @@ m_bForceDirectionIsInLocalSpace
 m_bForceExpired
 m_bForceIdle
 m_bForceInvisBonus
-m_bForceKillWhenThinkEnds
 m_bForceNavIgnore
 m_bForceNavObstacleCut
 m_bForceNewLevelUnit
@@ -82789,6 +82717,7 @@ m_bRemoveIllusionsOnDeath
 m_bRemoveOnCompletion
 m_bRemoveOnDeath
 m_bRemoveWhenOutOfScope
+m_bRemoveWhenThinkEnds
 m_bRemovedByEnemy
 m_bRenderBackface
 m_bRenderDiffuse
@@ -84331,6 +84260,7 @@ m_flDofNearBlurry
 m_flDofNearCrisp
 m_flDofTiltToGround
 m_flDotProductMax
+m_flDoubleMaxStacksEndTime
 m_flDraftingBanningTimeOverride
 m_flDraftingHeroPickSelectTimeOverride
 m_flDrain
@@ -86324,6 +86254,7 @@ m_hTransientCastItem
 m_hTransitionSourcePath
 m_hTrap
 m_hTrapConnection
+m_hTravelDamagedUnits
 m_hTree
 m_hTreeFireThinker
 m_hTreeTarget
@@ -91079,11 +91010,11 @@ madness_per_second
 madness_recovery_delay
 madness_recovery_rate
 madness_success
-madness_warning_threshold
 madstone_limits
 madstone_no_limit_time
 madstone_primary
 madstone_secondary
+mage_slayer_duration
 mage_teleport_position
 mage_teleport_position_main
 magic_amp
@@ -93223,6 +93154,7 @@ modifier_dawnbreaker_converge
 modifier_dawnbreaker_converge_thinker
 modifier_dawnbreaker_fire_wreath_attack_bonus
 modifier_dawnbreaker_fire_wreath_caster
+modifier_dawnbreaker_fire_wreath_ignore_celestial_hammer
 modifier_dawnbreaker_fire_wreath_magic_immunity_tooltip
 modifier_dawnbreaker_fire_wreath_slow
 modifier_dawnbreaker_fire_wreath_smash_stun
@@ -93233,6 +93165,7 @@ modifier_dawnbreaker_luminosity_attack_buff
 modifier_dawnbreaker_luminosity_blaze_buff
 modifier_dawnbreaker_solar_guardian_after_land
 modifier_dawnbreaker_solar_guardian_air_time
+modifier_dawnbreaker_solar_guardian_debuff_immune_dc
 modifier_dawnbreaker_solar_guardian_disable
 modifier_dawnbreaker_solar_guardian_evasion
 modifier_dawnbreaker_solar_guardian_landing_stun
@@ -99071,12 +99004,6 @@ owner_context
 owner_max_barrier_pct_max_health
 ownername
 owning_item
-p0w\t
-p2r\t
-p2x\t
-p8l\t
-p8r\t
-p9r\t
 pAbility
 pAbilityName
 pAbilityName1
@@ -99095,22 +99022,20 @@ pConfigEntityName
 pConfigName
 pData->GetDataDescMap() == pTemplateDataMap
 pDefault
-pDx\t
-pDz\t
 pEntity
-pEt\t
+pEu\t
 pFilter
-pFr\t
-pGl\t
+pFv\t
+pGv\t
 pHeroFilename
 pHeroName
 pHeroname
 pHitEntity
+pHr\t
 pItem
 pItemDef
 pItemName
 pJointName
-pJr\t
 pLabel
 pLayer->GetOwner() == this
 pLocationEntity
@@ -99119,23 +99044,19 @@ pMeshGroupName
 pMessage
 pModelName
 pMover
-pMs\t
 pName
 pNameOrWildcard
 pNearestArea index[%d]
 pNestedLootList
 pNewParent
-pNx\t
+pO6\t
 pOnEntity
 pOtherEntity
 pOwner
 pParam
-pPr\t
 pProjectileName
-pPz\t
-pQl\t
+pQr\t
 pRevenant
-pRx\t
 pSequenceName
 pSpawnedEntityName
 pSpecified
@@ -99150,13 +99071,12 @@ pTargettingSource
 pTaskSystem->IsValidCachedPose( pExternalPoseNode->m_externalPoseBufferID )
 pText
 pUpdateData->m_updateType == updateType
+pUu\t
 pVCD
 pValue
-pVw\t
 pWhitelistKeyValues
 pWorldObject
-pYr\t
-pYx\t
+pa9\t
 pack_config
 pack_grant
 package $0;\n\n
@@ -99192,7 +99112,6 @@ panorama\images\teamfancontent\season_%d\%u\banner_png.vtex
 panorama\images\teamfancontent\season_%d\%u\baselogo_png.vtex
 panorama\images\teams\%d_png.vtex
 panorama\images\teams\%u_png.vtex
-par\t
 parallel_perform_invalidate_physics
 parallel_update_surrounding_bounds_in_spatial_partition_update
 param
@@ -102371,8 +102290,6 @@ pbeWithSHA1And40BitRC2-CBC
 pbeWithSHA1And40BitRC4
 pbeWithSHA1AndDES-CBC
 pbeWithSHA1AndRC2-CBC
-pbw\t
-pbx\t
 pct_bonus_shield_damage
 pct_health_damage
 pct_health_damage_initial
@@ -102624,7 +102541,6 @@ pitchfrac
 pitchrun
 pitchstart
 pity_guaranteed_drop_at
-pjo\t
 pkcs
 pkcs1
 pkcs3
@@ -102639,7 +102555,6 @@ pkcs7-signedData
 pkcs8ShroudedKeyBag
 pkcs9
 pkgitem
-pko\t
 pkvFantasyDayTimestamps->Count() <= kCardMaxFantasyPeriods
 place_anchors_at_constraint_transform
 place_event_action
@@ -102809,7 +102724,7 @@ playoverscript
 playresponse
 playsound
 please implement MergeFrom for your type.
-pls\t
+plr\t
 plunge
 plunge_
 pluralizable localization string ID to use for the user facing unit to display on the trophy tooltip (e.g. 1 Challenge Completed / 3 Challenges Completed)
@@ -102820,7 +102735,6 @@ plus_auto_grant_yearly_pattern_start
 plus_guild_banner
 plus_high_five
 plus_player_guild_banner
-pno\t
 pocket_riki_enabled
 point
 point0
@@ -102886,7 +102800,6 @@ policyConstraints
 policyMappings
 poll
 polymorphic_arg
-poo\t
 poof_damage
 poof_damage_factor
 pool1
@@ -102977,7 +102890,8 @@ powershot_damage
 powershot_slow
 poweruptype
 ppBasis
-ppy\t
+ppr\t
+ppt\t
 pre_chase_time
 pre_delay
 pre_flight_time
@@ -103222,7 +103136,9 @@ proximity_bonus_factor
 proximity_bonus_radius
 proximity_threshold
 proxyCertInfo
+prt\t
 pseudonym
+psv\t
 pszAbilityName
 pszAbilitySpecialName
 pszActionName
@@ -103436,8 +103352,7 @@ putwc
 pvs_debugentity
 pvs_flowtype
 pvsplayer
-pxx\t
-pxy\t
+pwp\t
 qAngles
 qangle
 qangle_pitch_yaw
@@ -112301,6 +112216,7 @@ trap_fade_time
 trap_max_charge_duration
 trap_radius
 trap_target
+travel_damage_radius
 travel_distance
 travel_speed
 travel_speed_pct
