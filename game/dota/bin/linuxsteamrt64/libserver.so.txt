@@ -1801,6 +1801,7 @@ $ORIGIN
 *N5GCSDK17GCClientJobLambdaIZN20CDOTA_PlayerResource27FlushPlayerResourceRequestsEvEUlvE_EE
 *N5GCSDK17GCClientJobLambdaIZN26CDOTACavernCrawlGameSystem13FireGameEventEP10IGameEventEUlvE_EE
 *N5GCSDK17GCClientJobLambdaIZN27CDOTA_DarkCarnival_GameMode24RequestPlayerHeroUnlocksE10PlayerID_tEUlvE_EE
+*N5GCSDK17GCClientJobLambdaIZN29CDOTA_SuggestionManager_Learn10GetTalentsE10PlayerID_tP10CUtlVectorI27WeightedAbilitySuggestion_ti25CUtlVectorMemory_GrowableIS4_iLm0EEEbEUlvE_EE
 *N5GCSDK17GCClientJobLambdaIZN29CDOTA_SuggestionManager_Learn12GetAbilitiesE10PlayerID_tfP10CUtlVectorI27WeightedAbilitySuggestion_ti25CUtlVectorMemory_GrowableIS4_iLm0EEEbEUlvE_EE
 *N5GCSDK17GCClientJobLambdaIZN29CDOTA_SuggestionManager_Learn15GetGeneralItemsE10PlayerID_tP10CUtlVectorI27WeightedAbilitySuggestion_ti25CUtlVectorMemory_GrowableIS4_iLm0EEEbEUlvE_EE
 *N5GCSDK17GCClientJobLambdaIZN29CDOTA_SuggestionManager_Learn16GetWardLocationsE10DOTATeam_tP10CUtlVectorI20WeightedSuggestion_ti25CUtlVectorMemory_GrowableIS4_iLm0EEEbEUlvE_EE
@@ -2505,18 +2506,31 @@ $ORIGIN
 0123456789
 0123456789ABCDEF
 0123456789abcdef
-08v\t
-0Hu\t
-0Py\t
-0Sr\t
-0Tt\t
-0Ut\t
-0Yt\t
-0a9\t
-0au\t
-0it\t
-0mr\t
+02o\t
+02s\t
+05w\t
+06o\t
+06z\t
+0Co\t
+0Fo\t
+0Ho\t
+0Hw\t
+0Kz\t
+0Lz\t
+0Mq\t
+0Po\t
+0Pu\t
+0Tz\t
+0Ww\t
+0Wz\t
+0bz\t
+0cz\t
+0mz\t
+0or\t
+0sr\t
+0tr\t
 0x%s
+0xu\t
 1.0.2, 30-Dec-2001
 10BeamType_t
 10CBoneSetup
@@ -10558,6 +10572,7 @@ $ORIGIN
 17CNetworkArrayBaseI11AbilityID_tLi36EiN22PlayerNeutralChoices_t34NetworkVar_m_vecEnhancementChoicesEE
 17CNetworkArrayBaseI11AbilityID_tLi50EiN16DataTeamPlayer_t35NetworkVar_m_iSuggestedItemSequenceEE
 17CNetworkArrayBaseI11AbilityID_tLi5EiN16DataTeamPlayer_t32NetworkVar_m_iSuggestedAbilitiesEE
+17CNetworkArrayBaseI11AbilityID_tLi8EiN16DataTeamPlayer_t30NetworkVar_m_iSuggestedTalentsEE
 17CNetworkArrayBaseI11AbilityID_tLi9EiN20CDOTA_Item_TierToken23NetworkVar_m_vecChoicesEE
 17CNetworkArrayBaseI11AbilityID_tLi9EiN26NeutralArtifactPoolState_t21NetworkVar_m_nOptionsEE
 17CNetworkArrayBaseI18AttachmentHandle_tLi10EiN5CBeam25NetworkVar_m_nAttachIndexEE
@@ -10618,6 +10633,7 @@ $ORIGIN
 17CNetworkArrayBaseIfLi4EiN24CPlayer_MovementServices36NetworkVar_m_arrForceSubtickMoveWhenEE
 17CNetworkArrayBaseIfLi5EiN16DataTeamPlayer_t37NetworkVar_m_fSuggestedAbilityWeightsEE
 17CNetworkArrayBaseIfLi5EiN22CDOTA_DataNonSpectator34NetworkVar_m_iSuggestedLaneWeightsEE
+17CNetworkArrayBaseIfLi8EiN16DataTeamPlayer_t36NetworkVar_m_fSuggestedTalentWeightsEE
 17CNetworkArrayBaseIhLi10E10PlayerID_tN36CIngameEvent_MuertaReleaseSpring202329NetworkVar_m_vecMiniGameKillsEE
 17CNetworkArrayBaseIhLi10E10PlayerID_tN36CIngameEvent_MuertaReleaseSpring202330NetworkVar_m_vecMiniGamePointsEE
 17CNetworkArrayBaseIhLi18EiN14CDOTAGameRules29NetworkVar_m_BotDebugPushLaneEE
@@ -24440,8 +24456,10 @@ A64_c
 A64_i
 A6_h
 A6_i
+A8_11AbilityID_t
 A8_7CHandleI17CDotaSubquestBaseE
 A8_8VectorWS
+A8_f
 A8_h
 A9_11AbilityID_t
 A@d0I
@@ -24759,6 +24777,7 @@ AbilityID_t[15]
 AbilityID_t[50 * 3]
 AbilityID_t[50]
 AbilityID_t[5]
+AbilityID_t[8]
 AbilityID_t[DOTA_NEUTRAL_ITEM_TIER_CHOICES]
 AbilityID_t[DOTA_NUM_NEUTRAL_TIERS * DOTA_NEUTRAL_ITEM_TIER_CHOICES]
 AbilityIconReplacements
@@ -26942,6 +26961,9 @@ CDOTA_SuggestionManager_Learn::GetPregameItems state for player %d is updated or
 CDOTA_SuggestionManager_Learn::GetSuggestedAbilities
 CDOTA_SuggestionManager_Learn::GetSuggestedAbilities inference result %d for project %u version %u\n
 CDOTA_SuggestionManager_Learn::GetSuggestedAbilities state for player %d is updated or cached, but no cached value!\n
+CDOTA_SuggestionManager_Learn::GetTalents
+CDOTA_SuggestionManager_Learn::GetTalents inference result %d for project %u version %u\n
+CDOTA_SuggestionManager_Learn::GetTalents state for player %d is updated or cached, but no cached value!\n
 CDOTA_SuggestionManager_Learn::GetWardLocations
 CDOTA_SuggestionManager_Learn::GetWardLocations inference result %d\n
 CDOTA_SuggestionManager_Learn::GetWardLocations state for team %d is updated or cached, but no cached value!\n
@@ -37834,6 +37856,7 @@ N5GCSDK17GCClientJobLambdaIZN18CSteamLearnManager18RegisterDataSourceI35CMsgStea
 N5GCSDK17GCClientJobLambdaIZN18CSteamLearnManager18RegisterDataSourceI35CMsgSteamLearnNeutralItemPurchaseV6EEvPKcS5_jjEUlvE_EE
 N5GCSDK17GCClientJobLambdaIZN18CSteamLearnManager18SubmitToDataSourceI23CMsgSteamLearnMatchInfoEEvRK10CUtlVectorIyi25CUtlVectorMemory_GrowableIyiLm0EEERKT_bEUlvE_EE
 N5GCSDK17GCClientJobLambdaIZN18CSteamLearnManager18SubmitToDataSourceI25CMsgSteamLearnMatchHeroV8EEvRK10CUtlVectorIyi25CUtlVectorMemory_GrowableIyiLm0EEERKT_bEUlvE_EE
+N5GCSDK17GCClientJobLambdaIZN18CSteamLearnManager18SubmitToDataSourceI25CMsgSteamLearnTalentSkillEEvRK10CUtlVectorIyi25CUtlVectorMemory_GrowableIyiLm0EEERKT_bEUlvE_EE
 N5GCSDK17GCClientJobLambdaIZN18CSteamLearnManager18SubmitToDataSourceI26CMsgSteamLearnAbilitySkillEEvRK10CUtlVectorIyi25CUtlVectorMemory_GrowableIyiLm0EEERKT_bEUlvE_EE
 N5GCSDK17GCClientJobLambdaIZN18CSteamLearnManager18SubmitToDataSourceI26CMsgSteamLearnMatchStateV5EEvRK10CUtlVectorIyi25CUtlVectorMemory_GrowableIyiLm0EEERKT_bEUlvE_EE
 N5GCSDK17GCClientJobLambdaIZN18CSteamLearnManager18SubmitToDataSourceI27CMsgSteamLearnMatchHeroesV4EEvRK10CUtlVectorIyi25CUtlVectorMemory_GrowableIyiLm0EEERKT_bEUlvE_EE
@@ -38867,6 +38890,8 @@ OverrideInvokeChangeLevel!\n
 OverrideWearableClass
 OverworldTarotCardID_t[3]
 OverworldTokenID_t[3]
+P0s\t
+P0v\t
 P14CBodyComponent
 P14CDOTAGameRules
 P15CEntityIdentity
@@ -38884,9 +38909,15 @@ P26CDOTASpectatorGraphManager
 P26CPlayer_FlashlightServices
 P27CDestructiblePartsComponent
 P28CDOTA_ArcanaDataEntity_Razor
+P2o\t
 P33CDOTA_ArcanaDataEntity_DrowRanger
 P33CDOTA_ArcanaDataEntity_Tidehunter
 P35CDOTA_ArcanaDataEntity_FacelessVoid
+P4z\t
+P5s\t
+P7z\t
+P8o\t
+P9o\t
 PARAMETER NAME: %s | OPTIONAL: %s, TYPE: %s, BOUND: %s\n
 PARTIAL
 PARTICLE_REPLACE_AMBIENT_EFFECT
@@ -38910,6 +38941,8 @@ PBE-SHA1-RC4-40
 PBES2
 PBKDF2
 PBMAC1
+PCo\t
+PCz\t
 PDF128_
 PDF16_
 PDF16b
@@ -38917,15 +38950,17 @@ PDF32_
 PDF32x
 PDF64_
 PDF64x
+PDw\t
 PEM lib
 PEM routines
 PENGUIN
 PERMISSION_DENIED
 PEvent
+PEz\t
 PF10CTransformRKS_S1_E
+PFw\t
 PHYS_SAVE_RESTORE_VERSION
-PHr\t
-PHt\t
+PJu\t
 PKCS12 lib
 PKCS12 routines
 PKCS7 lib
@@ -38946,11 +38981,16 @@ PKDs
 PKDu
 PKIX
 PLACEHOLDER_VALUE
+PMz\t
+PNo\t
+PNz\t
 POISONED 
 POSIX
 POST
 POS_FLOATLITERAL
 POS_INTLITERAL
+POz\t
+PQw\t
 PR::InitPlayersWithLobby - could not find player id for account_id=%u, will not be able to initialize additional account data
 PR:ClearAllDraftHeroChoice called with bogus player id %d, ignoring\n
 PR:ClearAllDraftHeroChoice called with player id %d with no Team Data, ignoring\n
@@ -38997,9 +39037,10 @@ PROJECTILE
 PROPINTER_FIRE_LEAK_OIL
 PROPINTER_FIRE_LEAK_WATER
 PROP_CLEARFLAGS
+PRu\t
+PRw\t
 PSPECIFIED
-PSt\t
-PSu\t
+PTw\t
 PURCHASE_ITEM_DISALLOWED_ITEM
 PURCHASE_ITEM_INSUFFICIENT_GOLD
 PURCHASE_ITEM_INVALID_ITEM_NAME
@@ -39018,7 +39059,7 @@ PVAL_TYPESAFE_INT
 PVAL_TYPESAFE_INT64
 PVSManagerGameSystem
 PVSModifier
-Pa9\t
+PXz\t
 Package name is too long
 Paints the river for a duration
 PanelID
@@ -39064,6 +39105,7 @@ Pathfind_NavAreaBuildPath
 PathfindingSearchDepthScale
 Pathing %s[%d] took %.4fms ( %.4fms A* %.4fms steering ) (%.0f %.0f) -> (%.0f %.0f) %s (%s)\n
 PatrolToPosition
+Pau\t
 Pause
 Pause After Firing
 Pause At Next Interrupt
@@ -39084,7 +39126,6 @@ PayGoldCost
 PayGoldCostForUpgrade
 PayHealthCost
 PayManaCost
-Pbv\t
 PerVertexLighting
 Perform any motion from the given interval on the NPC.
 PerformAction_LinearProjectile failed to find a valid source position\n
@@ -39102,6 +39143,8 @@ PersistentCaller
 Persona
 Pet NPC Script Override:
 Pet failed to pickup item because there was no attachment name specified.\n
+Pev\t
+Pfz\t
 Phase
 PhysDisableEntityCollisions
 PhysEnableEntityCollisions
@@ -39152,6 +39195,8 @@ Pitch Shift
 PitchShift
 PitchYawRoll
 PivotPaint
+Piz\t
+Pkz\t
 Place a rune in the bottle.
 Place a unit somewhere not already occupied.
 PlaceDecalEvent_t
@@ -39302,8 +39347,6 @@ Please move your current gameinfo.gi agent settings to a %s file and create a %s
 Please specify 0 or 1 with the -stream Parameter\n
 Please specify the filename containing your stats definition.\n
 Please wait for broadcast to start ...
-Plr\t
-Plz\t
 Pogo
 Point entity.
 PointToLineDistance
@@ -39329,6 +39372,7 @@ Poor network detection: Player %d timed out at time %.2f (%.1fs ago).  Recent en
 Poor network detection: Poor network conditions / mass disconnect not detected\n
 PopDebugOverlayScope
 Pops the identifier used to group overlays. Overlays marked with this identifier can be deleted in a big batch.
+Por\t
 Portal.Hero_Appear
 Portal.Hero_Disappear
 Portal.Loop_Appear
@@ -39464,6 +39508,8 @@ ProvidesSetup
 ProvidesVision
 Proxy Certificate Information
 PseudoRandom
+Psr\t
+Ptr\t
 Public: %s
 PullKinematicTransformsWorker
 Pulse Requirement Name
@@ -44873,6 +44919,7 @@ XP Delta %d\n
 XP Fountain: Unit %s gains %d XP\n
 XPAmount
 XPGain
+XUo\t
 XY warp curve blowout detected! Falling back to LERP!
 Xbox VDP is not supported on this platform.
 YYYY
@@ -49081,6 +49128,7 @@ float[10]
 float[20]
 float[2]
 float[5]
+float[8]
 float[DAMAGE_RECEIVED_TYPE_COUNT]
 float[DOTA_MAX_TEAM]
 float[DOTA_POSSIBLE_WARD_PLACEMENT_COUNT]
@@ -57685,6 +57733,11 @@ overworld_id
 own_event_id
 owner: %s\n
 owning_item
+p0u\t
+p0w\t
+p1v\t
+p3s\t
+p8o\t
 pAbility
 pAbilityName
 pAbilityName1
@@ -57702,19 +57755,22 @@ pConfigEntityName
 pConfigName
 pData->GetDataDescMap() == pTemplateDataMap
 pDefault
+pDz\t
 pEntity
-pEu\t
+pEo\t
 pFilter
-pFv\t
-pGv\t
+pFz\t
+pGu\t
 pHeroFilename
 pHeroName
 pHeroname
 pHitEntity
-pHr\t
+pHz\t
 pItem
 pItemDef
 pItemName
+pIw\t
+pIz\t
 pJointName
 pLabel
 pLayer->GetOwner() == this
@@ -57729,13 +57785,12 @@ pNameOrWildcard
 pNearestArea index[%d]
 pNestedLootList
 pNewParent
-pO6\t
 pOnEntity
 pOtherEntity
 pOwner
 pParam
 pProjectileName
-pQr\t
+pRz\t
 pSequenceName
 pSpawnedEntityName
 pSpecified
@@ -57747,12 +57802,12 @@ pTarget
 pTargettingSource
 pTaskSystem->IsValidCachedPose( pExternalPoseNode->m_externalPoseBufferID )
 pText
+pTm\t
 pUpdateData->m_updateType == updateType
-pUu\t
+pUz\t
 pVCD
 pValue
 pWhitelistKeyValues
-pa9\t
 pack_config
 pack_grant
 package $0;\n\n
@@ -60850,6 +60905,7 @@ pbeWithSHA1And40BitRC2-CBC
 pbeWithSHA1And40BitRC4
 pbeWithSHA1AndDES-CBC
 pbeWithSHA1AndRC2-CBC
+pdz\t
 peaktailend
 pedestal
 peek_inside_chest_item_def
@@ -60916,6 +60972,7 @@ physical_reward "%s" specifies unknown action "%s".
 physical_rewards
 physics_joint_modification_type
 physics_particle
+phz\t
 pick_number
 pick_sounds
 picked
@@ -61110,13 +61167,13 @@ playing_in_party
 playoverscript
 playresponse
 please implement MergeFrom for your type.
-plr\t
 plunge
 plunge_
 plus-sign
 plus_auto_grant
 plus_auto_grant_yearly_pattern_end
 plus_auto_grant_yearly_pattern_start
+plz\t
 point
 point0
 point1
@@ -61150,6 +61207,7 @@ pool_damage
 pool_damage_pct
 pool_tick_rate
 population
+por\t
 port_name
 port_restrict_to_literal
 portal_destination_spread
@@ -61197,8 +61255,6 @@ powershot
 powershot_slow
 poweruptype
 ppBasis
-ppr\t
-ppt\t
 pre_game
 pre_storage_test
 precache
@@ -61343,9 +61399,8 @@ protobufsharedobject.cpp
 protocolInformation
 provides_vision
 proxyCertInfo
-prt\t
 pseudonym
-psv\t
+psr\t
 pszAbilityName
 pszActionName
 pszBoneOrAttachName
@@ -61472,7 +61527,6 @@ push_vec_y
 putc
 putwc
 pvsplayer
-pwp\t
 qcStatements
 qop_blink
 qsort
@@ -67976,6 +68030,7 @@ typeinfo name for float [2]
 typeinfo name for float [3]
 typeinfo name for float [4]
 typeinfo name for float [5]
+typeinfo name for float [8]
 typeinfo name for float const*
 typeinfo name for float*
 typeinfo name for int
@@ -69261,6 +69316,7 @@ xp_penalty_pct
 xp_per_charge
 xp_per_use
 xuid
+xzq\t
 yPos
 y_offset
 yawVel
