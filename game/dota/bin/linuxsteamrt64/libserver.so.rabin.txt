@@ -2531,33 +2531,35 @@ $ORIGIN
 0123456789
 0123456789ABCDEF
 0123456789abcdef
-02o\t
-02s\t
-05w\t
-06o\t
-06z\t
+03o\t
+04w\t
+09u\t
+09w\t
+09z\t
 0: eldritch augments roll as separate augments on their own shop components. 1: eldritch augments add their debuff to a normal augment on the same component. 2: after normal augments roll, the same number of eldritch augments roll, each either alone on a component or stacked onto a rolled augment.
 0: no rewind data, 1: record NPC skeletons, 2: record all entities
-0Co\t
-0Fo\t
-0Ho\t
-0Hw\t
-0Kz\t
+0Hu\t
+0Iu\t
+0Iw\t
+0Js\t
+0Ju\t
+0Ko\t
+0Lw\t
 0Lz\t
-0Mq\t
-0Po\t
-0Pu\t
+0Mw\t
 0Tz\t
-0Ww\t
+0Uz\t
+0Vo\t
 0Wz\t
-0bz\t
+0az\t
 0cz\t
-0mz\t
-0or\t
-0sr\t
-0tr\t
+0eo\t
+0lz\t
+0oo\t
+0pz\t
+0qw\t
 0x%s
-0xu\t
+0xz\t
 1 == client, 2 == server
 1 to enable graph data networking for all clients.
 1.0.2, 30-Dec-2001
@@ -9668,6 +9670,7 @@ $ORIGIN
 16CModifierFactoryI52CDOTA_Modifier_DarkCarnival_Cogliacci_BounceBurnTickE
 16CModifierFactoryI52CDOTA_Modifier_DarkCarnival_Cogliacci_SummonBoxThrowE
 16CModifierFactoryI52CDOTA_Modifier_DarkCarnival_Cogliacci_TransformationE
+16CModifierFactoryI52CDOTA_Modifier_DarkCarnival_Elite_Clumsy_Net_ThinkerE
 16CModifierFactoryI52CDOTA_Modifier_DarkCarnival_Elite_Freezing_FrostbiteE
 16CModifierFactoryI52CDOTA_Modifier_DarkCarnival_Elite_Shell_CounterspellE
 16CModifierFactoryI52CDOTA_Modifier_DarkCarnival_Elite_Shock_Bolt_ThinkerE
@@ -9773,7 +9776,6 @@ $ORIGIN
 16CModifierFactoryI53CDOTA_Modifier_DarkCarnival_Cogliacci_VictoryPrisonerE
 16CModifierFactoryI53CDOTA_Modifier_DarkCarnival_CosmicRoshan_Roar_ThinkerE
 16CModifierFactoryI53CDOTA_Modifier_DarkCarnival_DeathProphet_SpiritSiphonE
-16CModifierFactoryI53CDOTA_Modifier_DarkCarnival_Elite_Clumsy_Net_IncomingE
 16CModifierFactoryI53CDOTA_Modifier_DarkCarnival_Gaoler_MeleeSmash_ThinkerE
 16CModifierFactoryI53CDOTA_Modifier_DarkCarnival_LifeStealerAutomaton_RageE
 16CModifierFactoryI53CDOTA_Modifier_DarkCarnival_Lifestealer_Enraged_PulseE
@@ -22998,6 +23000,7 @@ $ORIGIN
 52CDOTA_Modifier_DarkCarnival_Cogliacci_BounceBurnTick
 52CDOTA_Modifier_DarkCarnival_Cogliacci_SummonBoxThrow
 52CDOTA_Modifier_DarkCarnival_Cogliacci_Transformation
+52CDOTA_Modifier_DarkCarnival_Elite_Clumsy_Net_Thinker
 52CDOTA_Modifier_DarkCarnival_Elite_Freezing_Frostbite
 52CDOTA_Modifier_DarkCarnival_Elite_Shell_Counterspell
 52CDOTA_Modifier_DarkCarnival_Elite_Shock_Bolt_Thinker
@@ -23128,7 +23131,6 @@ $ORIGIN
 53CDOTA_Modifier_DarkCarnival_Cogliacci_VictoryPrisoner
 53CDOTA_Modifier_DarkCarnival_CosmicRoshan_Roar_Thinker
 53CDOTA_Modifier_DarkCarnival_DeathProphet_SpiritSiphon
-53CDOTA_Modifier_DarkCarnival_Elite_Clumsy_Net_Incoming
 53CDOTA_Modifier_DarkCarnival_Gaoler_MeleeSmash_Thinker
 53CDOTA_Modifier_DarkCarnival_LifeStealerAutomaton_Rage
 53CDOTA_Modifier_DarkCarnival_Lifestealer_Enraged_Pulse
@@ -24215,6 +24217,7 @@ $ORIGIN
 81CMsgDOTAClaimEventActionResponse_MonsterHunterMaterialRewardData_MaterialQuantity
 81CMsgSteamLearn_InferenceMetadata_Response_SequenceTable_MapMappingsEntry_DoNotUse
 82CDOTA_Ability_CDOTA_Ability_Special_Bonus_Unique_Hoodwink_SharpshooterPierceHeroes
+82p\t
 8BehaviorI13CDOTA_BaseNPCE
 8CAmmoDef
 8CCredits
@@ -33314,7 +33317,7 @@ CDOTA_Modifier_DarkCarnival_Elite_Burning_Aura
 CDOTA_Modifier_DarkCarnival_Elite_Burning_Burn
 CDOTA_Modifier_DarkCarnival_Elite_Clumsy
 CDOTA_Modifier_DarkCarnival_Elite_Clumsy_Net
-CDOTA_Modifier_DarkCarnival_Elite_Clumsy_Net_Incoming
+CDOTA_Modifier_DarkCarnival_Elite_Clumsy_Net_Thinker
 CDOTA_Modifier_DarkCarnival_Elite_Decay
 CDOTA_Modifier_DarkCarnival_Elite_Decay_Aura
 CDOTA_Modifier_DarkCarnival_Elite_Decay_Recovery
@@ -56488,8 +56491,7 @@ OverworldTarotCardID_t
 OverworldTarotCardID_t[3]
 OverworldTokenID_t
 OverworldTokenID_t[3]
-P0s\t
-P0v\t
+P%o\t
 P14CBodyComponent
 P14CDOTAGameRules
 P15CEntityIdentity
@@ -56507,15 +56509,13 @@ P26CDOTASpectatorGraphManager
 P26CPlayer_FlashlightServices
 P27CDestructiblePartsComponent
 P28CDOTA_ArcanaDataEntity_Razor
-P2o\t
+P2v\t
 P33CDOTA_ArcanaDataEntity_DrowRanger
 P33CDOTA_ArcanaDataEntity_Tidehunter
 P35CDOTA_ArcanaDataEntity_FacelessVoid
-P4z\t
-P5s\t
+P4u\t
+P5w\t
 P7z\t
-P8o\t
-P9o\t
 PANEL_ID
 PARAMETER NAME: %s | OPTIONAL: %s, TYPE: %s, BOUND: %s\n
 PARTIAL
@@ -56564,8 +56564,7 @@ PBE-SHA1-RC4-40
 PBES2
 PBKDF2
 PBMAC1
-PCo\t
-PCz\t
+PBo\t
 PDF128_
 PDF16_
 PDF16b
@@ -56573,7 +56572,6 @@ PDF32_
 PDF32x
 PDF64_
 PDF64x
-PDw\t
 PEM lib
 PEM routines
 PENGUIN
@@ -56582,10 +56580,8 @@ PETLEVELFROM_COMPENDIUM_LEVEL
 PETLEVELFROM_KILLEATER
 PETLEVELFROM_NOTHING
 PEvent
-PEz\t
 PF10CTransformRKS_S1_E
 PFT_SOUND
-PFw\t
 PGDInstruction_t
 PHASE_Ban
 PHASE_Pick
@@ -56601,7 +56597,8 @@ PIID_UNKNOWN
 PING_CONFIRMATION_STATE_ICON_TYPE_ATTACK
 PING_CONFIRMATION_STATE_ICON_TYPE_DEFEND
 PING_CONFIRMATION_STATE_ICON_TYPE_SMOKE
-PJu\t
+PIz\t
+PJw\t
 PKCS12 lib
 PKCS12 routines
 PKCS7 lib
@@ -56621,13 +56618,12 @@ PKDn
 PKDs
 PKDu
 PKIX
+PKo\t
 PLACEHOLDER_VALUE
 PLACEMENT
 PM_NORMAL
 PM_NO_GIBS
-PMz\t
-PNo\t
-PNz\t
+PMs\t
 POINT
 POINT_WORLD_TEXT_JUSTIFY_HORIZONTAL_CENTER
 POINT_WORLD_TEXT_JUSTIFY_HORIZONTAL_LEFT
@@ -56652,7 +56648,7 @@ POST
 POS_FLOATLITERAL
 POS_INTLITERAL
 POz\t
-PQw\t
+PPu\t
 PR::InitPlayersWithLobby - could not find player id for account_id=%u, will not be able to initialize additional account data
 PR:ClearAllDraftHeroChoice called with bogus player id %d, ignoring\n
 PR:ClearAllDraftHeroChoice called with player id %d with no Team Data, ignoring\n
@@ -56702,10 +56698,7 @@ PROPINTER_FIRE_LEAK_WATER
 PROP_CLEARFLAGS
 PROVIDER_GENERIC
 PROVIDER_WEAPON
-PRu\t
-PRw\t
 PSPECIFIED
-PTw\t
 PULSE_CALL_ASYNC_FIRE
 PULSE_CALL_SYNC
 PURCHASE_ITEM_DISALLOWED_ITEM
@@ -56719,6 +56712,7 @@ PURCHASE_ITEM_SUCCESS
 PUSH_TOWER_BOT
 PUSH_TOWER_MID
 PUSH_TOWER_TOP
+PUm\t
 PVAL_ANIM_SEQUENCE
 PVAL_ANY
 PVAL_ARRAY
@@ -56760,7 +56754,11 @@ PVAL_VOID
 PVS is shared between teams
 PVSManagerGameSystem
 PVSModifier
-PXz\t
+PVo\t
+PVu\t
+PWu\t
+PZf\t
+PZv\t
 Package name is too long
 PackedAABB_t
 Packet loss threshold (0...1) for declaring a QoS stat interval to be 'bad'
@@ -56831,7 +56829,6 @@ Pathfind_NavAreaBuildPath
 PathfindingSearchDepthScale
 Pathing %s[%d] took %.4fms ( %.4fms A* %.4fms steering ) (%.0f %.0f) -> (%.0f %.0f) %s (%s)\n
 PatrolToPosition
-Pau\t
 Pause
 Pause After Firing
 Pause At Next Interrupt
@@ -56856,6 +56853,9 @@ PayHealthCost
 PayManaCost
 Pct Games With Enemy Lane T1 Taken First
 Pct Games With Roshan Advantage (Player team killed Roshan more times)
+Pcw\t
+Pdu\t
+Peo\t
 PerVertexLighting
 Percent bonus to carnival tickets per ascension level, applied after the Cogliacci rewards and before the ascension unlock reward
 Percent bonus to currency gain per party member >1
@@ -56899,9 +56899,8 @@ Pet NPC Script Override:
 Pet failed to pickup item because there was no attachment name specified.\n
 PetCoopStates_t
 PetLevelup_Rule_t
-Pev\t
-Pfz\t
 Phase
+Phu\t
 PhysBlockHeader_t
 PhysDisableEntityCollisions
 PhysEnableEntityCollisions
@@ -56971,8 +56970,7 @@ PitchShift
 PitchYawRoll
 Pivot
 PivotPaint
-Piz\t
-Pkz\t
+Pkv\t
 Place a message in the telemetry timeline
 Place a rune in the bottle.
 Place a unit somewhere not already occupied.
@@ -57148,6 +57146,7 @@ Please move your current gameinfo.gi agent settings to a %s file and create a %s
 Please specify 0 or 1 with the -stream Parameter\n
 Please specify the filename containing your stats definition.\n
 Please wait for broadcast to start ...
+Pnu\t
 Pogo
 Point
 Point entity.
@@ -57184,7 +57183,6 @@ Pops the identifier used to group overlays. Overlays marked with this identifier
 Populates the remaining slots with bots
 Populates the remaining slots with fake clients
 Populates the remaining slots with hard bots given a random seed
-Por\t
 Portal.Hero_Appear
 Portal.Hero_Disappear
 Portal.Loop_Appear
@@ -57376,8 +57374,6 @@ ProvidesSetup
 ProvidesVision
 Proxy Certificate Information
 PseudoRandom
-Psr\t
-Ptr\t
 Public: %s
 Pudge arcana: color of gibs by default.
 Pudge arcana: color of gibs during ultimate.
@@ -57449,6 +57445,8 @@ Pushes an identifier used to group overlays. Overlays marked with this identifie
 Pushing %s Lane
 Put all physics in all the worlds to sleep
 PutObject
+Puz\t
+Pwu\t
 QAngle
 QSlerp
 QUERY %s FAILED FOR %s.\n
@@ -64291,7 +64289,6 @@ XP distributed to players from the round between kills and end round
 XP from the kills and stars shares that is not earned in a combat or boss round is added to the next combat or boss round's XP pool
 XPAmount
 XPGain
-XUo\t
 XY warp curve blowout detected! Falling back to LERP!
 Xbox VDP is not supported on this platform.
 YYYY
@@ -84886,6 +84883,7 @@ m_flMinimumAttackSpeed
 m_flMiningProgress
 m_flModelHeight
 m_flModelScale
+m_flModelScalePct
 m_flModifiedDamage
 m_flModifier
 m_flModifierValue
@@ -87732,6 +87730,7 @@ m_nDaggerCount
 m_nDaggersLaunched
 m_nDamage
 m_nDamageAbsorbed
+m_nDamageAppliedThisTick
 m_nDamageCounter
 m_nDamageCustom
 m_nDamageDealt
@@ -87747,6 +87746,7 @@ m_nDamagePerTick
 m_nDamageQueue
 m_nDamageRadius
 m_nDamageTaken
+m_nDamageTick
 m_nDamageTicks
 m_nDamageToHeroes
 m_nDamageTracker
@@ -91779,6 +91779,7 @@ min_life_spawn_time
 min_lob_travel_time
 min_lotus_pickup_time
 min_mana
+min_model_scale_pct
 min_move_speed
 min_movespeed
 min_movespeed_bonus_pct
@@ -92852,7 +92853,7 @@ modifier_dark_carnival_elite_chest
 modifier_dark_carnival_elite_chest_opened
 modifier_dark_carnival_elite_clumsy
 modifier_dark_carnival_elite_clumsy_net
-modifier_dark_carnival_elite_clumsy_net_incoming
+modifier_dark_carnival_elite_clumsy_net_thinker
 modifier_dark_carnival_elite_decay
 modifier_dark_carnival_elite_decay_aura
 modifier_dark_carnival_elite_decay_recovery
@@ -97736,8 +97737,10 @@ net_Tick
 net_array
 net_debug_%s_%02d%02d%02d-%02d%02d%02d.csv
 net_debug_to_file
+net_delay
 net_max_message_process_count
 net_max_message_queue_size
+net_radius
 net_reloadgameevents
 net_showeventlisteners
 net_showevents
@@ -99056,11 +99059,9 @@ owner_context
 owner_max_barrier_pct_max_health
 ownername
 owning_item
+p%o\t
 p0u\t
-p0w\t
-p1v\t
-p3s\t
-p8o\t
+p1o\t
 pAbility
 pAbilityName
 pAbilityName1
@@ -99072,30 +99073,29 @@ pAttachment
 pAttachmentName
 pAttachmentname
 pAttributeName
+pBo\t
 pBodyGroupName
 pBuffer != nullptr
+pBz\t
 pCachedPoseBuffer->m_ID.IsValid()
 pConfigEntityName
 pConfigName
 pData->GetDataDescMap() == pTemplateDataMap
 pDefault
-pDz\t
+pDs\t
 pEntity
-pEo\t
 pFilter
-pFz\t
-pGu\t
+pGz\t
 pHeroFilename
 pHeroName
 pHeroname
 pHitEntity
-pHz\t
 pItem
 pItemDef
 pItemName
-pIw\t
-pIz\t
 pJointName
+pKo\t
+pKs\t
 pLabel
 pLayer->GetOwner() == this
 pLocationEntity
@@ -99109,13 +99109,15 @@ pNameOrWildcard
 pNearestArea index[%d]
 pNestedLootList
 pNewParent
+pNw\t
 pOnEntity
+pOo\t
 pOtherEntity
 pOwner
 pParam
 pProjectileName
+pPz\t
 pRevenant
-pRz\t
 pSequenceName
 pSpawnedEntityName
 pSpecified
@@ -99129,9 +99131,8 @@ pTargetName
 pTargettingSource
 pTaskSystem->IsValidCachedPose( pExternalPoseNode->m_externalPoseBufferID )
 pText
-pTm\t
+pUm\t
 pUpdateData->m_updateType == updateType
-pUz\t
 pVCD
 pValue
 pWhitelistKeyValues
@@ -99171,6 +99172,7 @@ panorama\images\teamfancontent\season_%d\%u\banner_png.vtex
 panorama\images\teamfancontent\season_%d\%u\baselogo_png.vtex
 panorama\images\teams\%d_png.vtex
 panorama\images\teams\%u_png.vtex
+pao\t
 parallel_perform_invalidate_physics
 parallel_update_surrounding_bounds_in_spatial_partition_update
 param
@@ -102334,6 +102336,7 @@ pause_duration
 pause_minigames
 pause_transition_duration
 paused
+paw\t
 pawn_mimic_all
 payment gateway capabilities
 pbeWithMD2AndDES-CBC
@@ -102355,7 +102358,6 @@ pct_health_damage_initial
 pct_increase
 pct_of_incoming_damage_as_bonus
 pct_str_damage_per_second
-pdz\t
 peaktailend
 pedestal
 peek_inside_chest_item_def
@@ -102417,6 +102419,9 @@ personalTitle
 persuasion_target
 pet_effigy
 pet_npc_script_override
+pez\t
+pfq\t
+pfz\t
 phantom_ass_dagger
 phantom_assassin_armor_corruption_debuff
 phantom_assassin_blur
@@ -102540,7 +102545,6 @@ physics_prop_ragdoll
 physics_remove_test
 physics_report_active
 physics_save_sphere_t
-phz\t
 pick_number
 pick_sounds
 picked
@@ -102592,6 +102596,7 @@ ping_minimap
 ping_minimap_stop
 pinned_damage_amount
 pinned_damage_interval
+pio\t
 pip_health
 pit_damage
 pit_duration
@@ -102602,6 +102607,7 @@ pitchfrac
 pitchrun
 pitchstart
 pity_guaranteed_drop_at
+piu\t
 pkcs
 pkcs1
 pkcs3
@@ -102795,7 +102801,7 @@ plus_auto_grant_yearly_pattern_start
 plus_guild_banner
 plus_high_five
 plus_player_guild_banner
-plz\t
+pnz\t
 pocket_riki_enabled
 point
 point0
@@ -102873,7 +102879,6 @@ pop_damage
 pop_damage_delay
 population
 population_distribution_debug
-por\t
 port_name
 port_restrict_to_literal
 portal_destination_spread
@@ -102952,6 +102957,8 @@ powershot_damage
 powershot_slow
 poweruptype
 ppBasis
+ppw\t
+pqz\t
 pre_chase_time
 pre_delay
 pre_flight_time
@@ -103197,7 +103204,6 @@ proximity_bonus_radius
 proximity_threshold
 proxyCertInfo
 pseudonym
-psr\t
 pszAbilityName
 pszAbilitySpecialName
 pszActionName
@@ -103411,6 +103417,7 @@ putwc
 pvs_debugentity
 pvs_flowtype
 pvsplayer
+pvz\t
 qAngles
 qangle
 qangle_pitch_yaw
@@ -114734,7 +114741,6 @@ xp_per_charge
 xp_per_use
 xuid
 xxBEAM_HOSExxunused
-xzq\t
 yPos
 y_offset
 yawVel
@@ -114748,6 +114754,7 @@ yielding
 ymax
 ymin
 you_win
+zDX2
 zFar
 zNear
 zPos
