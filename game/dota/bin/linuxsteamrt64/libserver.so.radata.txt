@@ -761,6 +761,7 @@
 #dota_hud_error_imbue_choice_ineligible
 #dota_hud_error_in_airlock
 #dota_hud_error_infest_zombie
+#dota_hud_error_item_cant_be_dropped
 #dota_hud_error_lone_druid_is_down
 #dota_hud_error_magnataur_already_empowered
 #dota_hud_error_midas_ghost
@@ -2531,35 +2532,31 @@ $ORIGIN
 0123456789
 0123456789ABCDEF
 0123456789abcdef
+06z\t
 0: eldritch augments roll as separate augments on their own shop components. 1: eldritch augments add their debuff to a normal augment on the same component. 2: after normal augments roll, the same number of eldritch augments roll, each either alone on a component or stacked onto a rolled augment.
 0: no rewind data, 1: record NPC skeletons, 2: record all entities
-0Cs\t
-0Dw\t
-0Fu\t
-0Go\t
-0Gz\t
-0Ps\t
-0Pz\t
-0Uv\t
+0Bu\t
+0Eq\t
+0Mv\t
+0Nz\t
+0So\t
+0Sz\t
+0Tz\t
 0Uz\t
-0Vw\t
 0Vz\t
 0do\t
-0fo\t
-0hz\t
+0dw\t
 0kz\t
-0rl\t
-0ro\t
-0rz\t
-0sl\t
-0uk\t
-0uo\t
-0vw\t
-0vz\t
-0ww\t
+0nl\t
+0pk\t
+0pw\t
+0pz\t
+0q6\t
+0qk\t
+0tz\t
+0uv\t
 0x%s
-0zw\t
-0zz\t
+0yq\t
 1 == client, 2 == server
 1 to enable graph data networking for all clients.
 1.0.2, 30-Dec-2001
@@ -24222,6 +24219,7 @@ $ORIGIN
 81CMsgDOTAClaimEventActionResponse_MonsterHunterMaterialRewardData_MaterialQuantity
 81CMsgSteamLearn_InferenceMetadata_Response_SequenceTable_MapMappingsEntry_DoNotUse
 82CDOTA_Ability_CDOTA_Ability_Special_Bonus_Unique_Hoodwink_SharpshooterPierceHeroes
+8Ap\t
 8BehaviorI13CDOTA_BaseNPCE
 8CAmmoDef
 8CCredits
@@ -41943,9 +41941,6 @@ CreateRemoteHTTPRequest
 CreateRune
 CreateSceneEntity
 CreateScenery: Fake door count = %d\n
-CreateScenery: Fake door template missing: %s\n
-CreateScenery: Fake door templates: CreateInstance failed\n
-CreateScenery: Spawn fake door at %.0f, %.0f, yaw = %.0f\n
 CreateSimpleThread
 CreateSoul
 CreateTempTree
@@ -46904,7 +46899,6 @@ Failed, %f seconds passed but %f needed\n
 FailureProbablyBug
 Fake Player %d
 Fake client, simulated server side; don't send network messages to them
-Fake door template lump: %s, entity count = %d\n
 FakeSubAbilityNames
 FalloffExponent
 False
@@ -47044,7 +47038,6 @@ Find entities by targetname. Pass 'null' to start an iteration, or reference to 
 Find entities that intrude into the nav mesh.  List those entities in console output, and display bounding boxes around them for a while.
 Find entities within a radius.
 Find entities within a radius. Pass 'null' to start an iteration, or reference to a previously found entity to continue a search
-Find fake door template: %s, found = %d, \n
 Find the delta between two QAngles.
 Find units that intersect the given line with the given flags.
 FindAbilityByName
@@ -56517,7 +56510,7 @@ P28CDOTA_ArcanaDataEntity_Razor
 P33CDOTA_ArcanaDataEntity_DrowRanger
 P33CDOTA_ArcanaDataEntity_Tidehunter
 P35CDOTA_ArcanaDataEntity_FacelessVoid
-P6q\t
+P6u\t
 PANEL_ID
 PARAMETER NAME: %s | OPTIONAL: %s, TYPE: %s, BOUND: %s\n
 PARTIAL
@@ -56566,6 +56559,7 @@ PBE-SHA1-RC4-40
 PBES2
 PBKDF2
 PBMAC1
+PCw\t
 PCz\t
 PDF128_
 PDF16_
@@ -56581,12 +56575,11 @@ PERMISSION_DENIED
 PETLEVELFROM_COMPENDIUM_LEVEL
 PETLEVELFROM_KILLEATER
 PETLEVELFROM_NOTHING
-PEp\t
 PEvent
+PEw\t
 PF10CTransformRKS_S1_E
 PFT_SOUND
 PGDInstruction_t
-PGo\t
 PHASE_Ban
 PHASE_Pick
 PHYS_SAVE_RESTORE_VERSION
@@ -56622,6 +56615,7 @@ PKDu
 PKIX
 PLACEHOLDER_VALUE
 PLACEMENT
+PLz\t
 PM_NORMAL
 PM_NO_GIBS
 POINT
@@ -56647,6 +56641,8 @@ POSIX
 POST
 POS_FLOATLITERAL
 POS_INTLITERAL
+PPz\t
+PQz\t
 PR::InitPlayersWithLobby - could not find player id for account_id=%u, will not be able to initialize additional account data
 PR:ClearAllDraftHeroChoice called with bogus player id %d, ignoring\n
 PR:ClearAllDraftHeroChoice called with player id %d with no Team Data, ignoring\n
@@ -56696,6 +56692,7 @@ PROPINTER_FIRE_LEAK_WATER
 PROP_CLEARFLAGS
 PROVIDER_GENERIC
 PROVIDER_WEAPON
+PRz\t
 PSPECIFIED
 PULSE_CALL_ASYNC_FIRE
 PULSE_CALL_SYNC
@@ -56751,7 +56748,8 @@ PVAL_VOID
 PVS is shared between teams
 PVSManagerGameSystem
 PVSModifier
-PVu\t
+PWz\t
+PXv\t
 Package name is too long
 PackedAABB_t
 Packet loss threshold (0...1) for declaring a QoS stat interval to be 'bad'
@@ -56844,6 +56842,7 @@ PayGoldCost
 PayGoldCostForUpgrade
 PayHealthCost
 PayManaCost
+Paz\t
 Pct Games With Enemy Lane T1 Taken First
 Pct Games With Roshan Advantage (Player team killed Roshan more times)
 PerVertexLighting
@@ -56889,9 +56888,8 @@ Pet NPC Script Override:
 Pet failed to pickup item because there was no attachment name specified.\n
 PetCoopStates_t
 PetLevelup_Rule_t
-Pfw\t
-Pgo\t
-Pgz\t
+Pez\t
+Pfo\t
 Phase
 PhysBlockHeader_t
 PhysDisableEntityCollisions
@@ -56960,9 +56958,10 @@ Pitch
 Pitch Shift
 PitchShift
 PitchYawRoll
+Piu\t
 Pivot
 PivotPaint
-Pjz\t
+Piz\t
 Place a message in the telemetry timeline
 Place a rune in the bottle.
 Place a unit somewhere not already occupied.
@@ -57138,8 +57137,9 @@ Please move your current gameinfo.gi agent settings to a %s file and create a %s
 Please specify 0 or 1 with the -stream Parameter\n
 Please specify the filename containing your stats definition.\n
 Please wait for broadcast to start ...
-Plo\t
-Pnv\t
+Plz\t
+Pmu\t
+Pnl\t
 Pogo
 Point
 Point entity.
@@ -57208,7 +57208,8 @@ Pottery.Huge
 Pottery.Large
 Pottery.Medium
 Pottery.Small
-Ppw\t
+Pq6\t
+Pqv\t
 PreAttackSound
 PreGameTime
 PreGraphUpdate
@@ -57314,8 +57315,6 @@ Prints the entity scenenode hierarchy tree rooted at the specified ent(s)
 PrioritizeClosestPart
 Priority
 Private
-Prl\t
-Pro\t
 Probable infinite loop detected! Terminating pulse cursor after %d consecutive instructions (%s)
 Probable runaway cursor creation detected! Permanently disabling this graph instance (%s)
 Probably failed to set object type (%d) on the server/client.\n
@@ -57370,11 +57369,10 @@ ProvidesSetup
 ProvidesVision
 Proxy Certificate Information
 PseudoRandom
-Pu6\t
+Psz\t
 Public: %s
 Pudge arcana: color of gibs by default.
 Pudge arcana: color of gibs during ultimate.
-Puk\t
 PullKinematicTransformsWorker
 PullType
 Pulse
@@ -57428,7 +57426,6 @@ PulseSystemEventObservableVariableSourceChanged_t
 PulseSystemEventYieldResume_t
 PulseValueType_t
 PulseVariableKeysSource_t
-Puo\t
 Purchase order specified an invalid or missing item.
 PurchasedItem_t
 Purge
@@ -57444,7 +57441,7 @@ Pushes an identifier used to group overlays. Overlays marked with this identifie
 Pushing %s Lane
 Put all physics in all the worlds to sleep
 PutObject
-Pyo\t
+Puz\t
 QAngle
 QSlerp
 QUERY %s FAILED FOR %s.\n
@@ -81347,6 +81344,7 @@ m_bAnnouncerGameModeAnnounceDisabled
 m_bAnnouncerRoundEndLineClaimed
 m_bAnnouncerSaferoomLinePending
 m_bAnnouncerSpokePickScreenWaiting
+m_bAnnouncerSpokeWaitingLine
 m_bAnyInvisible
 m_bAnyMatchingRulesInCooldown
 m_bAnyPlayerDeaths
@@ -85652,6 +85650,7 @@ m_flWait
 m_flWaitAfterAbilityTime
 m_flWaitInterval
 m_flWaitIntervalHigh
+m_flWaitingForPlayerStartTime
 m_flWakeTime
 m_flWalkAngle
 m_flWalkTime
@@ -87376,7 +87375,6 @@ m_nAnimationAlgorithm == AnimationAlgorithm_t::eAnimGraph2
 m_nAnnounceHeroPickDirePlayerID
 m_nAnnounceHeroPickRadiantPlayerID
 m_nAnnouncerEnemyAppearsRound
-m_nAnnouncerReadyLinesSpoken
 m_nAoEFXIndex
 m_nAppliedMaxGold
 m_nAppliedMinGold
@@ -99071,8 +99069,6 @@ owner_context
 owner_max_barrier_pct_max_health
 ownername
 owning_item
-p1u\t
-p2w\t
 pAbility
 pAbilityName
 pAbilityName1
@@ -99085,14 +99081,16 @@ pAttachmentName
 pAttachmentname
 pAttributeName
 pBodyGroupName
-pBu\t
 pBuffer != nullptr
+pBw\t
 pCachedPoseBuffer->m_ID.IsValid()
 pConfigEntityName
 pConfigName
 pData->GetDataDescMap() == pTemplateDataMap
 pDefault
+pDz\t
 pEntity
+pEz\t
 pFilter
 pHeroFilename
 pHeroName
@@ -99101,6 +99099,7 @@ pHitEntity
 pItem
 pItemDef
 pItemName
+pIw\t
 pJointName
 pLabel
 pLayer->GetOwner() == this
@@ -99117,12 +99116,10 @@ pNestedLootList
 pNewParent
 pOnEntity
 pOtherEntity
-pOv\t
 pOwner
 pOz\t
 pParam
 pProjectileName
-pQz\t
 pRevenant
 pSequenceName
 pSpawnedEntityName
@@ -99138,7 +99135,6 @@ pTargettingSource
 pTaskSystem->IsValidCachedPose( pExternalPoseNode->m_externalPoseBufferID )
 pText
 pUpdateData->m_updateType == updateType
-pUs\t
 pVCD
 pValue
 pWhitelistKeyValues
@@ -102356,6 +102352,7 @@ pbeWithSHA1And40BitRC2-CBC
 pbeWithSHA1And40BitRC4
 pbeWithSHA1AndDES-CBC
 pbeWithSHA1AndRC2-CBC
+pbz\t
 pct_bonus_shield_damage
 pct_health_damage
 pct_health_damage_initial
@@ -102608,6 +102605,7 @@ pitchfrac
 pitchrun
 pitchstart
 pity_guaranteed_drop_at
+pjz\t
 pkcs
 pkcs1
 pkcs3
@@ -102622,7 +102620,6 @@ pkcs7-signedData
 pkcs8ShroudedKeyBag
 pkcs9
 pkgitem
-pko\t
 pkvFantasyDayTimestamps->Count() <= kCardMaxFantasyPeriods
 place_anchors_at_constraint_transform
 place_event_action
@@ -102802,9 +102799,8 @@ plus_auto_grant_yearly_pattern_start
 plus_guild_banner
 plus_high_five
 plus_player_guild_banner
-plw\t
-plz\t
-pno\t
+pml\t
+pnl\t
 pocket_riki_enabled
 point
 point0
@@ -103083,7 +103079,6 @@ prison_duration
 prisoner
 private
 privateKeyUsagePeriod
-prl\t
 probability
 proc_attack_modifiers
 proc_chance
@@ -103253,7 +103248,6 @@ pthread_rwlock_wrlock
 pthread_setname_np
 pthread_setspecific
 pthread_sigmask
-pu6\t
 public
 public.aabb_max
 public.aabb_min
@@ -103304,7 +103298,6 @@ pugna_life_drain
 pugna_nether_blast
 pugna_nether_ward
 pugna_oblivion_savant
-puk\t
 pull_angle
 pull_break_distance
 pull_collateral_damage_pct
@@ -103369,7 +103362,6 @@ punch_fail
 punch_hero
 punct
 puntsound
-puo\t
 purchase
 purchase_access_event
 purchase_extra_data
@@ -103422,9 +103414,6 @@ putwc
 pvs_debugentity
 pvs_flowtype
 pvsplayer
-pws\t
-pyo\t
-pzs\t
 qAngles
 qangle
 qangle_pitch_yaw
@@ -114727,6 +114716,7 @@ xAttachOffset
 xPos
 xTransform
 x_return
+xcq\t
 xdigit
 xfriction
 xmas
@@ -114762,6 +114752,7 @@ yielding
 ymax
 ymin
 you_win
+zDx}
 zFar
 zNear
 zPos
