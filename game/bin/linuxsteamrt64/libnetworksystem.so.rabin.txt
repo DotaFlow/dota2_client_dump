@@ -10037,6 +10037,7 @@ CSerializedEntities::CompareSerializedEntities from field %s '%s' not present in
 CFlattenedSerializer::Encode overflow failure for entity %d max size is %d bytes\n
 net_fakeloss = %g%%  (net_option FakePacketLoss_Send = %g%%, net_option FakePacketLoss_Recv = %g%%)\n
 Failed to install message handler for message %s in channel %s!\n
+Polymorphic serializer %s version %d is missing from the source serializers\n
 %s: member count overflow (%u)\n
 %8.3f: %s: ParseMessagesDemo UNRELIABLE %d bytes\n
 AddOrUpdateFieldMetadata:  adding/updating %s with invalid array count %d!
@@ -10237,6 +10238,7 @@ Socket '%s' listening for SDR on port %d virtual port %d\n
 Average Data Bytes                :  %8.3f bytes\n
 Multiple steam net connections from %s\n
 CStrongHandle< InfoForResourceTypeCVDataResource >
+[ent %d] Decode path %s has negative array index %d for %s::%s.  Rejecting the rest of the entity.\n
 NetworkReplayCompatField_t %s::%s on field '%s' is using possibly bogus this pointer from class %s!\n
 Lead byte(s) encode invalid size %d.  (%d bytes remaining)
 ConfirmAllMessageHandlersInstalled
@@ -14131,7 +14133,7 @@ x\\f;
 \btUA
 x7f;
 \tt0A
-|ɋ\rں
+|ɋ\rZ
 Ic|$H
 AiT$0
 AiD$4
@@ -14188,16 +14190,21 @@ xSLc
 P Hǃ
 T$ fH
 n@\bI
-f;\r_
-f;\r1
-f;\rي
+f;5i
+f;5;
+f;\r\r
+f;\rߊ
+f;\rY
+f;\r/
 Lc>H
 D$\bL
 XZuKH
-f;\rA
-f9\rV
-xXf;\r/
-x/f;\r\b
+f;\rG
+f9\rc
+f9\r4
+f9\rֆ
+xXf;\r
+x/f;\r
 Lc0H
 tP;\f
 Lcw(E
@@ -14289,8 +14296,7 @@ fE;\\
 HcH(;J(
 H91t
 E9g(
-/%\a,
-/\rg+
+/%G+
 ZV\bf
 G(D9
 C8L9
@@ -14498,21 +14504,22 @@ P ƅp
 <$1>
 A\\XtSH
 F0A9
-/%CC
 ?w0M
 8[A\\A]A^A_]ÐH
-f;\rP[
+f;\rf[
+f;\r4[
 \atsA
-xbf;\r
+xbf;\rtZ
 \btKA
-x:f;\r
+x:f;\rNZ
 \tt#A
+f;\r(Z
 tYff.
 ?wQH
-f;\rQX
-f;\r X
-f;\r\\W
-f;\r+W
+f;\roW
+f;\r>W
+f;\r\rW
+K\r1V
 Mc.E;n
 tKff.
 t4ff.
@@ -15033,10 +15040,10 @@ v4~\n
 5yx,
 AVAUATA
 =V''
-0ukH
-H;\rn
+0uCH
 b~bA
-=\n '
+=:"'
+=* '
 D8"tMH
 (ff.
 @\bIc
@@ -15099,6 +15106,7 @@ L$ M
 t$PI
 \\$HL9
 H;\r0
+>H;_
 R@L;
 >xdig
 >alnu
@@ -15165,7 +15173,6 @@ H;C(
 s`M9
 H;S(
 H;C(L
-\r|u&
 H9C(tNH
 khM9
 O\bI+
@@ -15173,66 +15180,62 @@ H+A8H
 L+q8
 \fw@A
 H;C(ù
-A\\A]A^A_]闇
 H;C(D
 H;C(t}
+\r}j&
 t\bH9
 H[A\\A]A^A_]ÐH
-H[A\\A]A^A_]颂
+=%q&
 AVAUA
 $RSH
 tF[A\\A]A^]
-T$\b脁
-=`n&
 ;\fw>
 I9E A
 I;M(
 I;E(
-\r"c&
 I;E(D
 E\bet
 M(H9
 EtI9E
 UpE1
 I;E(t?
-=ug&
+\r'a&
 L$\bM
 H+B8H
 tuL)
-5ba&
+=\tf&
 t=M)
-=Lg&
+=Mg&
+=h^&
 T$8I;T$@
 L$0H
 D$0M
-=Oa&
-=\ra&
-=(X&
+5"\\&
+=I`&
+=\fb&
+=Wa&
 J@L;\r
-=O\\&
 @0H;
-=oX&
+=kW&
+=!Y&
 C\b\bH
 A\bI9
 D,\bfI
-L;5<N&
-=-T&
+L;\rCN&
 D$PI;D$X
 fA\tL$`A\bT$b
-H;=uJ&
 |$pL
+5:J&
 fA\tD$`A\bT$b
-=SG&
-% D&
-H;=%?&
-5j>&
+|$h詪
+|$h詟
+=s<&
+=a8&
 |$pI
 t$pL
 |$pH
-%x-&
 |$hI
 t$hH
-H;=O)&
 |$hH
 \ttdH
 I;D$(
@@ -15244,18 +15247,20 @@ AWfH
 b\bf\fn\nH
 r\rt\tv\v
 t\tv\v
-5-\f&
 X`fH
+=e\r&
 F\bI;F
 F\b\bH
 ^@I;^H
 ^@L)
 Q8H9
-=~\v&
 p\bL9
+H;=m
+=8\v&
 \f0fH
 C@H+C8fH
 t\rH)
+=L\b&
 L+s8H
 r(u!H
 Z\bH+
@@ -15269,35 +15274,34 @@ D$@AƄ$
 D$hH
 x\bHc
 <<u\b
-5R\b&
-%U:+
-%\r:+
+5F\t&
+5y)&
+5i)&
 @XHc
 0Hǅx
 @(H9
 D;@0
-t\tA9
-_0Lc
+@4A9
+^0Lc
 C(fA
-K*fD
-l$&I
-D$8fA
-t$@L
-D$81
-5E/+
-5},+
-0D;k D
-AZA[H
-} A9
-0HcH
-t*Ic
-p A9
-IcO8Ic
+C8fA
+% 0+
+%\r++
+0E;f D
+t5ff.
+%a#+
+~8A9
+t*Hc
+P 蛥\b
+<$Hk
+AYAZH
 f\bL+&
 tUxkL
 e\bI)
 ^\bH+
 $$M9
+H;\rѼ%
+H;\rv
 u\bM+u
 u\bI)
 M+u0A
@@ -15352,6 +15356,7 @@ o~\bH
 T$8AVAPQH
 L$\bL
 |$8j
+/\rFT
 D9@\f
 F fH
 ~L$8
@@ -15367,19 +15372,28 @@ tXAƄ$
 E&<\bw6
 K8H9
 s8H9
-fA9F
-D%H<
+D/H<
 AfD9
 ~\tD9
-GPt+A
-nK\\I
-E@ƅs
-\\\r˯%
-E1䀽s
-C2fH
-/%a/
-nN\\I
 F2fH
+G@ƅw
+DʋV\bP
+E1퀽w
+D$4A
+L$09
+PAWH
+K\bAWATD
+9IC4
+APt+
+nN\\f
+D'H<
+G@ƅs
+DʋS\bP
+E1䀽s
+M\bRH
+{XL9
+CPt)
+nN\\H
 i E;u(
 K Hǅ
 Hc@8Hk
@@ -15390,7 +15404,6 @@ L9p\bu
 o[\bL
 KL<\b
 AWRL
-9IC4
 ChHǅ
 IcD$8Hk
 $dD\t
@@ -15410,57 +15423,60 @@ H\bAPAWH
 AZA[t\bL
 H AWAVH
 d$0M
-=I<%
+=I?%
 ASRH
 oS\bL
 AXfE
+A_Xt\nH
+X\bHc
+Mcg L
+L;.u
+H;V\bu
+%Ny*
+SAUD
+9IG4~(H
+E9g0D
+\\$ I
+|$(H9}
+t$LtSH
+D$@~9H
+G A;\a
+`"D9
+%,u*
+I\bAVAUD
+A\\A]
+9IF4
+\\\rha%
+os\bL
 sL<\b
 AVPA
-?v'H
-9IG4
-1ff.
-X\bHc
-Mcu L
-L;>u
-H;V\bu
-%%u*
-AUATD
-E9u0D
-~(H9}
-vLtEH
-F@~-H
-E A;E
-H"D9
-A\\A]
-H\bSD
-\\\r!^%
-os\bL
+%.o*
 |$XL
 t$Hƅ
 \\$Pf
 |$lE
 oK\bL
-9IF4
+9IG4
+fD94
+%a]*
+A_Xt
 Mcf H
-L;.u
+%MZ*
+AVAUD
+9IG4~0H
 E9f0D
-T$ I
-|$(H9}
 |$HA
 D$LtLH
 D$@~2H
-D$TI
+D$TA
 F A;
-AVAUD
-x"D9
-H\bATAW
-%nN*
+<$AVH
+%fO*
 i A;E(
 S Hǅ
 BNA)
 Z@IcB8Hk
 L; u
-I\bAVAUD
 A]A^
 UHH9
 ELt7A
@@ -15469,19 +15485,17 @@ tk:P\bu
 H\bAP
 IcF8Hk
 9IC4~@H
-|$`薋
-fD94
-Mcf L
+=dp%
+uvfE
+~jff.
 ~\tE9
-SAUD
-`"D9
-\b1\vI\bSAT
-%)\r*
+AVSD
+H\bRAT
+-j\r*
 ًI\bA
 AXAYt\bL
 H\bHc
-=1/%
-%^-%
+=q/%
 |C(L
 Lc;f
 s E1
@@ -15497,7 +15511,6 @@ d$`ƅ:
 [A\\A]A^A_]ÐM
 u\fE1
 udE1
-=u\f%
 B\bH9
 CHHǅh
 6LcG
@@ -15516,7 +15529,6 @@ H\bHc@
 Hǅxt
 4$A9
 A9O\f
-D;-J
 Hǅ t
 Hǅht
 HǅPt
@@ -15541,6 +15553,7 @@ O\bHc
 B\bQH
 L;N\b
 CX~'
+-P:$
 HcB\fA
 D\aH<
 \\$ D
@@ -15552,6 +15565,7 @@ C$fI
 A9D$\f
 t\rHcW<;W8
 HcK\\HǅH
+=7s)
 HcS\\L
 P\bASAVAW
 x@L9
@@ -15575,33 +15589,32 @@ P\bAUAVAWD
 HcK<H
 B4HcS<H
 t\fHcC\\;CX}
-f9\ri
-f9\r:
-f;\r\v
+f;\rX
+f9\r)
 \atnA
 x\\f;\r
 \btIA
 x7f;\r
 \tt$A
+f;\rb
 \f\bD9
-f9\r>
-f9\rS
-x\\f9\r0
-x7f9\r\r
+f9\rq
+f9\rB
+x\\f9\r
+x7f9\r
 9IC<
 9IC\\
 W Ic
 D;C8
-f;\ri
-f;\r8
-f;\r\a
-f;\rt
-f;\rC
-f9\rn
-f9\r=
-f9\r\f
-f9\ry
-f9\rH
+f;\rZ
+f;\r)
+f;\re
+f;\r4
+f9\r_
+f9\r.
+f9\rj
+f9\r9
+f9\r\b
 G@D9
 9ȉC\\|
 ~LHc
@@ -15641,11 +15654,12 @@ HcE Hǅp
 C8t$
 ] SATH
 F\bLc
-f9\rƜ
-f;\rj
-f;\r<
+f9\rX
+f;\r*
+f;\rΛ
 xZf;\r
-x6f;\rƛ
+x6f;\r
+f;\rd
 Hc\eH
 t7H@
 U ǅP
@@ -15657,17 +15671,19 @@ G8t0
 E(Hǅx
 C8t+
 M QATH
-{ 观\n
 H9ߋ@
 F8t'
 F4H9
 x\rf;
 xVf;
 x-f;
-f9\rl
-f9\rX
+f9\rZ
+f9\r,
+f9\rt
+f9\rF
 E0E1
 } WS
+/\rfZ
 HcE A
 H9ωF8t'
 Lc f
@@ -15695,49 +15711,46 @@ IcV H
 E9f A
 E;F A
 }\bfH
-=r]#
+-?i#
 Lc(A
-=H[#
 w\bfH
-5Fe#
+=-[#
 o\bH9
-=VX#
+=^X#
 E;~ A
-~\r?\n"
 V\bƅ\bm
-=*P#
+=jP#
+=0P#
 HǅXk
 Hǅ`k
 Hǅxk
 Hǅhl
 Hǅxl
 Mc\aA
-\rgS#
 h\bE1
 \fD9p
 \fD;p
-="A#
+=bA#
 y\bfH
-=C@#
+=X@#
 l\b\fH
 GʉʉO
-=\f;#
+=L;#
 Lc H
 Hǅxo
-\rO?#
 \fE;p
 t/VATH
 PAUAUAV
 Lc A
 !ff.
-=\v%#
+=K%#
 G\bD9≅
+=>!#
 F\bD9ꉅ
 D$\b9
-%:8#
+%z8#
 p\b[H
 \b;O$HcG\b|fH
--Rg(
 IcD$\b
 xFLc
 t1H9
@@ -15792,12 +15805,14 @@ C8 H
 kHH9
 khH9
 0[A\\A]A^]
-=>d#
-=Bg#
-=?r#
+=5\\#
+=~d#
+=8d#
 ;Icw H
-=9\r\n
-[A\\A]A^A_]韍
+5\em#
+=]l#
+=y\r\n
+=7\f\n
 l$HM
 t\fHdH
 I;t$P
@@ -15832,13 +15847,13 @@ v\bfA
 \bAQASRQ
 P|fA
 {@A9
-\rn\t(
 AQVE
 @^_H
 XZt\fH
 A9\\$\b
-=+I#
-=\fI#
+=kI#
+=LI#
+\r'd!
 r\bLc
 D:@\bu
 P(1\t
@@ -15852,6 +15867,7 @@ Nc$ A
 U\fIcE
 D7\bI
 Hc\aA9
+1ff.
 Mcd$
 nIcE01
 U\f1҅
@@ -15864,7 +15880,7 @@ ti1Ʌ
 L$HH
 <\fI;wP
 wPfA
-H;57
+H;5w
 I;wP
 T$\bA
 t$\bI
@@ -15883,7 +15899,6 @@ sxt&D
 Lc{(L
 (6PH
 P ǅh
-=Cw"
 P D;s`|
 t`1Ʌ
 C`E1
@@ -15950,7 +15965,6 @@ u\aƅp
 f\bHǅ
 F\bHǅ
 RHǅ0
-=j""
 ?tmL
 x?Hc
 x@Hc
@@ -15969,12 +15983,12 @@ P D;m
 tvHc
 E9.L
 JcD"
-A\\]魭
 ^_t\bL
 ~PHc
 xSHcʉ
 1Ҁ8v
-=')"
+=g)"
+%U:'
 <$A\\]
 8HǅH
 V\fLc
@@ -16000,15 +16014,18 @@ RƅH}
 t$\fH
 Lc+D)
 |+\bI9
+=8_"
 }\tE;7
 Mc&L
 p\bfH
 $Lc;
+t\tA9
 ?ǅ ~
 D$\bE
 s\bfH
 GfD9
 ~|D9
+=/K"
 {\bI9
 x<A9
 D$\btKH
@@ -16049,18 +16066,21 @@ Hǅ83
 w@fA
 AUfH
 u\bHk
-\r8h!
+\rxh!
 gfffI
 D0\bL
 ~EHc
+5^c!
 D \bL
 L$ A
 ~FHc
 ta1Ʌ
+5(]!
 k\fIc
 k\fHc
 w\bHk
 |cHcM
+5\bR!
 [A\\A]A^A_]þ
 oH\bA
 |$\bHc
@@ -16089,6 +16109,7 @@ A;D$h
 uyAƄ$
 D$hHǅ
 D$p<
+55s&
 {(D9\f7
 I;t$\b
 W\bHiۘ
@@ -16102,8 +16123,11 @@ t$ t\bH
 L$0A
 L$xH
 d$TH
+%+q&
+=)&!
 $A\\A]A^]
-=)%!
+=i%!
+=;%!
 o\bHc
 V\bf9
 @0A8
@@ -16137,23 +16161,19 @@ H;s\b
 ~`t-L
 [A\\A]A^A_]ù
 5&YA1A
-~\rYE
 fD;8r9I
 U\fIc
 x[A\\A]A^A_]Å
 IcE\b9
-̀=I\n!
-=#\n!
+=c\n!
 t8UA
 t6UA
 YȋF@
 ,щVl
 ,ЉVp
 \\@Hf
-C(薀\a
-%I.!
-%\t-!
-%i,!
+%)/!
+%I-!
 AƄ$f
 zeucH
 ̋NTf
@@ -16189,7 +16209,6 @@ tC[A\\]
 I˃HJ
 G\f+G
 z@u>
-^\r \r
 Ic\a9
 D$HL
 }\bL9
@@ -16242,18 +16261,18 @@ XHfA
 G\\fA
 G\\A+
 ^@xX
-52Y%
+5rY%
 u:fA
 !H1ƋE
 A9t$
 T$\b;P\b
 9Q\b|\f
 T$\b9Q\b|
-5@_%
 _AXH
 tg1Ʌ
 ~OHcǃ
 z\b9y\b
+-NM%
 AYAZH9
 wUfE
 N E1
@@ -16262,8 +16281,7 @@ L$<f
 ATLc
 T"\b8
 tڋ;H
-%uE%
-%\eB%
+%[B%
 t$\aH
 D$\aH
 A]A^A_]
@@ -16307,11 +16325,13 @@ K\bHc3
 C\bHc3Ic
 f\bSH
 B9H=
+D$(藘
 D;pX
 D;hX
 ~kA9
 ~fHǅP
 L$8A
+Y\rjT
 C\bD; t\\
 gXSH
 L;1u
@@ -16387,12 +16407,14 @@ FXA9
 t6Hk
 I\vBXA
 p$A;
-5DY$
-5\tX$
+H;=8\n
+=QY$
+5IX$
+5=V$
+5\rU$
 ~xE1
 D$tH
 t$ A\\A]A^A_]
-=EP$
 l$,E+l$0A
 tgE1
 |$`H
@@ -16420,18 +16442,15 @@ D$01
 D$0D
 7u#A
 D$ E1
--u6$
--\r6$
+-M6$
 x[A\\A]A^A_]Ð
 Tff.
 h\bE9
 uiHǃ
-%E,$
 t.<ptl<0
 T$\bE
 |$\bIc
 ?IcL$
-̀=iR
 n\bA9
 ;H\b}`D
 X([A\\A]A^A_]
@@ -16443,8 +16462,7 @@ D;J\b
 [H\t
 ;x\b}<
 ̋V\ff
-T$ 1
-\\$(H
+D$\fA+D$
 p(SL
 D;{\b
 YG\ff
@@ -16467,7 +16485,6 @@ D;p\b
 A9ȉH
 D;X\b
 D;P\b
-W\rOk
 \f*A9
 \f)A9
 \f7A9
@@ -16482,11 +16499,14 @@ E1ҍ\f
 AWAVAUATSD
 YB(E
 YJ(D
+W\r6N
 H\bA\\I
 |/E1
 YZ(f
 x,\au;
 I9P(t
+/\rWH
+X\rPG
 t\a1҉
 tED9
 tJ;H\f
@@ -16497,12 +16517,12 @@ YE\ff
 \f>A9
 YU\ff
 YM\ff
+W\r(5
 \bA\tɉ
 \f3A9
 D;`\b
 \f2A9
 \f8A9
-W\rU0
 $:E9
 \f:A9
 t5A9
@@ -17158,9 +17178,10 @@ tKUH
 +t1H
 [A\\A]A^]ÐH
 s(Hc
-f9\rp
-f;\r?
-x`f;\r
+f9\rR
+f9\r!
+f;\r]
+x`f;\r8
 x9f;\r
 D9;~J
 \\$\b[A\\]
@@ -17264,7 +17285,7 @@ P\b;p
 W(E1
 E;\asNH
 P\bD;p
-o5r`
+o-Z`
 P HǅH
 [A\\A^A_]
 \\$\bXZ
@@ -17896,6 +17917,7 @@ O~:H
 ҊA\fL
 |$hL
 l$xL
+\\$(H
 |$'H
 C t)H
 1Ѐ{\r
@@ -18070,6 +18092,7 @@ D+kHD
 P@I9
 D$x1
 \vvuH
+t$@L
 T$xdH3
 []A\\A]ÐAUATI
 AVAUATUH
@@ -18185,6 +18208,7 @@ dH3<%(
 L$\aH
 (ÐUS
 l$\bdH
+D$81
 L$8dH3\f%(
 d$\bdH
 T$8dH3
@@ -18500,6 +18524,7 @@ l$pHǄ$
 HiD$
 T$ 袚
 T$ t\fH
+T$ I
 d$0I
 E\bE1
 H;D$
@@ -18959,6 +18984,7 @@ t\eI;\\$
 _\bH+
 AUATUSRH
 SAPu(H
+T$ 1
 m\bu\eH9
 :98|
 H+;H
@@ -20120,11 +20146,12 @@ P$fA
 AWLc
 D$$%
 |$(Hc
-f9\r̒
-f9\rj
-f;\r9
-f;\r\b
-xdf;\rۑ
+f9\r}
+f9\rL
+f9\r\e
+xdf;\r[
+x9f;\r2
+f;\r\t
 \ntWH
 E9,$~fA
 E9,$
@@ -20140,6 +20167,7 @@ Ic\f$A
 @\ff9
 f9G\n
 @\bf=
+#5l{
 4\bI9
 ~\\UHc
 tTE9
